@@ -15,16 +15,24 @@
 .sheet a { color: var(--color-accent-text); text-underline-offset: .2em; text-decoration: underline; text-decoration-color: rgba(131,230,239,.35); }
 .sheet a:hover { text-decoration-color: currentColor; }
 
-.sheet-top { position: relative; z-index: 2; padding: 12px var(--gutter); }
-.sheet-top a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink); font-weight: 700; text-decoration: none; }
-.sheet-top a::before { content: ""; width: 12px; height: 12px; margin: 0 14px 0 3px; border: 1px solid var(--color-accent); box-shadow: inset 0 0 6px rgba(67,207,224,.4); transform: rotate(45deg); }
+.sheet-top { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 12px var(--gutter); }
+.sheet-top .sheet-brand { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink); font-weight: 700; text-decoration: none; }
+.sheet-top .sheet-brand::before { content: ""; flex-shrink: 0; width: 12px; height: 12px; margin: 0 14px 0 3px; border: 1px solid var(--color-accent); box-shadow: inset 0 0 6px rgba(67,207,224,.4); transform: rotate(45deg); }
+.sheet-maps { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: .875rem; }
+.sheet-maps a, .sheet-maps span { display: inline-flex; align-items: center; min-height: 36px; padding-inline: 10px; border: 1px solid var(--color-line); border-radius: 3px; text-decoration: none; }
+.sheet-maps a { color: var(--color-ink-muted); }
+.sheet-maps a:hover { border-color: var(--color-accent); color: var(--color-ink); }
+.sheet-maps span[aria-current="page"] { border-color: var(--color-accent); background: var(--color-accent-soft); color: var(--color-accent-text); font-weight: 600; }
 
 .sheet-lead { position: relative; z-index: 1; padding: 20px var(--gutter) 0; }
 .sheet h1 { font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4rem); font-weight: 700; line-height: 1.15; letter-spacing: -.045em; text-wrap: balance; }
 .sheet-say { margin-top: 14px; font-size: clamp(1.25rem, 1rem + .9vw, 1.625rem); line-height: 1.5; letter-spacing: -.02em; text-wrap: pretty; }
 .sheet-note { margin-top: 8px; color: var(--color-ink-muted); text-wrap: pretty; }
-.sheet .sheet-go { display: inline-flex; align-items: center; min-height: 48px; margin-top: 22px; padding-inline: 22px; border-radius: 3px; background: var(--color-accent); color: #04121c; font-weight: 700; text-decoration: none; }
+.sheet-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.sheet .sheet-go { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 22px; border-radius: 3px; background: var(--color-accent); color: #04121c; font-weight: 700; text-decoration: none; }
 .sheet .sheet-go:hover { background: var(--color-accent-text); }
+.sheet .sheet-go-sub { border: 1px solid var(--color-accent); background: var(--color-accent-soft); color: var(--color-accent-text); }
+.sheet .sheet-go-sub:hover { background: rgba(67,207,224,.22); color: var(--color-ink); }
 
 /* The picture dissolves into the page on every side. A phone shows the part of it around the place. */
 .sheet-photo { position: relative; width: 175vw; margin: -12px 0 -40px max(-75vw, calc(14vw - var(--x) * 175vw)); aspect-ratio: 1200 / 630; }

@@ -8,6 +8,7 @@ import { ACTIVE_PROFILE } from "@/lib/profiles";
 import MapTopicMenu from "./MapTopicMenu";
 import KpiTiles, { KPI_INDICATOR_IDS } from "./KpiTiles";
 import MetricCommandRail from "./MetricCommandRail";
+import RegionMapMenu from "./RegionMapMenu";
 
 export interface TopBarProps {
   /**
@@ -77,7 +78,7 @@ export default function TopBar({ bundle, onExploreIssues, onFind, onStory }: Top
   return (
     <div ref={commandRef} className="cyber-command" data-map-obstacle="header">
     <header className="cyber-header flex w-full min-w-0 flex-col items-stretch gap-1 px-3 py-1 lg:flex-row lg:items-center lg:gap-5 lg:px-5 lg:py-0">
-      <span className="cyber-brand flex min-h-11 shrink-0 items-center pl-1 text-sm font-bold tracking-wide text-ink lg:text-base">{ACTIVE_PROFILE.province.shortName}교육지도<span className="ml-3 hidden text-[10px] font-normal tracking-[.15em] text-accent-text 2xl:inline">교육 현황 관제</span></span>
+      <RegionMapMenu />
 
       {bundle ? (
         <MapTopicMenu series={bundle.series} onExploreIssues={onExploreIssues} />

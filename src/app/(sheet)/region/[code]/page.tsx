@@ -12,6 +12,7 @@ import Words from "@/components/ui/Words";
 import { formatInt } from "@/lib/format";
 import { REGION_CODES } from "@/lib/geo/regions";
 import { ACTIVE_PROFILE } from "@/lib/profiles";
+import { cityMapLinkForRegion } from "@/lib/profiles/links";
 import { UNIT_LABEL_PLAIN } from "@/lib/profiles/paths";
 import { HISTORY } from "@/lib/sheet/data";
 import { sheetMetadata } from "@/lib/sheet/metadata";
@@ -38,13 +39,21 @@ export default async function RegionPage({ params }: Props) {
   if (!sheet) notFound();
   const { code, name, lead, years, students, rows, grades, counts, levels, gone, ranking, mapHref } = sheet;
   const first = years[0], last = years[years.length - 1], most = ranking[0].students;
+  const cityMapLink = cityMapLinkForRegion(code);
   return <>
     <div className="sheet-hero">
       <div className="sheet-lead">
         <SheetTitle path={regionPath(code)} name={name} />
         <p className="sheet-say"><Words>{lead.join(" ")}</Words></p>
         <p className="sheet-note">{longDate(HISTORY.referenceDates[years.length - 1])} 기준입니다.</p>
-        <Link className="sheet-go" href={mapHref} prefetch={false}>지도에서 보기</Link>
+        <div className="sheet-actions">
+          <Link className="sheet-go" href={mapHref} prefetch={false}>지도에서 보기</Link>
+          {cityMapLink && (
+            <a className="sheet-go sheet-go-sub" href={cityMapLink.url}>
+              {cityMapLink.shortName} 읍·면·동 지도 →
+            </a>
+          )}
+        </div>
       </div>
       <Photo place={pictureLabel(code)} label={name} outline={pictureOutline(code)}
         others={REGION_CODES.filter((other) => other !== code).map((other) => ({ ...pictureLabel(other), path: regionPath(other), name: ranking.find((one) => one.code === other)!.name }))} />

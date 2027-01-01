@@ -13,6 +13,7 @@ import { buildIndicatorComparison } from "@/lib/comparison";
 import type { DataBundle } from "@/lib/data/types";
 import { REGION_CODES, regionName } from "@/lib/geo/regions";
 import { ACTIVE_PROFILE } from "@/lib/profiles";
+import { cityMapLinkForRegion } from "@/lib/profiles/links";
 import { UNIT_LABEL_PLAIN } from "@/lib/profiles/paths";
 import { useYearOfChart } from "@/lib/history/YearProvider";
 import { GROUP_LABELS, GROUP_ORDER } from "@/lib/indicators/groups";
@@ -163,12 +164,24 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
   // scrollbar (confirmed against a real screenshot) — easy to misread as
   // missing data. What now scrolls out of view on a short viewport is the
   // footer, which reads unambiguously as "there's more below".
+  const cityMapLink = cityMapLinkForRegion(regionCode);
+
   return (
     <div className="text-ink">
       <div className="mb-3 flex items-start justify-between gap-2">
         <div>
           <h2 className="text-lg font-semibold">{regionName(regionCode)}</h2>
-          <Link href={regionPath(regionCode)} prefetch={false} className="inline-flex min-h-9 items-center text-xs font-semibold text-accent-text underline underline-offset-4">페이지로 보기</Link>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+            <Link href={regionPath(regionCode)} prefetch={false} className="inline-flex min-h-9 items-center text-xs font-semibold text-accent-text underline underline-offset-4">페이지로 보기</Link>
+            {cityMapLink && (
+              <a
+                href={cityMapLink.url}
+                className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-accent-text underline underline-offset-4"
+              >
+                {cityMapLink.shortName} 읍·면·동 지도 →
+              </a>
+            )}
+          </div>
         </div>
         <button
           type="button"
