@@ -2,379 +2,404 @@
   "id": "small_school_share",
   "rows": [
     {
-      "regionCode": "52110",
+      "regionCode": "44130",
       "year": 2022,
-      "value": 2.684563758389262
+      "value": 10.44776119402985
     },
     {
-      "regionCode": "52130",
+      "regionCode": "44150",
       "year": 2022,
-      "value": 25
+      "value": 43.39622641509434
     },
     {
-      "regionCode": "52140",
+      "regionCode": "44180",
       "year": 2022,
-      "value": 32.075471698113205
+      "value": 52.083333333333336
     },
     {
-      "regionCode": "52180",
+      "regionCode": "44200",
       "year": 2022,
-      "value": 49.25373134328358
+      "value": 8.974358974358974
     },
     {
-      "regionCode": "52190",
+      "regionCode": "44210",
       "year": 2022,
-      "value": 52.94117647058824
+      "value": 12.962962962962962
     },
     {
-      "regionCode": "52210",
+      "regionCode": "44230",
       "year": 2022,
-      "value": 57.6271186440678
+      "value": 22.033898305084744
     },
     {
-      "regionCode": "52710",
+      "regionCode": "44250",
       "year": 2022,
-      "value": 31.372549019607842
+      "value": 0
     },
     {
-      "regionCode": "52720",
+      "regionCode": "44270",
       "year": 2022,
-      "value": 71.42857142857143
+      "value": 16.9811320754717
     },
     {
-      "regionCode": "52730",
+      "regionCode": "44710",
       "year": 2022,
-      "value": 52.38095238095239
+      "value": 50
     },
     {
-      "regionCode": "52740",
+      "regionCode": "44760",
       "year": 2022,
-      "value": 70
-    },
-    {
-      "regionCode": "52750",
-      "year": 2022,
-      "value": 74.07407407407408
-    },
-    {
-      "regionCode": "52770",
-      "year": 2022,
-      "value": 72
-    },
-    {
-      "regionCode": "52790",
-      "year": 2022,
-      "value": 68.29268292682927
-    },
-    {
-      "regionCode": "52800",
-      "year": 2022,
-      "value": 64.28571428571429
-    },
-    {
-      "regionCode": "52000",
-      "year": 2022,
-      "value": 39.74193548387097
-    },
-    {
-      "regionCode": "52110",
-      "year": 2023,
-      "value": 2.684563758389262
-    },
-    {
-      "regionCode": "52130",
-      "year": 2023,
-      "value": 27.27272727272727
-    },
-    {
-      "regionCode": "52140",
-      "year": 2023,
-      "value": 33.0188679245283
-    },
-    {
-      "regionCode": "52180",
-      "year": 2023,
-      "value": 49.25373134328358
-    },
-    {
-      "regionCode": "52190",
-      "year": 2023,
-      "value": 50.98039215686274
-    },
-    {
-      "regionCode": "52210",
-      "year": 2023,
-      "value": 59.32203389830508
-    },
-    {
-      "regionCode": "52710",
-      "year": 2023,
-      "value": 27.450980392156865
-    },
-    {
-      "regionCode": "52720",
-      "year": 2023,
-      "value": 71.42857142857143
-    },
-    {
-      "regionCode": "52730",
-      "year": 2023,
-      "value": 52.38095238095239
-    },
-    {
-      "regionCode": "52740",
-      "year": 2023,
-      "value": 70
-    },
-    {
-      "regionCode": "52750",
-      "year": 2023,
-      "value": 77.77777777777779
-    },
-    {
-      "regionCode": "52770",
-      "year": 2023,
-      "value": 72
-    },
-    {
-      "regionCode": "52790",
-      "year": 2023,
-      "value": 73.17073170731707
-    },
-    {
-      "regionCode": "52800",
-      "year": 2023,
-      "value": 65.85365853658537
-    },
-    {
-      "regionCode": "52000",
-      "year": 2023,
-      "value": 40.310077519379846
-    },
-    {
-      "regionCode": "52110",
-      "year": 2024,
-      "value": 4.026845637583892
-    },
-    {
-      "regionCode": "52130",
-      "year": 2024,
-      "value": 27.586206896551722
-    },
-    {
-      "regionCode": "52140",
-      "year": 2024,
-      "value": 33.9622641509434
-    },
-    {
-      "regionCode": "52180",
-      "year": 2024,
-      "value": 53.73134328358209
-    },
-    {
-      "regionCode": "52190",
-      "year": 2024,
-      "value": 50.98039215686274
-    },
-    {
-      "regionCode": "52210",
-      "year": 2024,
-      "value": 57.89473684210527
-    },
-    {
-      "regionCode": "52710",
-      "year": 2024,
-      "value": 29.411764705882355
-    },
-    {
-      "regionCode": "52720",
-      "year": 2024,
-      "value": 71.42857142857143
-    },
-    {
-      "regionCode": "52730",
-      "year": 2024,
-      "value": 52.38095238095239
-    },
-    {
-      "regionCode": "52740",
-      "year": 2024,
-      "value": 65
-    },
-    {
-      "regionCode": "52750",
-      "year": 2024,
-      "value": 77.77777777777779
-    },
-    {
-      "regionCode": "52770",
-      "year": 2024,
-      "value": 72
-    },
-    {
-      "regionCode": "52790",
-      "year": 2024,
-      "value": 73.17073170731707
-    },
-    {
-      "regionCode": "52800",
-      "year": 2024,
-      "value": 68.42105263157895
-    },
-    {
-      "regionCode": "52000",
-      "year": 2024,
-      "value": 41.015625
-    },
-    {
-      "regionCode": "52110",
-      "year": 2025,
-      "value": 4.026845637583892
-    },
-    {
-      "regionCode": "52130",
-      "year": 2025,
-      "value": 25.609756097560975
-    },
-    {
-      "regionCode": "52140",
-      "year": 2025,
-      "value": 35.84905660377358
-    },
-    {
-      "regionCode": "52180",
-      "year": 2025,
-      "value": 55.223880597014926
-    },
-    {
-      "regionCode": "52190",
-      "year": 2025,
-      "value": 52
-    },
-    {
-      "regionCode": "52210",
-      "year": 2025,
-      "value": 60.71428571428571
-    },
-    {
-      "regionCode": "52710",
-      "year": 2025,
-      "value": 35.294117647058826
-    },
-    {
-      "regionCode": "52720",
-      "year": 2025,
-      "value": 71.42857142857143
-    },
-    {
-      "regionCode": "52730",
-      "year": 2025,
-      "value": 71.42857142857143
-    },
-    {
-      "regionCode": "52740",
-      "year": 2025,
-      "value": 65
-    },
-    {
-      "regionCode": "52750",
-      "year": 2025,
-      "value": 80
-    },
-    {
-      "regionCode": "52770",
-      "year": 2025,
-      "value": 72
-    },
-    {
-      "regionCode": "52790",
-      "year": 2025,
-      "value": 72.5
-    },
-    {
-      "regionCode": "52800",
-      "year": 2025,
-      "value": 68.42105263157895
-    },
-    {
-      "regionCode": "52000",
-      "year": 2025,
-      "value": 42.34828496042216
-    },
-    {
-      "regionCode": "52110",
-      "year": 2026,
-      "value": 5.369127516778524
-    },
-    {
-      "regionCode": "52130",
-      "year": 2026,
-      "value": 23.456790123456788
-    },
-    {
-      "regionCode": "52140",
-      "year": 2026,
-      "value": 36.79245283018868
-    },
-    {
-      "regionCode": "52180",
-      "year": 2026,
-      "value": 51.515151515151516
-    },
-    {
-      "regionCode": "52190",
-      "year": 2026,
-      "value": 51.02040816326531
-    },
-    {
-      "regionCode": "52210",
-      "year": 2026,
       "value": 60
     },
     {
-      "regionCode": "52710",
-      "year": 2026,
-      "value": 37.254901960784316
+      "regionCode": "44770",
+      "year": 2022,
+      "value": 47.05882352941176
     },
     {
-      "regionCode": "52720",
-      "year": 2026,
-      "value": 64.28571428571429
+      "regionCode": "44790",
+      "year": 2022,
+      "value": 63.1578947368421
     },
     {
-      "regionCode": "52730",
-      "year": 2026,
-      "value": 55.55555555555556
+      "regionCode": "44800",
+      "year": 2022,
+      "value": 30.76923076923077
     },
     {
-      "regionCode": "52740",
-      "year": 2026,
-      "value": 66.66666666666666
+      "regionCode": "44810",
+      "year": 2022,
+      "value": 48.837209302325576
     },
     {
-      "regionCode": "52750",
-      "year": 2026,
-      "value": 80
+      "regionCode": "44825",
+      "year": 2022,
+      "value": 54.83870967741935
     },
     {
-      "regionCode": "52770",
-      "year": 2026,
-      "value": 72
+      "regionCode": "44000",
+      "year": 2022,
+      "value": 29.59889349930844
     },
     {
-      "regionCode": "52790",
-      "year": 2026,
-      "value": 72.5
+      "regionCode": "44130",
+      "year": 2023,
+      "value": 13.970588235294118
     },
     {
-      "regionCode": "52800",
-      "year": 2026,
-      "value": 64.86486486486487
+      "regionCode": "44150",
+      "year": 2023,
+      "value": 45.28301886792453
     },
     {
-      "regionCode": "52000",
+      "regionCode": "44180",
+      "year": 2023,
+      "value": 55.319148936170215
+    },
+    {
+      "regionCode": "44200",
+      "year": 2023,
+      "value": 11.25
+    },
+    {
+      "regionCode": "44210",
+      "year": 2023,
+      "value": 16.666666666666664
+    },
+    {
+      "regionCode": "44230",
+      "year": 2023,
+      "value": 23.728813559322035
+    },
+    {
+      "regionCode": "44250",
+      "year": 2023,
+      "value": 0
+    },
+    {
+      "regionCode": "44270",
+      "year": 2023,
+      "value": 20.754716981132077
+    },
+    {
+      "regionCode": "44710",
+      "year": 2023,
+      "value": 53.57142857142857
+    },
+    {
+      "regionCode": "44760",
+      "year": 2023,
+      "value": 62.5
+    },
+    {
+      "regionCode": "44770",
+      "year": 2023,
+      "value": 47.05882352941176
+    },
+    {
+      "regionCode": "44790",
+      "year": 2023,
+      "value": 63.1578947368421
+    },
+    {
+      "regionCode": "44800",
+      "year": 2023,
+      "value": 30.76923076923077
+    },
+    {
+      "regionCode": "44810",
+      "year": 2023,
+      "value": 48.837209302325576
+    },
+    {
+      "regionCode": "44825",
+      "year": 2023,
+      "value": 54.83870967741935
+    },
+    {
+      "regionCode": "44000",
+      "year": 2023,
+      "value": 31.68044077134986
+    },
+    {
+      "regionCode": "44130",
+      "year": 2024,
+      "value": 13.23529411764706
+    },
+    {
+      "regionCode": "44150",
+      "year": 2024,
+      "value": 50.943396226415096
+    },
+    {
+      "regionCode": "44180",
+      "year": 2024,
+      "value": 57.446808510638306
+    },
+    {
+      "regionCode": "44200",
+      "year": 2024,
+      "value": 13.414634146341465
+    },
+    {
+      "regionCode": "44210",
+      "year": 2024,
+      "value": 18.51851851851852
+    },
+    {
+      "regionCode": "44230",
+      "year": 2024,
+      "value": 25.423728813559322
+    },
+    {
+      "regionCode": "44250",
+      "year": 2024,
+      "value": 0
+    },
+    {
+      "regionCode": "44270",
+      "year": 2024,
+      "value": 21.818181818181817
+    },
+    {
+      "regionCode": "44710",
+      "year": 2024,
+      "value": 53.57142857142857
+    },
+    {
+      "regionCode": "44760",
+      "year": 2024,
+      "value": 70
+    },
+    {
+      "regionCode": "44770",
+      "year": 2024,
+      "value": 50
+    },
+    {
+      "regionCode": "44790",
+      "year": 2024,
+      "value": 63.1578947368421
+    },
+    {
+      "regionCode": "44800",
+      "year": 2024,
+      "value": 35.8974358974359
+    },
+    {
+      "regionCode": "44810",
+      "year": 2024,
+      "value": 51.162790697674424
+    },
+    {
+      "regionCode": "44825",
+      "year": 2024,
+      "value": 60
+    },
+    {
+      "regionCode": "44000",
+      "year": 2024,
+      "value": 33.744855967078195
+    },
+    {
+      "regionCode": "44130",
+      "year": 2025,
+      "value": 13.23529411764706
+    },
+    {
+      "regionCode": "44150",
+      "year": 2025,
+      "value": 50
+    },
+    {
+      "regionCode": "44180",
+      "year": 2025,
+      "value": 57.77777777777777
+    },
+    {
+      "regionCode": "44200",
+      "year": 2025,
+      "value": 16.091954022988507
+    },
+    {
+      "regionCode": "44210",
+      "year": 2025,
+      "value": 22.22222222222222
+    },
+    {
+      "regionCode": "44230",
+      "year": 2025,
+      "value": 23.728813559322035
+    },
+    {
+      "regionCode": "44250",
+      "year": 2025,
+      "value": 0
+    },
+    {
+      "regionCode": "44270",
+      "year": 2025,
+      "value": 23.214285714285715
+    },
+    {
+      "regionCode": "44710",
+      "year": 2025,
+      "value": 53.57142857142857
+    },
+    {
+      "regionCode": "44760",
+      "year": 2025,
+      "value": 70.27027027027027
+    },
+    {
+      "regionCode": "44770",
+      "year": 2025,
+      "value": 50
+    },
+    {
+      "regionCode": "44790",
+      "year": 2025,
+      "value": 64.70588235294117
+    },
+    {
+      "regionCode": "44800",
+      "year": 2025,
+      "value": 35
+    },
+    {
+      "regionCode": "44810",
+      "year": 2025,
+      "value": 51.162790697674424
+    },
+    {
+      "regionCode": "44825",
+      "year": 2025,
+      "value": 60
+    },
+    {
+      "regionCode": "44000",
+      "year": 2025,
+      "value": 33.744855967078195
+    },
+    {
+      "regionCode": "44130",
       "year": 2026,
-      "value": 41.27829560585886
+      "value": 13.23529411764706
+    },
+    {
+      "regionCode": "44150",
+      "year": 2026,
+      "value": 50.943396226415096
+    },
+    {
+      "regionCode": "44180",
+      "year": 2026,
+      "value": 56.81818181818182
+    },
+    {
+      "regionCode": "44200",
+      "year": 2026,
+      "value": 16.853932584269664
+    },
+    {
+      "regionCode": "44210",
+      "year": 2026,
+      "value": 25.925925925925924
+    },
+    {
+      "regionCode": "44230",
+      "year": 2026,
+      "value": 28.8135593220339
+    },
+    {
+      "regionCode": "44250",
+      "year": 2026,
+      "value": 0
+    },
+    {
+      "regionCode": "44270",
+      "year": 2026,
+      "value": 28.57142857142857
+    },
+    {
+      "regionCode": "44710",
+      "year": 2026,
+      "value": 53.57142857142857
+    },
+    {
+      "regionCode": "44760",
+      "year": 2026,
+      "value": 68.57142857142857
+    },
+    {
+      "regionCode": "44770",
+      "year": 2026,
+      "value": 56.25
+    },
+    {
+      "regionCode": "44790",
+      "year": 2026,
+      "value": 64.70588235294117
+    },
+    {
+      "regionCode": "44800",
+      "year": 2026,
+      "value": 35
+    },
+    {
+      "regionCode": "44810",
+      "year": 2026,
+      "value": 55.81395348837209
+    },
+    {
+      "regionCode": "44825",
+      "year": 2026,
+      "value": 58.620689655172406
+    },
+    {
+      "regionCode": "44000",
+      "year": 2026,
+      "value": 35.12396694214876
     }
   ]
 }

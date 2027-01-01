@@ -101,7 +101,7 @@ async function main(): Promise<void> {
   const csvText = readFileSync(path.join(RAW_DIR, filename), "utf8");
   const { rows: locationRows, regionParseFailures } = parseLocationCsv(csvText);
   console.log(
-    `[build-schools] 위치 CSV: 전북 ${locationRows.length + regionParseFailures.length}행 ` +
+    `[build-schools] 위치 CSV: ${ACTIVE_PROFILE.province.shortName} ${locationRows.length + regionParseFailures.length}행 ` +
       `(시군 배정 성공 ${locationRows.length}, 실패 ${regionParseFailures.length})`,
   );
 
@@ -120,7 +120,10 @@ async function main(): Promise<void> {
   // initially without coordinates, then apply independently verified school
   // map locations. Keep base-source matching coverage separate.
   const { noLocationSource } = partitionUnmatched(result.unmatchedKess);
-  const locationMissingReason = `특수학교는 위치 표준데이터(${locationReferenceDate})에 없음`;
+  const reasonFor = (kess: SchoolRow) =>
+    kess.status === "휴교"
+      ? `휴교 학교는 위치 표준데이터(${locationReferenceDate})에 없음`
+      : `특수학교는 위치 표준데이터(${locationReferenceDate})에 없음`;
 
   const supplementalLocations = JSON.parse(
     readFileSync(path.join(ROOT, ACTIVE_PROFILE.files.manualDir, "special-school-locations.json"), "utf8"),
@@ -128,7 +131,7 @@ async function main(): Promise<void> {
   const schools: School[] = supplementSchoolLocations(
     [
       ...result.matched.map(buildSchoolRecord),
-      ...noLocationSource.map((kess) => buildNoLocationSchoolRecord(kess, locationMissingReason)),
+      ...noLocationSource.map((kess) => buildNoLocationSchoolRecord(kess, reasonFor(kess))),
     ],
     supplementalLocations,
   ).sort((a, b) => a.id.localeCompare(b.id));

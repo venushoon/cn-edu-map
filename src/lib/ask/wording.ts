@@ -80,7 +80,7 @@ export function endOf(after: string, before: string, earlier: string): { end?: E
 /** "가장 많은 곳은" in front of a name, "로 14개 시군 가운데 가장 많습니다" behind a number: the words that say which end it is the first from. */
 export const firstBefore = (before: string) => /(?:가장|제일)\s((?:[가-힣]+\s)+)(?:시군|시·군|곳|지역|학교)[은는]\s?$/.exec(before)?.[1];
 export const firstBehind = (after: string) =>
-  /^\)?\s?(?:으로|로)\s(?:(?:전북|도내|전체|(?:14개\s?)?시군)(?:에서|\s?가운데|\s?중(?:에서)?)?\s)*(?:가장|제일)\s((?:[가-힣]+\s)?(?:많|적|높|낮|크|컸|작|줄|늘)(?:[습고았었으]|지만|[어아][^\s든난]).*)$/.exec(after)?.[1];
+  /^\)?\s?(?:으로|로)\s(?:(?:전북|충남|도내|전체|(?:\d+개\s?)?시군)(?:에서|\s?가운데|\s?중(?:에서)?)?\s)*(?:가장|제일)\s((?:[가-힣]+\s)?(?:많|적|높|낮|크|컸|작|줄|늘)(?:[습고았었으]|지만|[어아][^\s든난]).*)$/.exec(after)?.[1];
 /** Somewhere it is said that the small ones come first. */
 export const FEW = /적은|적습|낮은|낮습|작은|줄|감소|덜|하위/;
 /** Only some of the places are meant. */

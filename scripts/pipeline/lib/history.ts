@@ -123,6 +123,7 @@ export function buildHistory(
 
     const sites = lineage.formerSites.filter((site) => site.schoolId === id);
     const formerNames: { name: string; until: number }[] = [];
+    const formerBranches: { branch: boolean; until: number }[] = [];
     const moved = new Set<number>(); // index of the first survey at a new address
     for (let i = first; i <= end; i++) {
       const row = rows[i];
@@ -134,10 +135,11 @@ export function buildHistory(
       const [before, after] = [roadAddress(previous.address), roadAddress(row.address)];
       const rename = previous.name === row.name ? undefined : renames.find((r) => r.since === years[i] && r.to === row.name && r.regionCode === row.regionCode);
       if (previous.name !== row.name) formerNames.push({ name: previous.name, until: years[i - 1] });
+      if (previous.branch !== row.branch) formerBranches.push({ branch: previous.branch, until: years[i - 1] });
       if (previous.kediCode && row.kediCode && previous.kediCode !== row.kediCode && !lineage.newCodes.some((c) => c.schoolId === id && c.year === years[i]))
         problems.push(`${years[i]} ${row.name}: KEDI code changed from ${previous.kediCode} to ${row.kediCode}`);
       if (before === after) continue;
-      if (rename) problems.push(`${years[i]} ${previous.name} → ${row.name}: renamed, but ${before} is not ${after}`);
+      if (rename && !lineage.sameSite.includes(id)) problems.push(`${years[i]} ${previous.name} → ${row.name}: renamed, but ${before} is not ${after}`);
       else if (!lineage.sameSite.includes(id)) {
         moved.add(i);
         if (!sites.some((site) => site.to === years[i - 1] || site.from === years[i]))
@@ -154,6 +156,7 @@ export function buildHistory(
     histories.set(id, {
       ...(Object.fromEntries(YEARLY_FIELDS.map((field) => [field, rows.map((row) => row?.[field] ?? null)])) as Pick<SchoolHistory, (typeof YEARLY_FIELDS)[number]>),
       ...(formerNames.length ? { formerNames } : {}),
+      ...(formerBranches.length ? { formerBranches } : {}),
       ...(sites.length ? { formerSites: sites.map((site) => ({ from: site.from, to: site.to, lat: site.lat, lng: site.lng, ...(site.near ? { near: site.near } : {}) })) } : {}),
     });
   }

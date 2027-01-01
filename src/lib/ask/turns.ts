@@ -2,6 +2,8 @@
 import { josa } from "es-hangul";
 
 import type { MapCommand } from "../commands/mapCommand";
+import { REGIONS } from "../geo/regions";
+import { ACTIVE_PROFILE } from "../profiles";
 import { REMEMBERED, type AnswerPart, type AskEvent, type AskFailure, type AskRequest, type AskTable, type Spot } from "./types";
 
 /** One question, with everything that has come back for it. */
@@ -59,13 +61,13 @@ export function examples({ region, school }: { region: string | null; school: { 
   if (region) return [
     `${region}의 학생 수는 어떻게 바뀌었나요?`,
     `${region}에서 학생이 가장 많은 학교는 어디인가요?`,
-    `${region}의 소규모학교 비율은 전북에서 몇 번째인가요?`,
+    `${region}의 소규모학교 비율은 ${ACTIVE_PROFILE.province.shortName}에서 몇 번째인가요?`,
     `${region}에서 2022년 이후 문을 닫은 학교가 있나요?`,
   ];
   return [
     "학생이 가장 많이 줄어든 시군은 어디인가요?",
     "초1 학생은 2022년보다 얼마나 줄었나요?",
     "신입생이 없는 학교는 몇 곳인가요?",
-    "전주시와 군산시의 학급당 학생 수를 비교해 주세요.",
+    `${josa(REGIONS[0].name, "와/과")} ${REGIONS[1].name}의 학급당 학생 수를 비교해 주세요.`,
   ];
 }

@@ -8,6 +8,7 @@ import type { MapMetricSpec } from "@/lib/mapMetrics";
 import { schoolDistribution } from "@/lib/analysis";
 import { SCHOOL_LEVEL_COLORS, SCHOOL_LEVEL_LABELS, SCHOOL_LEVEL_ORDER } from "@/lib/schoolVisuals";
 import { PROVINCE_CODE, type RegionCode } from "@/lib/geo/regions";
+import { ACTIVE_PROFILE } from "@/lib/profiles";
 import { THEME } from "@/lib/theme";
 
 export default function MetricDetailCharts({ bundle, indicator, region, metric, facts }: {
@@ -24,7 +25,7 @@ export default function MetricDetailCharts({ bundle, indicator, region, metric, 
     return <CompositionChart title="학교급 구성 · 본교 수" segments={SCHOOL_LEVEL_ORDER.map(level => ({ id: level, label: `${SCHOOL_LEVEL_LABELS[level]} · 개교`, value: main.filter(school => school.level === level).length, color: `rgb(${SCHOOL_LEVEL_COLORS[level].slice(0, 3).join(",")})` }))} note={`기준 ${bundle.schools.referenceDate.stats} · 분교 제외`} />;
   }
   if (metric && ["students_per_class", "students_per_teacher"].includes(indicator)) {
-    return <BarChart title="학교별 값 분포" rows={schoolDistribution(schools, metric)} unit="개교" note={`${metric.date} · 지도와 동일한 전북 전체 기준 구간 · 초·중·고·특수, 분교 및 위치 없는 학교 포함`} />;
+    return <BarChart title="학교별 값 분포" rows={schoolDistribution(schools, metric)} unit="개교" note={`${metric.date} · 지도와 동일한 ${ACTIVE_PROFILE.province.shortName} 전체 기준 구간 · 초·중·고·특수, 분교 및 위치 없는 학교 포함`} />;
   }
   if (["special_classes", "special_students"].includes(indicator) && facts) {
     const field = indicator === "special_classes" ? "specialClasses" : "specialStudents";

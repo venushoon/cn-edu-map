@@ -8,6 +8,7 @@
 import { josa } from "es-hangul";
 
 import { PROVINCE_CODE, REGIONS } from "../geo/regions";
+import { ACTIVE_PROFILE } from "../profiles";
 import { ALWAYS, byCategory, called, categoryOf, factsOf, loose, NOBODY, owners, topicOf, type Fact, type Owners } from "./facts";
 import { FIRST, GRADE_NAMES, LATEST, LEVEL_NAMES } from "./lookups/words";
 import { everyName, homeOf, namesIn, type Named } from "./names";
@@ -63,7 +64,7 @@ function reversed({ against, over, sign, years }: Fact, sentence: string, before
   }
   if (!against) return false;
   const right: Way = sign > 0 ? 1 : -1, wrong: Way = sign > 0 ? -1 : 1;
-  if (against === "province") return /(?:전북|평균)[^,.]{0,20}보다/.test(sentence) && says(after, wrong) && !says(after, right);
+  if (against === "province") return new RegExp(`(?:${ACTIVE_PROFILE.province.shortName}|평균)[^,.]{0,20}보다`).test(sentence) && says(after, wrong) && !says(after, right);
   // "지금보다 11명 적었습니다" looks back from the later year.
   if (/지금보다|현재보다/.test(sentence) || sentence.includes(`${years[years.length - 1]}년보다`)) return false;
   const verb = wayOf(after, CHANGES);

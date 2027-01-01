@@ -29,6 +29,8 @@ export interface FormerSite {
 export interface SchoolHistory extends YearlyValues {
   /** Earlier names, oldest first, each with the last survey that used it. */
   formerNames?: { name: string; until: number }[];
+  /** Earlier branch status when a school changed between 본교 and 분교장. */
+  formerBranches?: { branch: boolean; until: number }[];
   formerSites?: FormerSite[];
 }
 

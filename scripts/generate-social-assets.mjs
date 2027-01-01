@@ -1,9 +1,9 @@
 import { readFile, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
-const provinceName = process.env.SOCIAL_PROVINCE_NAME ?? "전북특별자치도";
-const shortName = process.env.SOCIAL_SHORT_NAME ?? "전북";
-const siteHost = process.env.SOCIAL_SITE_HOST ?? "jb-edu-map.vercel.app";
+const provinceName = process.env.SOCIAL_PROVINCE_NAME ?? "충청남도";
+const shortName = process.env.SOCIAL_SHORT_NAME ?? "충남";
+const siteHost = process.env.SOCIAL_SITE_HOST ?? "cn-edu-map.vercel.app";
 
 const regions = JSON.parse(await readFile("public/data/regions.geojson", "utf8"));
 const points = regions.features.flatMap(({ geometry }) =>

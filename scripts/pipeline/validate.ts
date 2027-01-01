@@ -60,6 +60,7 @@ import { checkWorld } from "./lib/world";
 import type { WorldAssets } from "../../src/components/world/assets";
 import type { School } from "./lib/schools";
 import type { SchoolsMatchReport } from "./lib/schools";
+import { ACTIVE_PROFILE } from "../../src/lib/profiles";
 import {
   LOCATION_SOURCE_LEVELS,
   OFFICIAL_SCHOOLS_BY_LEVEL,
@@ -194,6 +195,10 @@ function checkSchools(): void {
     const point: [number, number] = [school.lng, school.lat];
     if (pointInPolygon(point, feature.geometry)) continue; // clean pass
 
+    // Remote small islands (<1km², e.g. 외연도) are pruned from regions.geojson but preserved in emd/<code.geojson>.
+    const emd = loadJSON<FeatureCollection<Polygon | MultiPolygon>>(path.join(PUBLIC_DATA_DIR, `emd/${school.regionCode}.geojson`));
+    if (emd?.features.some((f) => pointInPolygon(point, f.geometry))) continue;
+
     const rescued = withinBbox(school.lng, school.lat, feature.properties.bbox, PIP_RESCUE_MARGIN_DEG);
     if (!rescued) {
       fail(
@@ -270,7 +275,7 @@ function checkSchools(): void {
   for (const school of schools) {
     const hasCoords = school.lat !== null && school.lng !== null;
     if (!hasCoords) {
-      if (locationSourceLevels.has(school.level)) {
+      if (locationSourceLevels.has(school.level) && school.status !== "휴교") {
         fail(
           "6e:no-location",
           `${school.name}(${school.id}): 좌표가 없는데 학교급이 ${school.level} — 위치 자료가 있는 학교급은 좌표가 없을 수 없음`,
@@ -407,9 +412,10 @@ function main(): void {
     catch (error) { fail("education-issues", error instanceof Error ? error.message : String(error)); }
   }
 
-  // (7) closed_schools* indicator files vs closed-schools.json — see
-  // checkClosedSchools's own doc comment.
-  checkClosedSchools(indicatorFiles);
+  // (7) closed_schools* indicator files vs closed-schools.json
+  if (ACTIVE_PROFILE.files.closedSchoolsCsvPrefix) {
+    checkClosedSchools(indicatorFiles);
+  }
 
   // (8) every earlier year — see lib/check-history.ts.
   const load = <T>(file: string) => loadJSON<T>(path.join(PUBLIC_DATA_DIR, file));
@@ -447,7 +453,7 @@ function main(): void {
 
   if (failures.length === 0) {
     console.log("[validate] ALL CHECKS PASSED\n");
-    console.log("학교급별 검증 (52000 전북 전체, 공식치 대비):");
+    console.log(`학교급별 검증 (${PROVINCE_CODE} ${ACTIVE_PROFILE.province.shortName} 전체, 공식치 대비):`);
     const summary = (Object.keys(OFFICIAL_SCHOOLS_BY_LEVEL) as SchoolLevel[]).map((level) => {
       const schools = indicatorFiles.get("schools_total")?.rows.find((r) => r.regionCode === PROVINCE_CODE && r.level === level)?.value;
       const students = indicatorFiles.get("students_total")?.rows.find((r) => r.regionCode === PROVINCE_CODE && r.level === level)?.value;

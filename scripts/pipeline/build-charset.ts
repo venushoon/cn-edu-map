@@ -8,6 +8,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { REGIONS } from "../../src/lib/geo/regions";
+import { ACTIVE_PROFILE } from "../../src/lib/profiles";
 import type { SchoolHistoryFile } from "../../src/lib/history/types";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -22,7 +23,7 @@ const OUTPUT_PATH = path.join(ROOT, "public/data/charset.json");
 // need, so labels never fall back to a missing-glyph tofu box even for
 // characters that happen not to appear in any region/school name.
 const FIXED_CHARACTERS =
-  "0123456789.,%()/-+:·  ㎡명교급개학년증감률자료없음전북평균순위학생수교원학급소규모특수다문화폐면지역초중고";
+  `0123456789.,%()/-+:·  ㎡명교급개학년증감률자료없음${ACTIVE_PROFILE.province.shortName}${ACTIVE_PROFILE.province.name}전북평균순위학생수교원학급소규모특수다문화폐면지역초중고`;
 
 const ASCII_LETTERS =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";

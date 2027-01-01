@@ -90,5 +90,5 @@ await writeFile(
   JSON.stringify(data, null, 2) + "\n",
 );
 console.log(
-  `교육문제 자료 생성: ${schools.schools.length}개 학교 · 14개 시군 · ${data.statsReferenceDate}`,
+  `교육문제 자료 생성: ${schools.schools.length}개 학교 · ${REGION_CODES.length}개 시군 · ${data.statsReferenceDate}`,
 );

@@ -120,7 +120,7 @@ export const LABEL_OFFSET_METERS_PER_PX = 250;
 // 전북의 대략적 중심 위도. 경도 1도당 거리(≈111,320m × cos(lat))를 구하는 데만
 // 쓰이는 참조값 — 4개 지역 전부에 공통 적용한다(각 지역의 실제 위도 차이는 이만한
 // 작은 넛지 크기에서는 무시 가능한 오차).
-const LABEL_OFFSET_REFERENCE_LATITUDE_DEG = 35.7;
+const LABEL_OFFSET_REFERENCE_LATITUDE_DEG = ACTIVE_PROFILE.id === "chungnam" ? 36.5 : 35.7;
 const METERS_PER_DEGREE_LATITUDE = 111_320;
 
 /**

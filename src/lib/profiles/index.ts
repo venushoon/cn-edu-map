@@ -1,13 +1,17 @@
+import { chungnamProfile } from "./chungnam";
 import { jeonbukProfile } from "./jeonbuk";
 import type { RegionProfile } from "./types";
 
-export const PROFILES: Readonly<Record<string, RegionProfile>> = { jeonbuk: jeonbukProfile };
+export const PROFILES: Readonly<Record<string, RegionProfile>> = {
+  chungnam: chungnamProfile,
+  jeonbuk: jeonbukProfile,
+};
 
 function requestedProfileId(): string {
   const arg = typeof process !== "undefined"
     ? process.argv.find((value) => value.startsWith("--profile="))?.slice("--profile=".length)
     : undefined;
-  return arg || process.env.NEXT_PUBLIC_EDU_MAP_PROFILE || process.env.EDU_MAP_PROFILE || "jeonbuk";
+  return arg || process.env.NEXT_PUBLIC_EDU_MAP_PROFILE || process.env.EDU_MAP_PROFILE || "chungnam";
 }
 
 export const ACTIVE_PROFILE_ID = requestedProfileId();

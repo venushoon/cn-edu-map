@@ -2,379 +2,404 @@
   "id": "special_classes",
   "rows": [
     {
-      "regionCode": "52110",
+      "regionCode": "44130",
       "year": 2022,
-      "value": 179
+      "value": 234
     },
     {
-      "regionCode": "52130",
-      "year": 2022,
-      "value": 86
-    },
-    {
-      "regionCode": "52140",
-      "year": 2022,
-      "value": 101
-    },
-    {
-      "regionCode": "52180",
+      "regionCode": "44150",
       "year": 2022,
       "value": 52
     },
     {
-      "regionCode": "52190",
+      "regionCode": "44180",
       "year": 2022,
-      "value": 37
+      "value": 54
     },
     {
-      "regionCode": "52210",
+      "regionCode": "44200",
       "year": 2022,
-      "value": 29
+      "value": 135
     },
     {
-      "regionCode": "52710",
+      "regionCode": "44210",
       "year": 2022,
-      "value": 55
+      "value": 80
     },
     {
-      "regionCode": "52720",
+      "regionCode": "44230",
       "year": 2022,
-      "value": 9
+      "value": 76
     },
     {
-      "regionCode": "52730",
-      "year": 2022,
-      "value": 8
-    },
-    {
-      "regionCode": "52740",
-      "year": 2022,
-      "value": 11
-    },
-    {
-      "regionCode": "52750",
-      "year": 2022,
-      "value": 12
-    },
-    {
-      "regionCode": "52770",
+      "regionCode": "44250",
       "year": 2022,
       "value": 14
     },
     {
-      "regionCode": "52790",
+      "regionCode": "44270",
       "year": 2022,
-      "value": 21
+      "value": 76
     },
     {
-      "regionCode": "52800",
+      "regionCode": "44710",
       "year": 2022,
-      "value": 23
+      "value": 34
     },
     {
-      "regionCode": "52000",
+      "regionCode": "44760",
       "year": 2022,
-      "value": 637
+      "value": 28
     },
     {
-      "regionCode": "52110",
-      "year": 2023,
-      "value": 181
+      "regionCode": "44770",
+      "year": 2022,
+      "value": 20
     },
     {
-      "regionCode": "52130",
-      "year": 2023,
-      "value": 90
+      "regionCode": "44790",
+      "year": 2022,
+      "value": 13
     },
     {
-      "regionCode": "52140",
-      "year": 2023,
-      "value": 107
-    },
-    {
-      "regionCode": "52180",
-      "year": 2023,
-      "value": 55
-    },
-    {
-      "regionCode": "52190",
-      "year": 2023,
+      "regionCode": "44800",
+      "year": 2022,
       "value": 38
     },
     {
-      "regionCode": "52210",
-      "year": 2023,
-      "value": 31
+      "regionCode": "44810",
+      "year": 2022,
+      "value": 52
     },
     {
-      "regionCode": "52710",
-      "year": 2023,
-      "value": 55
+      "regionCode": "44825",
+      "year": 2022,
+      "value": 25
     },
     {
-      "regionCode": "52720",
-      "year": 2023,
-      "value": 10
+      "regionCode": "44000",
+      "year": 2022,
+      "value": 931
     },
     {
-      "regionCode": "52730",
+      "regionCode": "44130",
       "year": 2023,
-      "value": 9
+      "value": 250
     },
     {
-      "regionCode": "52740",
+      "regionCode": "44150",
+      "year": 2023,
+      "value": 56
+    },
+    {
+      "regionCode": "44180",
+      "year": 2023,
+      "value": 62
+    },
+    {
+      "regionCode": "44200",
+      "year": 2023,
+      "value": 145
+    },
+    {
+      "regionCode": "44210",
+      "year": 2023,
+      "value": 86
+    },
+    {
+      "regionCode": "44230",
+      "year": 2023,
+      "value": 81
+    },
+    {
+      "regionCode": "44250",
+      "year": 2023,
+      "value": 15
+    },
+    {
+      "regionCode": "44270",
+      "year": 2023,
+      "value": 81
+    },
+    {
+      "regionCode": "44710",
+      "year": 2023,
+      "value": 32
+    },
+    {
+      "regionCode": "44760",
+      "year": 2023,
+      "value": 27
+    },
+    {
+      "regionCode": "44770",
+      "year": 2023,
+      "value": 21
+    },
+    {
+      "regionCode": "44790",
       "year": 2023,
       "value": 12
     },
     {
-      "regionCode": "52750",
+      "regionCode": "44800",
       "year": 2023,
-      "value": 12
+      "value": 40
     },
     {
-      "regionCode": "52770",
+      "regionCode": "44810",
       "year": 2023,
-      "value": 14
+      "value": 57
     },
     {
-      "regionCode": "52790",
-      "year": 2023,
-      "value": 22
-    },
-    {
-      "regionCode": "52800",
+      "regionCode": "44825",
       "year": 2023,
       "value": 24
     },
     {
-      "regionCode": "52000",
+      "regionCode": "44000",
       "year": 2023,
-      "value": 660
+      "value": 989
     },
     {
-      "regionCode": "52110",
+      "regionCode": "44130",
       "year": 2024,
-      "value": 198
+      "value": 268
     },
     {
-      "regionCode": "52130",
+      "regionCode": "44150",
+      "year": 2024,
+      "value": 61
+    },
+    {
+      "regionCode": "44180",
+      "year": 2024,
+      "value": 62
+    },
+    {
+      "regionCode": "44200",
+      "year": 2024,
+      "value": 145
+    },
+    {
+      "regionCode": "44210",
       "year": 2024,
       "value": 96
     },
     {
-      "regionCode": "52140",
+      "regionCode": "44230",
       "year": 2024,
-      "value": 115
+      "value": 83
     },
     {
-      "regionCode": "52180",
+      "regionCode": "44250",
       "year": 2024,
-      "value": 60
+      "value": 15
     },
     {
-      "regionCode": "52190",
+      "regionCode": "44270",
       "year": 2024,
-      "value": 39
+      "value": 82
     },
     {
-      "regionCode": "52210",
+      "regionCode": "44710",
       "year": 2024,
       "value": 33
     },
     {
-      "regionCode": "52710",
+      "regionCode": "44760",
       "year": 2024,
-      "value": 59
+      "value": 27
     },
     {
-      "regionCode": "52720",
+      "regionCode": "44770",
       "year": 2024,
-      "value": 14
+      "value": 22
     },
     {
-      "regionCode": "52730",
-      "year": 2024,
-      "value": 13
-    },
-    {
-      "regionCode": "52740",
+      "regionCode": "44790",
       "year": 2024,
       "value": 12
     },
     {
-      "regionCode": "52750",
+      "regionCode": "44800",
       "year": 2024,
-      "value": 13
+      "value": 42
     },
     {
-      "regionCode": "52770",
+      "regionCode": "44810",
       "year": 2024,
-      "value": 13
+      "value": 57
     },
     {
-      "regionCode": "52790",
+      "regionCode": "44825",
       "year": 2024,
-      "value": 21
+      "value": 24
     },
     {
-      "regionCode": "52800",
+      "regionCode": "44000",
       "year": 2024,
+      "value": 1029
+    },
+    {
+      "regionCode": "44130",
+      "year": 2025,
+      "value": 285
+    },
+    {
+      "regionCode": "44150",
+      "year": 2025,
+      "value": 80
+    },
+    {
+      "regionCode": "44180",
+      "year": 2025,
+      "value": 65
+    },
+    {
+      "regionCode": "44200",
+      "year": 2025,
+      "value": 160
+    },
+    {
+      "regionCode": "44210",
+      "year": 2025,
+      "value": 103
+    },
+    {
+      "regionCode": "44230",
+      "year": 2025,
+      "value": 83
+    },
+    {
+      "regionCode": "44250",
+      "year": 2025,
+      "value": 15
+    },
+    {
+      "regionCode": "44270",
+      "year": 2025,
+      "value": 91
+    },
+    {
+      "regionCode": "44710",
+      "year": 2025,
+      "value": 32
+    },
+    {
+      "regionCode": "44760",
+      "year": 2025,
+      "value": 29
+    },
+    {
+      "regionCode": "44770",
+      "year": 2025,
       "value": 23
     },
     {
-      "regionCode": "52000",
-      "year": 2024,
-      "value": 709
-    },
-    {
-      "regionCode": "52110",
-      "year": 2025,
-      "value": 209
-    },
-    {
-      "regionCode": "52130",
-      "year": 2025,
-      "value": 100
-    },
-    {
-      "regionCode": "52140",
-      "year": 2025,
-      "value": 121
-    },
-    {
-      "regionCode": "52180",
-      "year": 2025,
-      "value": 64
-    },
-    {
-      "regionCode": "52190",
-      "year": 2025,
-      "value": 43
-    },
-    {
-      "regionCode": "52210",
-      "year": 2025,
-      "value": 35
-    },
-    {
-      "regionCode": "52710",
-      "year": 2025,
-      "value": 63
-    },
-    {
-      "regionCode": "52720",
-      "year": 2025,
-      "value": 16
-    },
-    {
-      "regionCode": "52730",
-      "year": 2025,
-      "value": 13
-    },
-    {
-      "regionCode": "52740",
+      "regionCode": "44790",
       "year": 2025,
       "value": 12
     },
     {
-      "regionCode": "52750",
+      "regionCode": "44800",
       "year": 2025,
-      "value": 13
+      "value": 46
     },
     {
-      "regionCode": "52770",
+      "regionCode": "44810",
       "year": 2025,
-      "value": 13
+      "value": 61
     },
     {
-      "regionCode": "52790",
+      "regionCode": "44825",
       "year": 2025,
       "value": 23
     },
     {
-      "regionCode": "52800",
+      "regionCode": "44000",
       "year": 2025,
-      "value": 25
+      "value": 1108
     },
     {
-      "regionCode": "52000",
-      "year": 2025,
-      "value": 750
-    },
-    {
-      "regionCode": "52110",
+      "regionCode": "44130",
       "year": 2026,
-      "value": 225
+      "value": 295
     },
     {
-      "regionCode": "52130",
+      "regionCode": "44150",
+      "year": 2026,
+      "value": 84
+    },
+    {
+      "regionCode": "44180",
+      "year": 2026,
+      "value": 65
+    },
+    {
+      "regionCode": "44200",
+      "year": 2026,
+      "value": 172
+    },
+    {
+      "regionCode": "44210",
       "year": 2026,
       "value": 105
     },
     {
-      "regionCode": "52140",
+      "regionCode": "44230",
       "year": 2026,
-      "value": 131
+      "value": 87
     },
     {
-      "regionCode": "52180",
-      "year": 2026,
-      "value": 64
-    },
-    {
-      "regionCode": "52190",
-      "year": 2026,
-      "value": 47
-    },
-    {
-      "regionCode": "52210",
-      "year": 2026,
-      "value": 38
-    },
-    {
-      "regionCode": "52710",
-      "year": 2026,
-      "value": 63
-    },
-    {
-      "regionCode": "52720",
+      "regionCode": "44250",
       "year": 2026,
       "value": 16
     },
     {
-      "regionCode": "52730",
+      "regionCode": "44270",
       "year": 2026,
-      "value": 16
+      "value": 96
     },
     {
-      "regionCode": "52740",
+      "regionCode": "44710",
       "year": 2026,
-      "value": 19
+      "value": 34
     },
     {
-      "regionCode": "52750",
+      "regionCode": "44760",
       "year": 2026,
-      "value": 13
+      "value": 31
     },
     {
-      "regionCode": "52770",
-      "year": 2026,
-      "value": 14
-    },
-    {
-      "regionCode": "52790",
-      "year": 2026,
-      "value": 23
-    },
-    {
-      "regionCode": "52800",
+      "regionCode": "44770",
       "year": 2026,
       "value": 26
     },
     {
-      "regionCode": "52000",
+      "regionCode": "44790",
       "year": 2026,
-      "value": 800
+      "value": 12
+    },
+    {
+      "regionCode": "44800",
+      "year": 2026,
+      "value": 45
+    },
+    {
+      "regionCode": "44810",
+      "year": 2026,
+      "value": 65
+    },
+    {
+      "regionCode": "44825",
+      "year": 2026,
+      "value": 24
+    },
+    {
+      "regionCode": "44000",
+      "year": 2026,
+      "value": 1157
     }
   ]
 }

@@ -350,7 +350,8 @@ export function partitionUnmatched(
   const genuinelyUnmatched: SchoolRow[] = [];
   const noLocationSource: SchoolRow[] = [];
   for (const kess of unmatchedKess) {
-    (covered.has(kess.level) ? genuinelyUnmatched : noLocationSource).push(kess);
+    // Location CSV only covers operating (운영) elem/mid/high schools; 특수학교 and 휴교 rows are structurally absent.
+    (covered.has(kess.level) && kess.status !== "휴교" ? genuinelyUnmatched : noLocationSource).push(kess);
   }
   return { genuinelyUnmatched, noLocationSource };
 }

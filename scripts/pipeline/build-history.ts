@@ -9,8 +9,12 @@ import { writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import type { SchoolsFile } from "../../src/lib/schools/types";
+import { ACTIVE_PROFILE } from "../../src/lib/profiles";
 import { buildGrades, buildHistory, type Survey } from "./lib/history";
-import * as lineage from "./school-lineage";
+import * as jeonbukLineage from "./school-lineage";
+import * as chungnamLineage from "./school-lineage-chungnam";
+
+const lineage = ACTIVE_PROFILE.id === "chungnam" ? chungnamLineage : jeonbukLineage;
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const INTERIM_DIR = path.join(ROOT, "data/interim");

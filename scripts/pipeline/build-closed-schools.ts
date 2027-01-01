@@ -24,11 +24,14 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import type { ClosedSchoolsFile } from "../../src/lib/closedSchools/types";
+import { ACTIVE_PROFILE } from "../../src/lib/profiles";
 import { parseClosedSchoolsCsv } from "./lib/closed-schools";
 import {
   CLOSED_SCHOOLS_CSV_PREFIX,
   CLOSED_SCHOOLS_PUBLISHED_AT,
   CLOSED_SCHOOLS_SOURCE,
+  KESS_STATS_SOURCE,
+  OFFICIAL_REFERENCE_DATE,
   referenceDateFromFilename,
 } from "./sources";
 
@@ -75,6 +78,20 @@ function readNewestCommittedInterim(): ClosedSchoolsFile {
  * result for build-indicators.ts to aggregate into the 3 indicator files.
  */
 export async function buildClosedSchoolsInterim(): Promise<ClosedSchoolsFile> {
+  if (!ACTIVE_PROFILE.files.closedSchoolsCsvPrefix) {
+    const result: ClosedSchoolsFile = {
+      referenceDate: OFFICIAL_REFERENCE_DATE,
+      publishedAt: OFFICIAL_REFERENCE_DATE,
+      source: { name: `${KESS_STATS_SOURCE.name} (폐교재산 미수록)`, url: KESS_STATS_SOURCE.url, year: Number(OFFICIAL_REFERENCE_DATE.slice(0, 4)) },
+      rows: [],
+    };
+    await mkdir(PUBLIC_DATA_DIR, { recursive: true });
+    const publicPath = path.join(PUBLIC_DATA_DIR, "closed-schools.json");
+    await writeFile(publicPath, JSON.stringify(result, null, 2));
+    console.log(`[build-closed-schools] profile ${ACTIVE_PROFILE.id}: closedSchoolsCsvPrefix 미설정 — 빈 closed-schools.json 작성`);
+    return result;
+  }
+
   const csvFilename = findRawCsvFile();
   let result: ClosedSchoolsFile;
 

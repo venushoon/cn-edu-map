@@ -9,64 +9,68 @@
   },
   "rows": [
     {
-      "regionCode": "52110",
-      "value": 225
+      "regionCode": "44130",
+      "value": 295
     },
     {
-      "regionCode": "52130",
+      "regionCode": "44150",
+      "value": 84
+    },
+    {
+      "regionCode": "44180",
+      "value": 65
+    },
+    {
+      "regionCode": "44200",
+      "value": 172
+    },
+    {
+      "regionCode": "44210",
       "value": 105
     },
     {
-      "regionCode": "52140",
-      "value": 131
+      "regionCode": "44230",
+      "value": 87
     },
     {
-      "regionCode": "52180",
-      "value": 64
-    },
-    {
-      "regionCode": "52190",
-      "value": 47
-    },
-    {
-      "regionCode": "52210",
-      "value": 38
-    },
-    {
-      "regionCode": "52710",
-      "value": 63
-    },
-    {
-      "regionCode": "52720",
+      "regionCode": "44250",
       "value": 16
     },
     {
-      "regionCode": "52730",
-      "value": 16
+      "regionCode": "44270",
+      "value": 96
     },
     {
-      "regionCode": "52740",
-      "value": 19
+      "regionCode": "44710",
+      "value": 34
     },
     {
-      "regionCode": "52750",
-      "value": 13
+      "regionCode": "44760",
+      "value": 31
     },
     {
-      "regionCode": "52770",
-      "value": 14
-    },
-    {
-      "regionCode": "52790",
-      "value": 23
-    },
-    {
-      "regionCode": "52800",
+      "regionCode": "44770",
       "value": 26
     },
     {
-      "regionCode": "52000",
-      "value": 800
+      "regionCode": "44790",
+      "value": 12
+    },
+    {
+      "regionCode": "44800",
+      "value": 45
+    },
+    {
+      "regionCode": "44810",
+      "value": 65
+    },
+    {
+      "regionCode": "44825",
+      "value": 24
+    },
+    {
+      "regionCode": "44000",
+      "value": 1157
     }
   ]
 }

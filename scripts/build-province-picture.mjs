@@ -16,9 +16,12 @@ const OUT = "src/components/sheet/province";
 const SCREEN = { width: 1640, height: 720 };
 const CUT = { x: 46, y: 45, width: 1200, height: 630 };
 /** Where the middle of the province goes on that screen. */
-const MIDDLE = { lngLat: [126.95, 35.72], at: [820, 410], zoom: 8.24, pitch: 45 };
+const MIDDLE = { lngLat: [126.80, 36.52], at: [820, 410], zoom: 8.15, pitch: 45 };
 
-const browser = await chromium.launch({ channel: "chromium", args: ["--enable-gpu", "--enable-unsafe-webgpu", "--ignore-gpu-blocklist"] });
+const browser = await chromium.launch({
+  ...(process.env.PW_CHROME_EXEC ? { executablePath: process.env.PW_CHROME_EXEC } : { channel: "chromium" }),
+  args: ["--enable-gpu", "--enable-unsafe-webgpu", "--ignore-gpu-blocklist"],
+});
 const page = await browser.newPage({ viewport: SCREEN, deviceScaleFactor: 2 });
 await page.goto(`${url}/?scene=city`);
 await page.locator('#school-map[data-world^="web"]').waitFor({ timeout: 60000 });
@@ -40,7 +43,7 @@ const view = await page.evaluate(({ screen, cut, middle }) => {
   const matrix = [x.map((v, i) => v - cut.x * w[i]), y.map((v, i) => v - cut.y * w[i]), w];
 
   let worst = 0;
-  for (const place of [[126.1, 35.3], [127.9, 35.4], [126.5, 36.1], [127.15, 35.82]]) {
+  for (const place of [[126.15, 36.15], [127.55, 36.15], [126.30, 36.90], [127.15, 36.82]]) {
     const [cx, cy] = viewport.projectFlat(place), point = [cx - origin[0], cy - origin[1], 0, 1];
     const [px, py, pw] = matrix.map((line) => line.reduce((sum, v, i) => sum + v * point[i], 0)), [ex, ey] = viewport.project(place);
     worst = Math.max(worst, Math.hypot(px / pw - (ex - cut.x), py / pw - (ey - cut.y)));

@@ -9,64 +9,68 @@
   },
   "rows": [
     {
-      "regionCode": "52110",
-      "value": 36.76510067114094
+      "regionCode": "44130",
+      "value": 36.6985294117647
     },
     {
-      "regionCode": "52130",
-      "value": 27.48148148148148
+      "regionCode": "44150",
+      "value": 21.39622641509434
     },
     {
-      "regionCode": "52140",
-      "value": 25.69811320754717
+      "regionCode": "44180",
+      "value": 20.65909090909091
     },
     {
-      "regionCode": "52180",
-      "value": 18.53030303030303
+      "regionCode": "44200",
+      "value": 38.42696629213483
     },
     {
-      "regionCode": "52190",
-      "value": 19.79591836734694
+      "regionCode": "44210",
+      "value": 27.72222222222222
     },
     {
-      "regionCode": "52210",
-      "value": 17.072727272727274
+      "regionCode": "44230",
+      "value": 21.423728813559322
     },
     {
-      "regionCode": "52710",
-      "value": 24.215686274509803
+      "regionCode": "44250",
+      "value": 36.45454545454545
     },
     {
-      "regionCode": "52720",
-      "value": 12.642857142857142
+      "regionCode": "44270",
+      "value": 25.910714285714285
     },
     {
-      "regionCode": "52730",
-      "value": 14.166666666666666
+      "regionCode": "44710",
+      "value": 17.214285714285715
     },
     {
-      "regionCode": "52740",
-      "value": 13.571428571428571
+      "regionCode": "44760",
+      "value": 17.771428571428572
     },
     {
-      "regionCode": "52750",
-      "value": 12.56
+      "regionCode": "44770",
+      "value": 15.78125
     },
     {
-      "regionCode": "52770",
-      "value": 13.28
+      "regionCode": "44790",
+      "value": 14.529411764705882
     },
     {
-      "regionCode": "52790",
-      "value": 16.475
+      "regionCode": "44800",
+      "value": 24.675
     },
     {
-      "regionCode": "52800",
-      "value": 15.45945945945946
+      "regionCode": "44810",
+      "value": 19.976744186046513
     },
     {
-      "regionCode": "52000",
-      "value": 23.390146471371505
+      "regionCode": "44825",
+      "value": 15.310344827586206
+    },
+    {
+      "regionCode": "44000",
+      "value": 26.46418732782369
     }
   ]
 }

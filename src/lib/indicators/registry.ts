@@ -9,6 +9,7 @@
  * and by scripts/pipeline/build-indicators.ts under tsx.
  */
 import { formatArea, formatDecimal, formatInt, formatPercent } from "../format";
+import { ACTIVE_PROFILE } from "../profiles";
 import type { IndicatorDef, IndicatorSource } from "./types";
 
 const KESS_SOURCE: IndicatorSource = {
@@ -42,7 +43,7 @@ const CLOSED_SCHOOLS_SOURCE: IndicatorSource = {
  */
 export const CLOSED_SCHOOLS_AGGREGATE_FILE = "interim/closed-schools";
 
-export const INDICATORS: IndicatorDef[] = [
+export const ALL_INDICATORS: IndicatorDef[] = [
   {
     id: "students_total",
     group: "scale",
@@ -91,7 +92,7 @@ export const INDICATORS: IndicatorDef[] = [
     format: (v) => formatDecimal(v, 1),
     source: KESS_SOURCE,
     aggregate: { kind: "ratio", numerator: "students", denominator: "classes" },
-    description: "학급당 학생수가 낮을수록 소규모·분산 배치 경향입니다. 전북 평균과 비교하세요.",
+    description: `학급당 학생수가 낮을수록 소규모·분산 배치 경향입니다. ${ACTIVE_PROFILE.province.shortName} 평균과 비교하세요.`,
   },
   {
     id: "teachers_total",
@@ -308,6 +309,12 @@ export const INDICATORS: IndicatorDef[] = [
     caveat: "기준: 하단 출처의 기준일이 속한 연도를 포함해 최근 10개년(폐교연도 기준)을 집계합니다. 전북특별자치도교육청 폐교재산 현황 기준(하단 출처의 기준일 참조).",
   },
 ];
+
+export const INDICATORS: IndicatorDef[] = ACTIVE_PROFILE.files.closedSchoolsCsvPrefix
+  ? ALL_INDICATORS
+  : ALL_INDICATORS.filter(
+      (def) => !(def.aggregate.kind === "external" && def.aggregate.file === CLOSED_SCHOOLS_AGGREGATE_FILE),
+    );
 
 export const INDICATOR_IDS: string[] = INDICATORS.map((d) => d.id);
 

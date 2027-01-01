@@ -1,72 +1,76 @@
 {
   "id": "closed_schools_unused",
   "year": 2026,
-  "referenceDate": "2026-07-16",
+  "referenceDate": "2026-04-01",
   "source": {
-    "name": "전북특별자치도교육청 폐교재산 현황(공공데이터포털)",
-    "url": "https://www.data.go.kr/data/15021709/fileData.do",
+    "name": "한국교육개발원 교육통계서비스(KESS) 교육기본통계 학교별 데이터셋 (폐교재산 미수록)",
+    "url": "https://kess.kedi.re.kr/contents/dataset",
     "year": 2026
   },
   "rows": [
     {
-      "regionCode": "52110",
-      "value": 1
+      "regionCode": "44130",
+      "value": null
     },
     {
-      "regionCode": "52130",
-      "value": 9
+      "regionCode": "44150",
+      "value": null
     },
     {
-      "regionCode": "52140",
-      "value": 1
+      "regionCode": "44180",
+      "value": null
     },
     {
-      "regionCode": "52180",
-      "value": 1
+      "regionCode": "44200",
+      "value": null
     },
     {
-      "regionCode": "52190",
-      "value": 0
+      "regionCode": "44210",
+      "value": null
     },
     {
-      "regionCode": "52210",
-      "value": 0
+      "regionCode": "44230",
+      "value": null
     },
     {
-      "regionCode": "52710",
-      "value": 0
+      "regionCode": "44250",
+      "value": null
     },
     {
-      "regionCode": "52720",
-      "value": 0
+      "regionCode": "44270",
+      "value": null
     },
     {
-      "regionCode": "52730",
-      "value": 2
+      "regionCode": "44710",
+      "value": null
     },
     {
-      "regionCode": "52740",
-      "value": 0
+      "regionCode": "44760",
+      "value": null
     },
     {
-      "regionCode": "52750",
-      "value": 1
+      "regionCode": "44770",
+      "value": null
     },
     {
-      "regionCode": "52770",
-      "value": 0
+      "regionCode": "44790",
+      "value": null
     },
     {
-      "regionCode": "52790",
-      "value": 1
+      "regionCode": "44800",
+      "value": null
     },
     {
-      "regionCode": "52800",
-      "value": 8
+      "regionCode": "44810",
+      "value": null
     },
     {
-      "regionCode": "52000",
-      "value": 24
+      "regionCode": "44825",
+      "value": null
+    },
+    {
+      "regionCode": "44000",
+      "value": null
     }
   ]
 }

@@ -4,7 +4,7 @@ import { josa } from "es-hangul";
 import { z } from "zod";
 
 import type { MapCommand } from "../commands/mapCommand";
-import { PROVINCE_CODE, type RegionCode } from "../geo/regions";
+import { PROVINCE_CODE, REGIONS, type RegionCode } from "../geo/regions";
 import { calculate, OPERATIONS } from "./lookups/calculate";
 import { closedSchools, educationQuestion } from "./lookups/questions";
 import { compareRegions, isYearly, regionYears, studentsByGrade } from "./lookups/regions";
@@ -75,7 +75,7 @@ const tool = <Shape extends z.ZodObject>(name: string, description: string, inpu
 
 const TOOLS = [
   tool("compare_regions",
-    `One indicator for ${PROVINCE} and its 14 시군, with ranks and shares, or with the change between two surveys. Use it for "which 시군", for ranks, and for the value of one 시군 next to the others.`,
+    `One indicator for ${PROVINCE} and its ${REGIONS.length} 시군, with ranks and shares, or with the change between two surveys. Use it for "which 시군", for ranks, and for the value of one 시군 next to the others.`,
     z.object({
       indicator: z.enum(INDICATOR_NAMES),
       year: year.optional().describe("The survey to show. Leave out for the newest."),

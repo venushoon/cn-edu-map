@@ -39,6 +39,7 @@ import { regionName, type RegionCode } from "@/lib/geo/regions";
 import { absentSchool, factsForYear } from "@/lib/history/year";
 import { useLatestData, useSchoolHistory, useYear, YearProvider } from "@/lib/history/YearProvider";
 import { indicatorById } from "@/lib/indicators/registry";
+import { ACTIVE_PROFILE } from "@/lib/profiles";
 import { ANALYSIS_REQUEST_EVENT, MAP_VIEWS, storyParser, useMapQuery } from "@/lib/state/urlState";
 import { afterFilterUpdate } from "@/lib/state/filterHistory";
 
@@ -77,7 +78,7 @@ function DataErrorMessage({ error }: { error: string }) {
 
 const ACTIONS: FindItem[] = [
   { id: "action:story", kind: "action", name: "이야기로 보기", detail: "지도가 차례로 보여주는 여섯 장면", command: { story: 1 } },
-  { id: "action:province", kind: "action", name: "전북 전체 보기", detail: "처음 자리로", command: { region: null, school: null } },
+  { id: "action:province", kind: "action", name: `${ACTIVE_PROFILE.province.shortName} 전체 보기`, detail: "처음 자리로", command: { region: null, school: null } },
   { id: "action:city", kind: "action", name: SCENE_NAMES.city, detail: "학교마다 학생 수만큼 빛나는 화면", also: ["빛", "3D", "기둥"], command: { scene: "city" } },
   { id: "action:flat", kind: "action", name: SCENE_NAMES.flat, detail: "위에서 내려다보는 화면", also: ["2D"], command: { scene: "flat" } },
 ];

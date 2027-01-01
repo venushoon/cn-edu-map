@@ -21,7 +21,9 @@ const LEVEL = new Map(SCHOOL_LEVEL_ORDER.map((level) => [SCHOOL_LEVEL_NAMES[leve
 const QUESTION = new Map([
   "designation", "special-classes", "special-students", "special-schools", "unused-share", "basic-centers", "libraries",
   "librarian-schools", "care-pilots", "care-centers", "wee-centers", "counselor-schools", "career-regions", "ai-focus-schools",
-].map((metric) => [METRIC_LABELS[metric], { metric, issue: PUBLISHED_ISSUES.find(({ metrics }) => metrics.includes(metric))! }]));
+]
+  .filter((metric) => PUBLISHED_ISSUES.some(({ metrics }) => metrics.includes(metric)))
+  .map((metric) => [METRIC_LABELS[metric], { metric, issue: PUBLISHED_ISSUES.find(({ metrics }) => metrics.includes(metric))! }]));
 
 export const REGION_NAMES = [...REGION.keys()], REGION_CODES = [...REGION.values()];
 export const INDICATOR_NAMES = [...INDICATOR.keys()], MAP_INDICATOR_NAMES = [...ON_MAP.keys()], QUESTION_NAMES = [...QUESTION.keys()];

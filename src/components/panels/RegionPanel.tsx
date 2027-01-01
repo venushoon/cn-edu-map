@@ -393,6 +393,7 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
         )}
       </section>}
 
+      {ACTIVE_PROFILE.files.closedSchoolsCsvPrefix && (
       <section className="mb-4">
         <details data-testid="closed-schools-section">
           <summary className="cursor-pointer text-xs text-ink-muted hover:text-ink">
@@ -420,6 +421,7 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
           )}
         </details>
       </section>
+      )}
 
     </div>
   );

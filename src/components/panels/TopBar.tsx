@@ -98,8 +98,8 @@ export default function TopBar({ bundle, onExploreIssues, onFind, onStory }: Top
         </button>
       )}
     </header>
-    <section aria-label="전북 교육 현황" className="cyber-kpi-rail flex min-w-0 items-center gap-3">
-      <span className="hidden shrink-0 text-[11px] font-bold tracking-[0.08em] text-accent-text lg:block">전북 현황</span>
+    <section aria-label={`${ACTIVE_PROFILE.province.shortName} 교육 현황`} className="cyber-kpi-rail flex min-w-0 items-center gap-3">
+      <span className="hidden shrink-0 text-[11px] font-bold tracking-[0.08em] text-accent-text lg:block">{ACTIVE_PROFILE.province.shortName} 현황</span>
       <div className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain">
         {bundle ? (
           <KpiTiles indicators={bundle.indicators} series={bundle.series} manifest={bundle.manifest} />

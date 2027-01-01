@@ -32,11 +32,13 @@ export function schoolsForYear(schools: readonly School[], history: SchoolHistor
     const past = history.schools[school.id];
     if (!past || !openIn(past, index)) return [];
     const name = past.formerNames?.find((former) => year <= former.until)?.name;
+    const formerBranch = past.formerBranches?.find((former) => year <= former.until);
     const site = past.formerSites?.find((former) => former.from <= year && year <= former.to);
     return [{
       ...school,
       ...numbers(past),
       ...(name ? { name } : {}),
+      ...(formerBranch ? { branch: formerBranch.branch } : {}),
       ...(site ? { lat: site.lat, lng: site.lng, near: site.near } : {}),
       ...(name || site ? { later: { ...(name ? { name: school.name } : {}), ...(site ? { moved: true as const } : {}) } } : {}),
     }];
@@ -111,7 +113,11 @@ export function factsForYear(latest: EducationIssuesFile, history: SchoolHistory
     statsReferenceDate: history.referenceDates[index],
     schools: Object.fromEntries([
       ...Object.entries(history.schools).filter(([, past]) => openIn(past, index))
-        .map(([id, past]) => [id, facts(past, latest.schools[id].kediCode, latest.schools[id].isMain)] as const),
+        .map(([id, past]) => {
+          const formerBranch = past.formerBranches?.find((former) => year <= former.until);
+          const isMain = formerBranch ? !formerBranch.branch : latest.schools[id].isMain;
+          return [id, facts(past, latest.schools[id].kediCode, isMain)] as const;
+        }),
       ...history.closed.filter((past) => openIn(past, index)).map((past) => [past.id, facts(past, "", !past.branch)] as const),
     ]),
   };

@@ -11,7 +11,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { CLOSED_SCHOOLS_AGGREGATE_FILE, INDICATORS } from "../../src/lib/indicators/registry";
+import { ALL_INDICATORS, CLOSED_SCHOOLS_AGGREGATE_FILE, INDICATORS } from "../../src/lib/indicators/registry";
 import type {
   IndicatorFile,
   IndicatorRow,
@@ -180,10 +180,6 @@ async function main(): Promise<void> {
   let closedSchoolsResult: ClosedSchoolsFile | undefined;
   if (closedDefs.length > 0) {
     closedSchoolsResult = await buildClosedSchoolsInterim();
-    // Fix round 1/5, finding 4: fail loudly if a future CSV refresh's
-    // sources.ts constant (CLOSED_SCHOOLS_PUBLISHED_AT) or filename-derived
-    // referenceDate is ever set inconsistently (게시일 < 기준일 is never
-    // valid for a real 공공데이터포털 dataset).
     assertPublishedAtNotBeforeReferenceDate(closedSchoolsResult.referenceDate, closedSchoolsResult.publishedAt);
     const aggregated = aggregateClosedSchools(closedSchoolsResult.rows, closedSchoolsResult.referenceDate);
 
@@ -204,6 +200,20 @@ async function main(): Promise<void> {
       await writeFile(path.join(INDICATORS_DIR, `${def.id}.json`), JSON.stringify(indicatorFile, null, 2));
       manifestIndicators[def.id] = { years: [latestYear] };
       console.log(`[build-indicators] ${def.id}: indicators/${def.id}.json (external:closed-schools, no series file)`);
+    }
+  } else {
+    // Still write empty closed-schools.json + placeholder closed_schools*.json so static imports in ask/data.ts remain valid without stale Jeonbuk data.
+    const emptyClosed = await buildClosedSchoolsInterim();
+    const emptyRows: IndicatorRow[] = [...REGION_TABLE.map((r) => ({ regionCode: r.code, value: null })), { regionCode: PROVINCE_CODE, value: null }];
+    for (const def of ALL_INDICATORS.filter((d) => d.aggregate.kind === "external" && d.aggregate.file === CLOSED_SCHOOLS_AGGREGATE_FILE)) {
+      const placeholder: IndicatorFile = {
+        id: def.id,
+        year: latestYear,
+        referenceDate: emptyClosed.referenceDate,
+        source: emptyClosed.source,
+        rows: emptyRows,
+      };
+      await writeFile(path.join(INDICATORS_DIR, `${def.id}.json`), JSON.stringify(placeholder, null, 2));
     }
   }
 

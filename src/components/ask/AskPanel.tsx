@@ -5,6 +5,7 @@ import { Fragment, useEffect, useEffectEvent, useLayoutEffect, useRef } from "re
 import { examples, quotedIn, waits, type Turn } from "@/lib/ask/turns";
 import { LONGEST_QUESTION, REMEMBERED, type Place, type Spot } from "@/lib/ask/types";
 import type { RunCommand } from "@/lib/commands/useMapCommand";
+import { ACTIVE_PROFILE } from "@/lib/profiles";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import EvidenceTable, { spotId } from "./EvidenceTable";
 import { useAsk } from "./useAsk";
@@ -26,7 +27,7 @@ const STAGES: Record<Turn["stage"], string> = {
 };
 const FAILURES: Record<NonNullable<Turn["failed"]>, { says: string; again?: true }> = {
   unproven: { says: "답에 쓴 숫자를 자료에서 모두 확인하지 못해 답을 보여드리지 않습니다.", again: true },
-  refused: { says: "이 질문에는 답하지 않습니다. 전북의 학교와 학생에 대해 물어보세요." },
+  refused: { says: `이 질문에는 답하지 않습니다. ${ACTIVE_PROFILE.province.shortName}의 학교와 학생에 대해 물어보세요.` },
   busy: { says: "지금은 질문이 많아 답하지 못합니다. 잠시 뒤에 다시 물어보세요.", again: true },
   limit: { says: "짧은 시간에 너무 많이 물었습니다. 10분 뒤에 다시 물어보세요.", again: true },
   spent: { says: "이번 달에 답할 수 있는 양을 모두 썼습니다. 지도와 찾기는 그대로 쓸 수 있습니다." },
@@ -133,7 +134,7 @@ export default function AskPanel({ open, draft, about, run, onClose }: AskPanelP
           enterKeyHint="send"
           aria-label="질문"
           aria-describedby="ask-note"
-          placeholder="전북의 학교와 학생에 대해 물어보세요"
+          placeholder={`${ACTIVE_PROFILE.province.shortName}의 학교와 학생에 대해 물어보세요`}
           onKeyDown={(event) => {
             // Enter also ends a syllable that is still being put together.
             if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;

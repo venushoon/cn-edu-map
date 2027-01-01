@@ -24,7 +24,9 @@ export function schoolsNamed(name: string) {
 }
 
 const { shortName: PROVINCE, name: PROVINCE_NAME } = ACTIVE_PROFILE.province;
-const NAMES = new Map<string, string[]>([PROVINCE, PROVINCE_NAME, "전라북도"].map((name) => [name, [PROVINCE_CODE]]));
+const NAMES = new Map<string, string[]>(
+  [...new Set([PROVINCE, PROVINCE_NAME, ...ACTIVE_PROFILE.schoolData.addressPrefixes])].map((name) => [name, [PROVINCE_CODE]]),
+);
 for (const { code, name } of REGIONS) for (const one of [name, name.slice(0, -1)]) NAMES.set(one, [code]);
 for (const { school, names } of SCHOOLS) for (const name of names) NAMES.set(name, [...(NAMES.get(name) ?? []), school]);
 const LONGEST = Math.max(...[...NAMES.keys()].map(({ length }) => length));
