@@ -4,6 +4,7 @@ import { EDUCATION_ISSUES, POLICY_SOURCE } from "./chungnam/issues";
 /** 충청남도 교육통계 지도 프로필 (KESS 교육기본통계 중심). */
 export const chungnamProfile: RegionProfile = {
   id: "chungnam",
+  siteUrl: "https://cn-edu-map.vercel.app",
   province: { name: "충청남도", shortName: "충남", aggregateCode: "44000" },
   regions: [
     { code: "44130", name: "천안시" }, { code: "44150", name: "공주시" },

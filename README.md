@@ -15,10 +15,10 @@
 
 ## 지원 프로필
 
-- `chungnam` (기본): 충남 15개 시·군 3D 교육통계 지도 (`public/data`, `public/world`)
-- `asan`: 아산시 17개 읍·면·동 3D 교육통계 지도 (`public/profiles/asan/{data,world}`)
-- `cheonan`: 천안시 31개 읍·면·동(동남·서북구 통합) 3D 교육통계 지도 (`public/profiles/cheonan/{data,world}`)
-- `dangjin`: 당진시 14개 읍·면·동 3D 교육통계 지도 (`public/profiles/dangjin/{data,world}`)
+- `chungnam` (기본): 충남 15개 시·군 3D 교육통계 지도 (`public/data`, `public/world`) — [cn-edu-map.vercel.app](https://cn-edu-map.vercel.app)
+- `asan`: 아산시 17개 읍·면·동 3D 교육통계 지도 (`public/profiles/asan/{data,world}`) — [asan-edu-map.vercel.app](https://asan-edu-map.vercel.app)
+- `cheonan`: 천안시 31개 읍·면·동(동남·서북구 통합) 3D 교육통계 지도 (`public/profiles/cheonan/{data,world}`) — [cheonan-edu-map.vercel.app](https://cheonan-edu-map.vercel.app)
+- `dangjin`: 당진시 14개 읍·면·동 3D 교육통계 지도 (`public/profiles/dangjin/{data,world}`) — [dangjin-edu-map.vercel.app](https://dangjin-edu-map.vercel.app)
 - 다른 시·군도 `createCityProfile`([src/lib/profiles/city.ts](src/lib/profiles/city.ts))로 동일 저장소에 추가할 수 있습니다. 자세한 절차는 [docs/REGION_PROFILE.md](docs/REGION_PROFILE.md)를 참고하세요.
 
 ## 실행 방법

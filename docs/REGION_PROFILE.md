@@ -8,6 +8,7 @@
    - `sggCodes`: `admdongkor`의 5자리 시군구 코드 (예: 아산 `["44200"]`, 천안 `["44131", "44133"]`, 당진 `["44270"]`)
    - `neighborSggCodes`: 배경 실루엣으로 그릴 인접 시군구 코드 목록
    - `regions`: 해당 시·군의 8자리 행정동 코드(`adm_cd`)와 읍·면·동 이름 목록
+   - `siteUrl`: (선택) 기본 공개 도메인(OG·canonical·sitemap용, `NEXT_PUBLIC_SITE_URL` 미지정 시 사용)
    - `officialValidation`: (선택) KESS 연도별 검증치
 2. `src/lib/profiles/index.ts`의 `PROFILES`에 새 profile을 등록합니다.
 3. `data/manual-asan/`을 복사해 `data/manual-<지역ID>/`를 만들고 `population-designations.json`의 행정동 코드를 채웁니다. (좌표가 없는 시내 동 지역 학교가 있다면 `school-emd-overrides.json`으로 수동 보정할 수 있습니다.)

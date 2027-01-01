@@ -5,6 +5,7 @@ export const dangjinProfile = createCityProfile({
   id: "dangjin",
   name: "당진시",
   shortName: "당진",
+  siteUrl: "https://dangjin-edu-map.vercel.app",
   aggregateCode: "44270",
   sggCodes: ["44270"],
   // 서산시(44210)·예산군(44810)·아산시(44200)·평택시(41220)·화성시만세구(41591)

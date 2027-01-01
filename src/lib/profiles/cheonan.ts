@@ -5,6 +5,7 @@ export const cheonanProfile = createCityProfile({
   id: "cheonan",
   name: "천안시",
   shortName: "천안",
+  siteUrl: "https://cheonan-edu-map.vercel.app",
   aggregateCode: "44130",
   // 천안시동남구(44131) + 천안시서북구(44133) 통합
   sggCodes: ["44131", "44133"],

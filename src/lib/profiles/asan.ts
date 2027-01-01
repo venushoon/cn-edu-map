@@ -5,6 +5,7 @@ export const asanProfile = createCityProfile({
   id: "asan",
   name: "아산시",
   shortName: "아산",
+  siteUrl: "https://asan-edu-map.vercel.app",
   aggregateCode: "44200",
   sggCodes: ["44200"],
   // 천안시동남구(44131)·천안시서북구(44133)·공주시(44150)·당진시(44270)·예산군(44810)·평택시(41220)
