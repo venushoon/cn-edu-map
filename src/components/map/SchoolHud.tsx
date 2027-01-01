@@ -7,6 +7,7 @@ import type { MapMetricSpec } from "@/lib/mapMetrics";
 import type { School } from "@/lib/schools/types";
 import { chartValueText } from "@/lib/schools/chart";
 import { regionName, type RegionCode } from "@/lib/geo/regions";
+import { UNIT_LABEL_PLAIN } from "@/lib/profiles/paths";
 import { SCHOOL_LEVEL_LABELS } from "@/lib/schoolVisuals";
 import { schoolPath } from "@/lib/sheet/paths";
 import SchoolYears from "@/components/panels/SchoolYears";
@@ -112,7 +113,7 @@ export default function SchoolHud({
         )}
         <div className="mt-2 flex flex-wrap items-center gap-x-4 text-xs font-semibold text-accent">
           <Link href={schoolPath(school.id)} prefetch={false} className="flex min-h-11 items-center underline underline-offset-2 lg:min-h-9">페이지로 보기</Link>
-          {onStatistics && <button type="button" onClick={() => onStatistics(school.regionCode as RegionCode)} className="min-h-9 text-xs underline underline-offset-2">해당 시군 통계 보기</button>}
+          {onStatistics && <button type="button" onClick={() => onStatistics(school.regionCode as RegionCode)} className="min-h-9 text-xs underline underline-offset-2">해당 {UNIT_LABEL_PLAIN} 통계 보기</button>}
         </div>
         </div>
       </section>

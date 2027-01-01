@@ -6,6 +6,7 @@ import type { SchoolRow } from "./lib/kess-xlsx";
 import type { EducationIssuesFile } from "../../src/lib/issues/types";
 import { PROVINCE_CODE, REGION_CODES } from "../../src/lib/geo/regions";
 import { ACTIVE_PROFILE } from "../../src/lib/profiles";
+import { DATA_PUBLIC_DIR, INTERIM_DIR_REL, UNIT_LABEL_PLAIN } from "../../src/lib/profiles/paths";
 import { INCLUDED_STATUSES } from "./sources";
 import { assertIssueData } from "../../src/lib/issues/validate";
 
@@ -15,11 +16,11 @@ const root = path.resolve(
 );
 const read = async (file: string) =>
   JSON.parse(await readFile(path.join(root, file), "utf8"));
-const schools: SchoolsFile = await read("public/data/schools.json");
+const schools: SchoolsFile = await read(`${DATA_PUBLIC_DIR}/schools.json`);
 const year = Number(schools.referenceDate.stats.slice(0, 4));
 const kess: { year: number; referenceDate: string; rows: SchoolRow[] } =
-  await read(`data/interim/kess-${year}.json`);
-const manifest = await read("public/data/manifest.json");
+  await read(`${INTERIM_DIR_REL}/kess-${year}.json`);
+const manifest = await read(`${DATA_PUBLIC_DIR}/manifest.json`);
 if (
   manifest.latestYear !== year ||
   kess.year !== year ||
@@ -61,7 +62,7 @@ const years: number[] = manifest.indicators.students_total.years;
 const sum = (rows: SchoolRow[], field: "students" | "classes" | "specialStudents" | "specialClasses") =>
   rows.some(r => r[field] === null) ? null : rows.reduce((n, r) => n + r[field]!, 0);
 for (const trendYear of years) {
-  const snapshot = await read(`data/interim/kess-${trendYear}.json`);
+  const snapshot = await read(`${INTERIM_DIR_REL}/kess-${trendYear}.json`);
   if (snapshot.year !== trendYear || !snapshot.referenceDate.startsWith(`${trendYear}-`))
     throw new Error(`특수교육 추이 기준연도 불일치: ${trendYear}`);
   const rows: SchoolRow[] = snapshot.rows.filter((r: SchoolRow) => INCLUDED_STATUSES.includes(r.status));
@@ -86,9 +87,9 @@ const data: EducationIssuesFile = {
 };
 assertIssueData(data, schools);
 await writeFile(
-  path.join(root, "public/data/education-issues.json"),
+  path.join(root, `${DATA_PUBLIC_DIR}/education-issues.json`),
   JSON.stringify(data, null, 2) + "\n",
 );
 console.log(
-  `교육문제 자료 생성: ${schools.schools.length}개 학교 · ${REGION_CODES.length}개 시군 · ${data.statsReferenceDate}`,
+  `교육문제 자료 생성: ${schools.schools.length}개 학교 · ${REGION_CODES.length}개 ${UNIT_LABEL_PLAIN} · ${data.statsReferenceDate}`,
 );

@@ -12,6 +12,7 @@ import Words from "@/components/ui/Words";
 import { formatInt } from "@/lib/format";
 import { REGION_CODES } from "@/lib/geo/regions";
 import { ACTIVE_PROFILE } from "@/lib/profiles";
+import { UNIT_LABEL_PLAIN } from "@/lib/profiles/paths";
 import { HISTORY } from "@/lib/sheet/data";
 import { sheetMetadata } from "@/lib/sheet/metadata";
 import { regionPath } from "@/lib/sheet/paths";
@@ -75,7 +76,7 @@ export default async function RegionPage({ params }: Props) {
       </SheetSection>
     )}
 
-    <SheetSection title={`${ACTIVE_PROFILE.province.shortName} ${ranking.length}개 시군`} note="학생이 많은 순서입니다.">
+    <SheetSection title={`${ACTIVE_PROFILE.province.shortName} ${ranking.length}개 ${UNIT_LABEL_PLAIN}`} note="학생이 많은 순서입니다.">
       <ol className="sheet-ranking">
         {ranking.map((region) => (
           <li key={region.code} aria-current={region.current || undefined}>

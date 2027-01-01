@@ -3,6 +3,7 @@
 import type { DataBundle } from "@/lib/data/types";
 import { PROVINCE_CODE, regionName, type RegionCode } from "@/lib/geo/regions";
 import { ACTIVE_PROFILE } from "@/lib/profiles";
+import { UNIT_LABEL_PLAIN } from "@/lib/profiles/paths";
 import {
   buildIssueModel,
   formatIssueValue,
@@ -225,9 +226,9 @@ export default function IssueExplorer({
         format={trendDefinition.format}
       />}
       <IssueComparison bundle={bundle} data={data} model={model} region={region} compare={query.compareRegion} onCompare={query.setCompareRegion} />
-      <section aria-label="교육문제 시군 비교">
+      <section aria-label={`교육문제 ${UNIT_LABEL_PLAIN} 비교`}>
         <div className="mb-2 flex items-center justify-between">
-          <h3 className="text-sm font-semibold">{model.regions.length}개 시군 비교</h3>
+          <h3 className="text-sm font-semibold">{model.regions.length}개 {UNIT_LABEL_PLAIN} 비교</h3>
           {region && (
             <button
               className="min-h-9 text-xs underline"
@@ -243,7 +244,7 @@ export default function IssueExplorer({
           unit={issueMetricUnit(model.metric)}
           domain={["small-share", "unused-share"].includes(model.metric) ? [0, 100] : undefined}
           selectedId={region ?? undefined} onSelect={onRegion}
-          note={`${model.date} · 시군을 누르면 해당 지역을 선택합니다.`}
+          note={`${model.date} · ${UNIT_LABEL_PLAIN}을 누르면 해당 지역을 선택합니다.`}
         /> : <ul className="space-y-1">
           {model.regions.map((row) => (
             <li key={row.code}>

@@ -1,0 +1,140 @@
+{
+  "id": "closed_schools_unused",
+  "year": 2026,
+  "referenceDate": "2026-04-01",
+  "source": {
+    "name": "한국교육개발원 교육통계서비스(KESS) 교육기본통계 학교별 데이터셋 (폐교재산 미수록)",
+    "url": "https://kess.kedi.re.kr/contents/dataset",
+    "year": 2026
+  },
+  "rows": [
+    {
+      "regionCode": "34011110",
+      "value": null
+    },
+    {
+      "regionCode": "34011310",
+      "value": null
+    },
+    {
+      "regionCode": "34011320",
+      "value": null
+    },
+    {
+      "regionCode": "34011330",
+      "value": null
+    },
+    {
+      "regionCode": "34011340",
+      "value": null
+    },
+    {
+      "regionCode": "34011350",
+      "value": null
+    },
+    {
+      "regionCode": "34011360",
+      "value": null
+    },
+    {
+      "regionCode": "34011370",
+      "value": null
+    },
+    {
+      "regionCode": "34011510",
+      "value": null
+    },
+    {
+      "regionCode": "34011520",
+      "value": null
+    },
+    {
+      "regionCode": "34011530",
+      "value": null
+    },
+    {
+      "regionCode": "34011540",
+      "value": null
+    },
+    {
+      "regionCode": "34011550",
+      "value": null
+    },
+    {
+      "regionCode": "34011560",
+      "value": null
+    },
+    {
+      "regionCode": "34011570",
+      "value": null
+    },
+    {
+      "regionCode": "34011580",
+      "value": null
+    },
+    {
+      "regionCode": "34011590",
+      "value": null
+    },
+    {
+      "regionCode": "34012110",
+      "value": null
+    },
+    {
+      "regionCode": "34012120",
+      "value": null
+    },
+    {
+      "regionCode": "34012130",
+      "value": null
+    },
+    {
+      "regionCode": "34012310",
+      "value": null
+    },
+    {
+      "regionCode": "34012510",
+      "value": null
+    },
+    {
+      "regionCode": "34012520",
+      "value": null
+    },
+    {
+      "regionCode": "34012530",
+      "value": null
+    },
+    {
+      "regionCode": "34012540",
+      "value": null
+    },
+    {
+      "regionCode": "34012550",
+      "value": null
+    },
+    {
+      "regionCode": "34012580",
+      "value": null
+    },
+    {
+      "regionCode": "34012600",
+      "value": null
+    },
+    {
+      "regionCode": "34012610",
+      "value": null
+    },
+    {
+      "regionCode": "34012620",
+      "value": null
+    },
+    {
+      "regionCode": "34012630",
+      "value": null
+    },
+    {
+      "regionCode": "44130",
+      "value": null
+    }
+  ]
+}

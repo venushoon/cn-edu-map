@@ -1,0 +1,29 @@
+{
+  "locationSourceLevels": [
+    "elem",
+    "mid",
+    "high"
+  ],
+  "matchRate": 1,
+  "totalKessIncluded": 57,
+  "totalKessAll": 58,
+  "matchedCount": 57,
+  "byStage": {
+    "exact": 57,
+    "suffix": 0,
+    "alias": 0
+  },
+  "unmatchedKess": [],
+  "noLocationSource": [
+    {
+      "name": "당진꿈나래학교",
+      "regionCode": "34080110",
+      "level": "special",
+      "branch": false,
+      "status": "기존"
+    }
+  ],
+  "locationOnly": [],
+  "regionParseFailures": [],
+  "ambiguous": []
+}

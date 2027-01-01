@@ -1,9 +1,15 @@
+import { asanProfile } from "./asan";
+import { cheonanProfile } from "./cheonan";
 import { chungnamProfile } from "./chungnam";
+import { dangjinProfile } from "./dangjin";
 import { jeonbukProfile } from "./jeonbuk";
 import type { RegionProfile } from "./types";
 
 export const PROFILES: Readonly<Record<string, RegionProfile>> = {
   chungnam: chungnamProfile,
+  asan: asanProfile,
+  cheonan: cheonanProfile,
+  dangjin: dangjinProfile,
   jeonbuk: jeonbukProfile,
 };
 

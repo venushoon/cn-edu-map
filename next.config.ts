@@ -1,7 +1,21 @@
 import { withSerwist } from "@serwist/turbopack";
 import type { NextConfig } from "next";
 
+const profileId = process.env.NEXT_PUBLIC_EDU_MAP_PROFILE || process.env.EDU_MAP_PROFILE || "chungnam";
+const tracedDataGlobs =
+  profileId === "chungnam" || profileId === "jeonbuk"
+    ? ["./public/data/**/*", "./public/world/world.json", "./src/components/sheet/province/*"]
+    : [
+        `./public/profiles/${profileId}/data/**/*`,
+        `./public/profiles/${profileId}/world/world.json`,
+        `./public/profiles/${profileId}/province/*`,
+        "./src/components/sheet/province/*",
+      ];
+
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    "/*": tracedDataGlobs,
+  },
   // Task 0 scaffolds an explicit, minimal file set (see brief item 6).
   // Without this, `next dev`/`next build` regenerate AGENTS.md/CLAUDE.md
   // on every run regardless of create-next-app's --no-agents-md flag.
@@ -56,6 +70,17 @@ const nextConfig: NextConfig = {
         ],
       },
       { source: "/data/education-issues.json", headers: [{ key: "Cache-Control", value: "no-cache, must-revalidate" }] },
+      {
+        source: "/profiles/:profile/data/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      { source: "/profiles/:profile/data/manifest.json", headers: [{ key: "Cache-Control", value: "no-cache, must-revalidate" }] },
+      { source: "/profiles/:profile/data/education-issues.json", headers: [{ key: "Cache-Control", value: "no-cache, must-revalidate" }] },
     ];
   },
 };

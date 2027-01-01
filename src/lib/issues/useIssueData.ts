@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import { DATA_URL_PREFIX } from "../profiles/paths";
 import type { SchoolsFile } from "../schools/types";
 import { assertIssueData } from "./validate";
 import type { EducationIssuesFile } from "./types";
@@ -20,7 +21,7 @@ export function useIssueData(enabled: boolean, schools: SchoolsFile) {
   useEffect(() => {
     if (!requested) return;
     const controller = new AbortController();
-    fetch("/data/education-issues.json", {
+    fetch(`${DATA_URL_PREFIX}/education-issues.json`, {
       signal: controller.signal,
       cache: "no-cache",
     })

@@ -194,26 +194,36 @@ export const SMALL_SCHOOL_MAX_STUDENTS = 60;
 
 export const OFFICIAL_REFERENCE_DATE = "2026-04-01";
 
-export const OFFICIAL_SCHOOLS_BY_LEVEL: Record<SchoolLevel, number> =
-  ACTIVE_PROFILE.id === "chungnam"
+export const OFFICIAL_SCHOOLS_BY_LEVEL: Record<SchoolLevel, number> | null =
+  ACTIVE_PROFILE.officialValidation?.latest.schools ??
+  (ACTIVE_PROFILE.id === "chungnam"
     ? { elem: 410, mid: 187, high: 118, special: 11 }
-    : { elem: 402, mid: 206, high: 132, special: 11 };
+    : ACTIVE_PROFILE.id === "jeonbuk"
+      ? { elem: 402, mid: 206, high: 132, special: 11 }
+      : null);
 
-export const OFFICIAL_STUDENTS_BY_LEVEL: Record<SchoolLevel, number> =
-  ACTIVE_PROFILE.id === "chungnam"
+export const OFFICIAL_STUDENTS_BY_LEVEL: Record<SchoolLevel, number> | null =
+  ACTIVE_PROFILE.officialValidation?.latest.students ??
+  (ACTIVE_PROFILE.id === "chungnam"
     ? { elem: 99712, mid: 60949, high: 59350, special: 1725 }
-    : { elem: 70524, mid: 46907, high: 47206, special: 1321 };
+    : ACTIVE_PROFILE.id === "jeonbuk"
+      ? { elem: 70524, mid: 46907, high: 47206, special: 1321 }
+      : null);
 
-export const OFFICIAL_TEACHERS_BY_LEVEL: Record<SchoolLevel, number> =
-  ACTIVE_PROFILE.id === "chungnam"
+export const OFFICIAL_TEACHERS_BY_LEVEL: Record<SchoolLevel, number> | null =
+  ACTIVE_PROFILE.officialValidation?.latest.teachers ??
+  (ACTIVE_PROFILE.id === "chungnam"
     ? { elem: 9778, mid: 5775, high: 6009, special: 625 }
-    : { elem: 8116, mid: 4935, high: 5377, special: 482 };
+    : ACTIVE_PROFILE.id === "jeonbuk"
+      ? { elem: 8116, mid: 4935, high: 5377, special: 482 }
+      : null);
 
 /**
- * Province totals of the earlier surveys (2022-2025). `schools` leaves out 분교장.
+ * Province/city totals of the earlier surveys (2022-2025). `schools` leaves out 분교장.
  */
-export const OFFICIAL_EARLIER_YEARS: Record<number, Record<SchoolLevel, { schools: number; classes: number; students: number }>> =
-  ACTIVE_PROFILE.id === "chungnam"
+export const OFFICIAL_EARLIER_YEARS: Record<number, Record<SchoolLevel, { schools: number; classes: number; students: number }>> | null =
+  ACTIVE_PROFILE.officialValidation?.earlierYears ??
+  (ACTIVE_PROFILE.id === "chungnam"
     ? {
         2022: {
           elem: { schools: 411, classes: 6242, students: 118228 },
@@ -240,32 +250,34 @@ export const OFFICIAL_EARLIER_YEARS: Record<number, Record<SchoolLevel, { school
           special: { schools: 11, classes: 316, students: 1641 },
         },
       }
-    : {
-        2022: {
-          elem: { schools: 421, classes: 5169, students: 91290 },
-          mid: { schools: 211, classes: 2143, students: 49084 },
-          high: { schools: 133, classes: 2269, students: 48265 },
-          special: { schools: 10, classes: 215, students: 1125 },
-        },
-        2023: {
-          elem: { schools: 420, classes: 5155, students: 87298 },
-          mid: { schools: 211, classes: 2146, students: 48073 },
-          high: { schools: 133, classes: 2268, students: 48245 },
-          special: { schools: 10, classes: 216, students: 1120 },
-        },
-        2024: {
-          elem: { schools: 415, classes: 5082, students: 82220 },
-          mid: { schools: 210, classes: 2164, students: 48014 },
-          high: { schools: 133, classes: 2256, students: 48561 },
-          special: { schools: 10, classes: 224, students: 1189 },
-        },
-        2025: {
-          elem: { schools: 407, classes: 4960, students: 75912 },
-          mid: { schools: 208, classes: 2191, students: 48660 },
-          high: { schools: 133, classes: 2247, students: 48191 },
-          special: { schools: 10, classes: 228, students: 1240 },
-        },
-      };
+    : ACTIVE_PROFILE.id === "jeonbuk"
+      ? {
+          2022: {
+            elem: { schools: 421, classes: 5169, students: 91290 },
+            mid: { schools: 211, classes: 2143, students: 49084 },
+            high: { schools: 133, classes: 2269, students: 48265 },
+            special: { schools: 10, classes: 215, students: 1125 },
+          },
+          2023: {
+            elem: { schools: 420, classes: 5155, students: 87298 },
+            mid: { schools: 211, classes: 2146, students: 48073 },
+            high: { schools: 133, classes: 2268, students: 48245 },
+            special: { schools: 10, classes: 216, students: 1120 },
+          },
+          2024: {
+            elem: { schools: 415, classes: 5082, students: 82220 },
+            mid: { schools: 210, classes: 2164, students: 48014 },
+            high: { schools: 133, classes: 2256, students: 48561 },
+            special: { schools: 10, classes: 224, students: 1189 },
+          },
+          2025: {
+            elem: { schools: 407, classes: 4960, students: 75912 },
+            mid: { schools: 208, classes: 2191, students: 48660 },
+            high: { schools: 133, classes: 2247, students: 48191 },
+            special: { schools: 10, classes: 228, students: 1240 },
+          },
+        }
+      : null);
 
 // ---------------------------------------------------------------------------
 // School location CSV (Task 4B — 한국교육시설안전원 초중등학교위치)

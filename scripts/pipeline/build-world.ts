@@ -15,6 +15,8 @@ import { pillarPixels } from "../../src/components/world/scale";
 import { splitRegionIslands, unionBbox, type RegionsFeatureCollection } from "../../src/lib/geo/geo";
 import { toCommon } from "../../src/lib/geo/mercator";
 import type { SchoolHistoryFile } from "../../src/lib/history/types";
+import { ACTIVE_PROFILE } from "../../src/lib/profiles";
+import { DATA_PUBLIC_DIR, WORLD_PUBLIC_DIR } from "../../src/lib/profiles/paths";
 import type { SchoolsFile } from "../../src/lib/schools/types";
 import { ensureSourceDownloaded, RAW_PATH, runMapshaper, transformRegions } from "./build-regions";
 import { downloadIfMissing } from "./lib/download";
@@ -22,16 +24,19 @@ import { boxOf, decodeTerrarium, finer, placeLabels, slopes, tilesAround, triang
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const TILES = path.join(ROOT, "data/raw/terrain");
-const DATA = path.join(ROOT, "public/data");
-const OUT = path.join(ROOT, "public/world");
+const DATA = path.join(ROOT, DATA_PUBLIC_DIR);
+const OUT = path.join(ROOT, WORLD_PUBLIC_DIR);
 const terrainUrl = (z: number, x: number, y: number) => `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`;
 
-const TILE_ZOOM = 10;
+const TILE_ZOOM = ACTIVE_PROFILE.map?.tileZoom ?? 10;
 const TILE_SIZE = 256;
 /** Hills are drawn steeper than they are, or they would not show at this scale. */
 const EXAGGERATION = 2.6;
 const HIGHEST = 1600;
-const BORDER_DETAIL = { simplifyPercent: 22, minIslandAreaKm2: 0.6 };
+const BORDER_DETAIL = {
+  simplifyPercent: ACTIVE_PROFILE.map?.worldSimplifyPercent ?? 22,
+  minIslandAreaKm2: ACTIVE_PROFILE.map?.worldMinIslandAreaKm2 ?? 0.6,
+};
 const SCALE = 1e-5;
 
 type Areas = FeatureCollection<Polygon | MultiPolygon, unknown>;
@@ -100,10 +105,11 @@ async function main() {
   ];
   const peak = most(peaks.map(({ students }) => students));
   // The opening views of a desktop and of a phone, both tilted by 45 degrees.
-  const views = [8.8, 7.6].map((zoom) => ({ scale: 2 ** zoom, tilt: Math.SQRT1_2 }));
+  const labelZooms = ACTIVE_PROFILE.map?.labelViews ?? [8.8, 7.6];
+  const views = labelZooms.map((zoom) => ({ scale: 2 ** zoom, tilt: Math.SQRT1_2 }));
   const standing = peaks.map(({ lng, lat, students }): Standing => {
     const [x, y] = toCommon(lng, lat);
-    return { x, y, px: (pillarPixels(8.8) * Math.SQRT1_2 * students) / peak };
+    return { x, y, px: (pillarPixels(labelZooms[0]) * Math.SQRT1_2 * students) / peak };
   });
   const places = placeLabels(splitRegionIslands(flatRegions).main.features.map(({ properties, geometry }) => ({
     code: properties.code,

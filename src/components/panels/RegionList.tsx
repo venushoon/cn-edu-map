@@ -11,6 +11,7 @@ import { useMapQuery } from "@/lib/state/urlState";
 import TimeSeriesChart from "@/components/ui/TimeSeriesChart";
 import { PROVINCE_CODE } from "@/lib/geo/regions";
 import { ACTIVE_PROFILE } from "@/lib/profiles";
+import { UNIT_LABEL_PLAIN } from "@/lib/profiles/paths";
 import { trend } from "@/lib/stats";
 import { BarChart } from "@/components/ui/AnalysisCharts";
 import { shareNumerator } from "@/lib/analysis";
@@ -53,8 +54,8 @@ export default function RegionList({ bundle, showTrend = true }: RegionListProps
 
   return (
     <div>
-      <p className="mb-2 text-sm text-ink-muted">시군을 클릭하거나 목록에서 선택하세요</p>
-      <BarChart title={`${label} · 시군 비교`} unit={def.unit} selectedId={regionCode ?? undefined} onSelect={code => setRegion(code as NonNullable<typeof regionCode>)}
+      <p className="mb-2 text-sm text-ink-muted">{UNIT_LABEL_PLAIN}을 클릭하거나 목록에서 선택하세요</p>
+      <BarChart title={`${label} · ${UNIT_LABEL_PLAIN} 비교`} unit={def.unit} selectedId={regionCode ?? undefined} onSelect={code => setRegion(code as NonNullable<typeof regionCode>)}
         domain={share ? [0, 100] : undefined}
         reference={def.kind === "ratio" && province != null ? { value: province, label: `${ACTIVE_PROFILE.province.shortName} 전체 집계` } : undefined}
         rows={orderedCodes.map(code => {
@@ -63,7 +64,7 @@ export default function RegionList({ bundle, showTrend = true }: RegionListProps
           const numerator = shareNumerator(value, denominator);
           return { id: code, label: regionName(code), value, text: value === null ? "자료 없음" : def.format(value), color: indicatorId === "students_change_5y" ? (value !== null && value < 0 ? THEME.warning : THEME.positive) : rgbCss(colorOf(code)), detail: share ? `대상 ${numerator ?? "자료 없음"}개교 / 본교 ${denominator ?? "자료 없음"}개교` : `${ranks.get(code) ?? "–"}위` };
         })}
-        note={`기준 ${file.referenceDate} · 단위 ${def.unit} · 시군 전체 집계${share ? " · 학교 수는 반올림 전 비율과 본교 수로 산출" : ""}`} />
+        note={`기준 ${file.referenceDate} · 단위 ${def.unit} · ${UNIT_LABEL_PLAIN} 전체 집계${share ? " · 학교 수는 반올림 전 비율과 본교 수로 산출" : ""}`} />
       {showTrend && <div className="mt-4">
         <TimeSeriesChart
           key={indicatorId}

@@ -1,0 +1,72 @@
+{
+  "id": "closed_schools_recent",
+  "year": 2026,
+  "referenceDate": "2026-04-01",
+  "source": {
+    "name": "한국교육개발원 교육통계서비스(KESS) 교육기본통계 학교별 데이터셋 (폐교재산 미수록)",
+    "url": "https://kess.kedi.re.kr/contents/dataset",
+    "year": 2026
+  },
+  "rows": [
+    {
+      "regionCode": "34080110",
+      "value": null
+    },
+    {
+      "regionCode": "34080120",
+      "value": null
+    },
+    {
+      "regionCode": "34080310",
+      "value": null
+    },
+    {
+      "regionCode": "34080320",
+      "value": null
+    },
+    {
+      "regionCode": "34080330",
+      "value": null
+    },
+    {
+      "regionCode": "34080340",
+      "value": null
+    },
+    {
+      "regionCode": "34080350",
+      "value": null
+    },
+    {
+      "regionCode": "34080360",
+      "value": null
+    },
+    {
+      "regionCode": "34080370",
+      "value": null
+    },
+    {
+      "regionCode": "34080380",
+      "value": null
+    },
+    {
+      "regionCode": "34080390",
+      "value": null
+    },
+    {
+      "regionCode": "34080510",
+      "value": null
+    },
+    {
+      "regionCode": "34080520",
+      "value": null
+    },
+    {
+      "regionCode": "34080530",
+      "value": null
+    },
+    {
+      "regionCode": "44270",
+      "value": null
+    }
+  ]
+}

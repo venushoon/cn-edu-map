@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ACTIVE_PROFILE } from "@/lib/profiles";
+import { UNIT_LABEL_PLAIN } from "@/lib/profiles/paths";
 import { SITE_TITLE as siteTitle, SITE_URL as siteUrl } from "@/lib/site";
 import { Noto_Sans_KR } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
@@ -12,7 +13,7 @@ const notoSansKr = Noto_Sans_KR({
   variable: "--font-sans",
 });
 
-const siteDescription = `${ACTIVE_PROFILE.province.shortName}의 학교와 교육 현황을 지도에서 살펴보세요. 시군별 통계와 교육문제를 함께 비교할 수 있습니다.`;
+const siteDescription = `${ACTIVE_PROFILE.province.shortName}의 학교와 교육 현황을 지도에서 살펴보세요. ${UNIT_LABEL_PLAIN}별 통계와 교육문제를 함께 비교할 수 있습니다.`;
 
 /** The picture that goes with a link is made by opengraph-image.tsx. */
 export const metadata: Metadata = {

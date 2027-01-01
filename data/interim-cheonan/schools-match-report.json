@@ -1,0 +1,50 @@
+{
+  "locationSourceLevels": [
+    "elem",
+    "mid",
+    "high"
+  ],
+  "matchRate": 1,
+  "totalKessIncluded": 132,
+  "totalKessAll": 136,
+  "matchedCount": 132,
+  "byStage": {
+    "exact": 132,
+    "suffix": 0,
+    "alias": 0
+  },
+  "unmatchedKess": [],
+  "noLocationSource": [
+    {
+      "name": "천안늘해랑학교",
+      "regionCode": "34011360",
+      "level": "special",
+      "branch": false,
+      "status": "기존"
+    },
+    {
+      "name": "천안중앙초등학교",
+      "regionCode": "34011510",
+      "level": "elem",
+      "branch": false,
+      "status": "휴교"
+    },
+    {
+      "name": "천안인애학교",
+      "regionCode": "34012120",
+      "level": "special",
+      "branch": false,
+      "status": "기존"
+    },
+    {
+      "name": "나사렛새꿈학교",
+      "regionCode": "34012540",
+      "level": "special",
+      "branch": false,
+      "status": "기존"
+    }
+  ],
+  "locationOnly": [],
+  "regionParseFailures": [],
+  "ambiguous": []
+}

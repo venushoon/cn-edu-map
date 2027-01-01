@@ -10,7 +10,8 @@ import { buildLights } from "./lights";
 import type { WorldMarks } from "./marks";
 import { buildPillars } from "./pillars";
 import { FAINT, linear, Places } from "./places";
-import { ARRIVE_MS, CHANGE_MS, FINE_FROM, pillarPixels, ramp, soft, STREET_FROM, STREET_TO } from "./scale";
+import { WORLD_URL_PREFIX } from "@/lib/profiles/paths";
+import { ARRIVE_MS, CHANGE_MS, FINE_FROM, pillarPixels, ramp, soft, STREET_FROM, STREET_TO, ZOOM_SHIFT } from "./scale";
 import { createStage } from "./stage";
 
 /** How a new state arrives: the first one rains down, later ones only move what differs. */
@@ -146,8 +147,8 @@ export async function createWorld({ canvas, assets, relief, edges, forceWebGL, c
       u.grain.value = (1 + 0.9 * near) * (1 + 0.7 * sparse);
       u.gain.value = 1 + 2.2 * sparse;
       u.girth.value = 2.6 + 1.6 * ramp(8.5, 12, zoom) + 5.2 * near;
-      u.contour.value = 1 - ramp(9.2, 10.2, zoom); // 6 m height steps look ragged up close
-      u.detail.value = 1 - 0.55 * ramp(9.2, 10.9, zoom) - 0.37 * ramp(11.8, 14.5, zoom);
+      u.contour.value = 1 - ramp(9.2 + ZOOM_SHIFT, 10.2 + ZOOM_SHIFT, zoom); // 6 m height steps look ragged up close
+      u.detail.value = 1 - 0.55 * ramp(9.2 + ZOOM_SHIFT, 10.9 + ZOOM_SHIFT, zoom) - 0.37 * ramp(11.8 + ZOOM_SHIFT, 14.5 + ZOOM_SHIFT, zoom);
       // From far away the land looks the same whether the finer picture is here or not.
       u.coarse.value = fine ? 1 - ramp(FINE_FROM - 0.2, FINE_FROM + 0.4, zoom) : 0;
       u.over.value = roads ? ramp(STREET_FROM, STREET_TO, zoom) : 0;
@@ -198,13 +199,13 @@ function asData(map: THREE.Texture) {
 
 /** An image bitmap is decoded outside the page's own thread, which would stand still for a picture of this size. */
 async function loadFineLand() {
-  const map = asData(new THREE.Texture(await new THREE.ImageBitmapLoader().loadAsync("/world/relief-fine.avif")));
+  const map = asData(new THREE.Texture(await new THREE.ImageBitmapLoader().loadAsync(`${WORLD_URL_PREFIX}/relief-fine.avif`)));
   map.needsUpdate = true;
   return map;
 }
 
 export async function loadWorld(options: Omit<Parameters<typeof createWorld>[0], "relief" | "edges">): Promise<World> {
   const load = async (url: string) => asData(await new THREE.TextureLoader().loadAsync(url));
-  const [relief, edges] = await Promise.all([load("/world/relief.webp"), load("/world/edges.jpg")]);
+  const [relief, edges] = await Promise.all([load(`${WORLD_URL_PREFIX}/relief.webp`), load(`${WORLD_URL_PREFIX}/edges.jpg`)]);
   return createWorld({ ...options, relief, edges });
 }

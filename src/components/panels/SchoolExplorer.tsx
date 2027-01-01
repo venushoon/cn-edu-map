@@ -14,6 +14,7 @@ import type { School } from "@/lib/schools/types";
 import type { SchoolFilters } from "@/lib/schools/filter";
 import { REGION_CODES, regionName, type RegionCode } from "@/lib/geo/regions";
 import { ACTIVE_PROFILE } from "@/lib/profiles";
+import { UNIT_LABEL_PLAIN } from "@/lib/profiles/paths";
 import {
   SCHOOL_LEVEL_COLORS,
   SCHOOL_LEVEL_LABELS,
@@ -125,7 +126,7 @@ export function SchoolDetail({
           className="min-h-10 underline underline-offset-4"
           onClick={() => onStatistics(school.regionCode as RegionCode)}
         >
-          해당 시군 통계 보기
+          해당 {UNIT_LABEL_PLAIN} 통계 보기
         </button>
       </div>
     </section>
@@ -172,7 +173,7 @@ export default function SchoolExplorer({
           <p className="font-semibold">{metric.title}</p>
           <p className="mt-1 text-ink-muted">
             {metric.kind === "region"
-              ? "시군 전체 집계 · 학교 검색은 아래 목록에 적용됩니다."
+              ? `${UNIT_LABEL_PLAIN} 전체 집계 · 학교 검색은 아래 목록에 적용됩니다.`
               : "지도와 같은 학교별 지표를 표시합니다."}
           </p>
           {selectedSchool && metric.kind !== "region" && (
@@ -193,7 +194,7 @@ export default function SchoolExplorer({
       {metric && metric.kind !== "region" && !metric.regionOverlay && <details className="text-xs">
         <summary className="min-h-11 cursor-pointer py-2 font-semibold text-accent-text">검색 결과 분포 · {schools.length.toLocaleString("ko-KR")}개교</summary>
         <div className="mt-2 space-y-3">
-          <CompositionChart title="검색 결과 학교급 구성 · 개교" segments={SCHOOL_LEVEL_ORDER.map(level => ({ id: level, label: SCHOOL_LEVEL_LABELS[level], value: schools.filter(school => school.level === level).length, color: `rgb(${SCHOOL_LEVEL_COLORS[level].slice(0, 3).join(",")})` }))} note="현재 학교명·학교급·시군 조건 · 분교 및 위치 없는 학교 포함" />
+          <CompositionChart title="검색 결과 학교급 구성 · 개교" segments={SCHOOL_LEVEL_ORDER.map(level => ({ id: level, label: SCHOOL_LEVEL_LABELS[level], value: schools.filter(school => school.level === level).length, color: `rgb(${SCHOOL_LEVEL_COLORS[level].slice(0, 3).join(",")})` }))} note={`현재 학교명·학교급·${UNIT_LABEL_PLAIN} 조건 · 분교 및 위치 없는 학교 포함`} />
           <BarChart title={`${metric.title} · 학교 수 분포`} rows={schoolDistribution(schools, metric)} unit="개교" note={`${metric.date} · 학교별 수치의 ${ACTIVE_PROFILE.province.shortName} 전체 기준 구간${metric.kind === "density" ? " · 밀도 지도의 상대 집중도와 구분" : ""}`} />
         </div>
       </details>}
@@ -211,7 +212,7 @@ export default function SchoolExplorer({
           />
         </label>
         <label className="block text-xs font-medium">
-          시군
+          {UNIT_LABEL_PLAIN}
           <select
             value={filters.regionCode ?? ""}
             onChange={(event) =>

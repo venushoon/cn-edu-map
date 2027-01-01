@@ -40,6 +40,7 @@ import { absentSchool, factsForYear } from "@/lib/history/year";
 import { useLatestData, useSchoolHistory, useYear, YearProvider } from "@/lib/history/YearProvider";
 import { indicatorById } from "@/lib/indicators/registry";
 import { ACTIVE_PROFILE } from "@/lib/profiles";
+import { UNIT_LABEL_PLAIN } from "@/lib/profiles/paths";
 import { ANALYSIS_REQUEST_EVENT, MAP_VIEWS, storyParser, useMapQuery } from "@/lib/state/urlState";
 import { afterFilterUpdate } from "@/lib/state/filterHistory";
 
@@ -185,7 +186,7 @@ function DashboardInner({
       const content = panelRef.current?.querySelector<HTMLElement>('[role="tabpanel"]');
       if (content) content.scrollTop = 0;
       const compact = window.matchMedia("(max-width: 1023px)").matches;
-      if (compact && document.activeElement?.closest('[aria-label="학교 탐색 및 시군 통계"]')) return;
+      if (compact && document.activeElement?.closest(`[aria-label="학교 탐색 및 ${UNIT_LABEL_PLAIN} 통계"]`)) return;
       setCollapsed(compact);
       setPanelOpen(false);
     };
@@ -371,7 +372,7 @@ function DashboardInner({
           ref={panelRef}
           data-map-obstacle="panel"
           data-open={!collapsed}
-          aria-label="학교 탐색 및 시군 통계"
+          aria-label={`학교 탐색 및 ${UNIT_LABEL_PLAIN} 통계`}
           role={panelOpen ? "dialog" : undefined}
           aria-modal={panelOpen ? true : undefined}
           onKeyDown={(event) => {
@@ -443,7 +444,7 @@ function DashboardInner({
                     ? "학교 탐색"
                     : value === "issues"
                       ? "교육문제"
-                      : "시군 통계"}
+                      : `${UNIT_LABEL_PLAIN} 통계`}
                 </button>
               ))}
             </div>
@@ -526,12 +527,12 @@ function DashboardInner({
               <>
                 {issueModel ? (
                   <section
-                    aria-label="선택 지표 시군 비교"
+                    aria-label={`선택 지표 ${UNIT_LABEL_PLAIN} 비교`}
                     className="space-y-3"
                   >
                     <h2 className="font-semibold">{issueModel.title}</h2>
                     <p className="text-xs text-ink-muted">
-                      {issueModel.date} · 시군 전체 집계
+                      {issueModel.date} · {UNIT_LABEL_PLAIN} 전체 집계
                     </p>
                     <p className="text-sm">{issueModel.provinceText}</p>
                     <ul className="space-y-1">

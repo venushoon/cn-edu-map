@@ -1,7 +1,8 @@
 import { ViewTransition, type CSSProperties } from "react";
 import Link from "next/link";
 
-import { PICTURE } from "@/lib/sheet/picture";
+import { HAS_PROFILE_PICTURE, PICTURE } from "@/lib/sheet/picture";
+import { PROVINCE_PICTURE_URL_PREFIX, UNIT_LABEL_PLAIN } from "@/lib/profiles/paths";
 import small from "./province/province-1200.webp";
 import large from "./province/province-2400.webp";
 
@@ -21,11 +22,17 @@ export default function Photo({ place, label, outline, others = [] }: {
   outline?: [number, number][][];
   others?: (Place & { path: string; name: string })[];
 }) {
+  const smallSrc = HAS_PROFILE_PICTURE && PROVINCE_PICTURE_URL_PREFIX
+    ? `${PROVINCE_PICTURE_URL_PREFIX}/province-1200.webp`
+    : small.src;
+  const largeSrc = HAS_PROFILE_PICTURE && PROVINCE_PICTURE_URL_PREFIX
+    ? `${PROVINCE_PICTURE_URL_PREFIX}/province-2400.webp`
+    : large.src;
   return (
     <div className="sheet-photo" style={at(place)}>
       {/* Two fixed sizes made with the picture; there is nothing for an image service to do. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={small.src} srcSet={`${small.src} ${small.width}w, ${large.src} ${large.width}w`} sizes="(min-width: 900px) min(100vw, 1440px), 175vw"
+      <img src={smallSrc} srcSet={`${smallSrc} 1200w, ${largeSrc} 2400w`} sizes="(min-width: 900px) min(100vw, 1440px), 175vw"
         width={PICTURE.width} height={PICTURE.height} alt="" fetchPriority="high" />
       {outline && (
         <svg viewBox={`0 0 ${PICTURE.width} ${PICTURE.height}`} aria-hidden="true">
@@ -37,7 +44,7 @@ export default function Photo({ place, label, outline, others = [] }: {
         <p className="sheet-mark" aria-hidden="true">{!outline && <i />}<span>{label}</span></p>
       </ViewTransition>
       {others.length > 0 && (
-        <nav aria-label="사진에서 다른 시군 고르기">
+        <nav aria-label={`사진에서 다른 ${UNIT_LABEL_PLAIN} 고르기`}>
           {others.map(({ path, name, ...spot }) => <Link key={path} href={path} style={at(spot)}>{name}</Link>)}
         </nav>
       )}

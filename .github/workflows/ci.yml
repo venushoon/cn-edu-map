@@ -23,6 +23,15 @@ jobs:
       - name: Validate Chungnam data
         run: npm run data:validate -- --profile=chungnam
 
+      - name: Validate Asan data
+        run: npm run data:validate -- --profile=asan
+
+      - name: Validate Cheonan data
+        run: npm run data:validate -- --profile=cheonan
+
+      - name: Validate Dangjin data
+        run: npm run data:validate -- --profile=dangjin
+
       - name: Check documentation links
         run: npm run docs:check
 

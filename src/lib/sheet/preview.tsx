@@ -1,8 +1,10 @@
 /** The picture that messengers and social networks show next to a link to a page. */
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
+import { PROVINCE_PICTURE_DIR } from "../profiles/paths";
 import { SITE_TITLE } from "../site";
 import { HISTORY } from "./data";
 import { clearOfWords, PICTURE } from "./picture";
@@ -13,7 +15,9 @@ export const PREVIEW = {
   alt: "학교마다 학생 수만큼 빛이 쌓인 입체 지도",
 };
 
-const photo = readFile(join(process.cwd(), "src/components/sheet/province/province.jpg"));
+const profilePhotoPath = join(/*turbopackIgnore: true*/ process.cwd(), PROVINCE_PICTURE_DIR, "province.jpg");
+const defaultPhotoPath = join(/*turbopackIgnore: true*/ process.cwd(), "src/components/sheet/province/province.jpg");
+const photo = readFile(existsSync(profilePhotoPath) ? profilePhotoPath : defaultPhotoPath);
 const DATE = `${longDate(HISTORY.referenceDates[HISTORY.referenceDates.length - 1])} 기준`;
 
 /** Google Fonts sends the format that a browser can read. This one is old enough to get a plain TrueType file, the only kind that can be drawn here. */

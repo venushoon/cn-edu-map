@@ -61,6 +61,7 @@ import type { WorldAssets } from "../../src/components/world/assets";
 import type { School } from "./lib/schools";
 import type { SchoolsMatchReport } from "./lib/schools";
 import { ACTIVE_PROFILE } from "../../src/lib/profiles";
+import { DATA_PUBLIC_DIR, INTERIM_DIR_REL, WORLD_PUBLIC_DIR } from "../../src/lib/profiles/paths";
 import {
   LOCATION_SOURCE_LEVELS,
   OFFICIAL_SCHOOLS_BY_LEVEL,
@@ -70,13 +71,14 @@ import {
   REGION_TABLE,
 } from "./sources";
 
-const PUBLIC_DATA_DIR = path.resolve(import.meta.dirname, "../../public/data");
+const ROOT = path.resolve(import.meta.dirname, "../..");
+const PUBLIC_DATA_DIR = path.join(ROOT, DATA_PUBLIC_DIR);
 const INDICATORS_DIR = path.join(PUBLIC_DATA_DIR, "indicators");
 const SERIES_DIR = path.join(PUBLIC_DATA_DIR, "series");
 const SCHOOLS_JSON_PATH = path.join(PUBLIC_DATA_DIR, "schools.json");
 const CLOSED_SCHOOLS_JSON_PATH = path.join(PUBLIC_DATA_DIR, "closed-schools.json");
 const REGIONS_GEOJSON_PATH = path.join(PUBLIC_DATA_DIR, "regions.geojson");
-const MATCH_REPORT_PATH = path.resolve(import.meta.dirname, "../../data/interim/schools-match-report.json");
+const MATCH_REPORT_PATH = path.join(ROOT, INTERIM_DIR_REL, "schools-match-report.json");
 
 /** The bbox rescue margin (서해 도서 등 지도 단순화로 좌표가 폴리곤 밖에 살짝 나가는 경우 허용). */
 const PIP_RESCUE_MARGIN_DEG = 0.05;
@@ -379,11 +381,10 @@ function main(): void {
   }
 
   // (2) schools_total, (3) students_total / teachers_total — all three are
-  // now exact matches against the official 2026.4.1 figures (사용자 지시:
-  // EXACT match, not a tolerance band — see checkLevel's doc comment).
-  checkLevel(indicatorFiles, "schools_total", OFFICIAL_SCHOOLS_BY_LEVEL);
-  checkLevel(indicatorFiles, "students_total", OFFICIAL_STUDENTS_BY_LEVEL);
-  checkLevel(indicatorFiles, "teachers_total", OFFICIAL_TEACHERS_BY_LEVEL);
+  // now exact matches against the official 2026.4.1 figures (when configured).
+  if (OFFICIAL_SCHOOLS_BY_LEVEL) checkLevel(indicatorFiles, "schools_total", OFFICIAL_SCHOOLS_BY_LEVEL);
+  if (OFFICIAL_STUDENTS_BY_LEVEL) checkLevel(indicatorFiles, "students_total", OFFICIAL_STUDENTS_BY_LEVEL);
+  if (OFFICIAL_TEACHERS_BY_LEVEL) checkLevel(indicatorFiles, "teachers_total", OFFICIAL_TEACHERS_BY_LEVEL);
 
   // (4) manifest years == series years, for every non-external indicator
   const manifest = loadJSON<Manifest>(path.join(PUBLIC_DATA_DIR, "manifest.json"));
@@ -429,9 +430,9 @@ function main(): void {
   else for (const problem of checkHistory(historyFiles as HistoryFiles)) fail("8:history", problem);
 
   // (9) the ground of the city scene.
-  const worldDir = path.resolve(PUBLIC_DATA_DIR, "../world");
+  const worldDir = path.join(ROOT, WORLD_PUBLIC_DIR);
   const world = loadJSON<WorldAssets>(path.join(worldDir, "world.json")), borders = loadJSON<RegionsFeatureCollection>(REGIONS_GEOJSON_PATH);
-  if (!world || !borders || !["relief.webp", "relief-fine.avif", "edges.jpg"].every((file) => existsSync(path.join(worldDir, file)))) fail("9:world", "public/world is incomplete — run: npm run data:world");
+  if (!world || !borders || !["relief.webp", "relief-fine.avif", "edges.jpg"].every((file) => existsSync(path.join(worldDir, file)))) fail("9:world", `${WORLD_PUBLIC_DIR} is incomplete — run: npm run data:world`);
   else for (const problem of checkWorld(world, borders)) fail("9:world", problem);
 
   const matchReport = loadJSON<SchoolsMatchReport>(MATCH_REPORT_PATH);
@@ -453,16 +454,17 @@ function main(): void {
 
   if (failures.length === 0) {
     console.log("[validate] ALL CHECKS PASSED\n");
-    console.log(`학교급별 검증 (${PROVINCE_CODE} ${ACTIVE_PROFILE.province.shortName} 전체, 공식치 대비):`);
-    const summary = (Object.keys(OFFICIAL_SCHOOLS_BY_LEVEL) as SchoolLevel[]).map((level) => {
+    console.log(`학교급별 검증 (${PROVINCE_CODE} ${ACTIVE_PROFILE.province.shortName} 전체${OFFICIAL_SCHOOLS_BY_LEVEL ? ", 공식치 대비" : ""}):`);
+    const levels: SchoolLevel[] = ["elem", "mid", "high", "special"];
+    const summary = levels.map((level) => {
       const schools = indicatorFiles.get("schools_total")?.rows.find((r) => r.regionCode === PROVINCE_CODE && r.level === level)?.value;
       const students = indicatorFiles.get("students_total")?.rows.find((r) => r.regionCode === PROVINCE_CODE && r.level === level)?.value;
       const teachers = indicatorFiles.get("teachers_total")?.rows.find((r) => r.regionCode === PROVINCE_CODE && r.level === level)?.value;
       return {
         level,
-        schools: `${schools} (official ${OFFICIAL_SCHOOLS_BY_LEVEL[level]})`,
-        students: `${students} (official ${OFFICIAL_STUDENTS_BY_LEVEL[level]})`,
-        teachers: `${teachers} (official ${OFFICIAL_TEACHERS_BY_LEVEL[level]})`,
+        schools: OFFICIAL_SCHOOLS_BY_LEVEL ? `${schools} (official ${OFFICIAL_SCHOOLS_BY_LEVEL[level]})` : `${schools}`,
+        students: OFFICIAL_STUDENTS_BY_LEVEL ? `${students} (official ${OFFICIAL_STUDENTS_BY_LEVEL[level]})` : `${students}`,
+        teachers: OFFICIAL_TEACHERS_BY_LEVEL ? `${teachers} (official ${OFFICIAL_TEACHERS_BY_LEVEL[level]})` : `${teachers}`,
       };
     });
     console.table(summary);

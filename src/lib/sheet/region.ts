@@ -30,9 +30,16 @@ export interface RegionSheet {
 const { years } = HISTORY, newest = years.length - 1;
 
 const yearly = (series: SeriesFile, code: string) => years.map((year) => {
-  const value = series.rows.find((row) => row.regionCode === code && row.year === year)?.value;
-  if (typeof value !== "number") throw new Error(`${series.id} has no value for ${code} in ${year}`);
-  return value;
+  const row = series.rows.find((r) => r.regionCode === code && r.year === year);
+  if (!row || typeof row.value !== "number") throw new Error(`${series.id} has no value for ${code} in ${year}`);
+  return row.value;
+});
+
+/** Allows null for ratio indicators in years where the denominator (classes/teachers) is 0. */
+const yearlyNullable = (series: SeriesFile, code: string) => years.map((year) => {
+  const row = series.rows.find((r) => r.regionCode === code && r.year === year);
+  if (!row) throw new Error(`${series.id} has no row for ${code} in ${year}`);
+  return typeof row.value === "number" ? row.value : null;
 });
 
 export function regionSheet(code: string): RegionSheet | null {
@@ -50,9 +57,9 @@ export function regionSheet(code: string): RegionSheet | null {
     rows: [
       sheetRow("학교", "곳", yearly(SERIES.schoolCount, code)),
       sheetRow("학급", "개", yearly(SERIES.classes, code)),
-      sheetRow("학급당 학생", "명", yearly(SERIES.perClass, code), 1),
+      sheetRow("학급당 학생", "명", yearlyNullable(SERIES.perClass, code), 1),
       sheetRow("교원", "명", yearly(SERIES.teachers, code)),
-      sheetRow("교원 1인당 학생", "명", yearly(SERIES.perTeacher, code), 1),
+      sheetRow("교원 1인당 학생", "명", yearlyNullable(SERIES.perTeacher, code), 1),
       sheetRow("소규모학교", "곳", yearly(SERIES.smallSchools, code)),
       sheetRow("신입생 없는 학교", "곳", yearly(SERIES.withoutEntrants, code)),
     ],

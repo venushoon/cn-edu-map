@@ -13,6 +13,7 @@ import { buildIndicatorComparison } from "@/lib/comparison";
 import type { DataBundle } from "@/lib/data/types";
 import { REGION_CODES, regionName } from "@/lib/geo/regions";
 import { ACTIVE_PROFILE } from "@/lib/profiles";
+import { UNIT_LABEL_PLAIN } from "@/lib/profiles/paths";
 import { useYearOfChart } from "@/lib/history/YearProvider";
 import { GROUP_LABELS, GROUP_ORDER } from "@/lib/indicators/groups";
 import { indicatorById, INDICATORS } from "@/lib/indicators/registry";
@@ -189,7 +190,7 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
           </span>
         </p>
         <p className="mt-1 text-xs text-ink-muted">
-          {regionRank !== null ? `${REGION_CODES.length}개 시군 중 ${regionRank}위` : "순위 없음"}
+          {regionRank !== null ? `${REGION_CODES.length}개 ${UNIT_LABEL_PLAIN} 중 ${regionRank}위` : "순위 없음"}
         </p>
         <p
           data-testid="region-panel-delta"
@@ -218,7 +219,7 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
         region={regionCode} compare={compareRegion} onCompare={setCompareRegion}
         rows={compareRegion ? buildIndicatorComparison(bundle, regionCode, compareRegion) : []}
         selectedId={indicatorId} onIndicator={setIndicator}
-        conditions={`선택 지표=${label}; 시군 전체 집계; 지표마다 적힌 기준일의 값`}
+        conditions={`선택 지표=${label}; ${UNIT_LABEL_PLAIN} 전체 집계; 지표마다 적힌 기준일의 값`}
       />
 
       <div className="mb-4"><MetricDetailCharts bundle={bundle} indicator={indicatorId} region={regionCode} metric={metric} facts={facts} /></div>

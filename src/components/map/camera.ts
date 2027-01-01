@@ -1,6 +1,7 @@
 import { FlyToInterpolator, WebMercatorViewport, type InteractionState } from "@deck.gl/core";
 
 import type { Bbox } from "@/lib/geo/geo";
+import { ACTIVE_PROFILE } from "@/lib/profiles";
 import type { HudRect, MapInsets } from "./useHudLayout";
 
 // Preserve the geometry helpers used by legacy camera tests; the app uses road only.
@@ -36,10 +37,10 @@ export const CONTROLLER = {
   doubleClickZoom: false,
   keyboard: false,
   inertia: 300,
-  maxBounds: [
+  maxBounds: (ACTIVE_PROFILE.map?.maxBounds ?? [
     [125.6, 34.7],
     [128.7, 36.7],
-  ] as [[number, number], [number, number]],
+  ]) as [[number, number], [number, number]],
   rubberBand: true,
 };
 
@@ -319,7 +320,7 @@ export function fitRegion(bbox: Bbox, size: Size, opts?: FitRegionOptions): Regi
     bearing: OVERVIEW_BEARING,
     padding: regionPadding(size, opts?.insets ?? NO_INSETS),
     minZoom: VIEW_LIMITS.minZoom,
-    maxZoom: 12,
+    maxZoom: ACTIVE_PROFILE.map?.regionMaxZoom ?? 12,
     insets: opts?.insets,
     corner: cornerOf(opts?.legend),
   });

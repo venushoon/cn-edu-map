@@ -1,11 +1,31 @@
-/** Where a place is on the picture of the province. scripts/build-province-picture.mjs takes the picture and notes the camera. */
-import view from "../../components/sheet/province/view.json";
+/** Where a place is on the picture of the region. scripts/build-province-picture.mjs takes the picture and notes the camera. */
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
 import { pillarPixels } from "../../components/world/scale";
 import { toCommon } from "../geo/mercator";
+import { PROVINCE_PICTURE_DIR } from "../profiles/paths";
 import { BORDERS, MANIFEST } from "./data";
+
+interface PictureView {
+  width: number;
+  height: number;
+  referenceDate: string;
+  lights: number;
+  origin: number[];
+  matrix: number[][];
+  scale: number;
+  zoom: number;
+}
+
+const DEFAULT_VIEW_PATH = path.join(/*turbopackIgnore: true*/ process.cwd(), "src/components/sheet/province/view.json");
+const PROFILE_VIEW_PATH = path.join(/*turbopackIgnore: true*/ process.cwd(), PROVINCE_PICTURE_DIR, "view.json");
+const viewPath = existsSync(PROFILE_VIEW_PATH) ? PROFILE_VIEW_PATH : DEFAULT_VIEW_PATH;
+const view = JSON.parse(readFileSync(viewPath, "utf8")) as PictureView;
 
 const { width, height, referenceDate, lights, origin, matrix, scale, zoom } = view;
 export const PICTURE = { width, height, referenceDate, lights };
+export const HAS_PROFILE_PICTURE = existsSync(PROFILE_VIEW_PATH);
 
 /** Height of the tallest light there has been, as on the map. */
 const FULL_HEIGHT = pillarPixels(zoom) / scale, MOST = MANIFEST.indicators.students_total.schoolMax!;
@@ -22,13 +42,13 @@ export function pictureSpot([lng, lat]: [number, number], students = 0) {
   return { x, y, top: { x: topX, y: topY } };
 }
 
-/** Where the name of a 시군 stands clear of the lights. */
+/** Where the name of a region stands clear of the lights. */
 export function pictureLabel(code: string): { x: number; y: number } {
   const [lng, lat] = BORDERS.labels[code];
   return pictureSpot([lng, lat]);
 }
 
-/** The border of a 시군, one ring after the other: islands, and holes where another 시군 lies inside. */
+/** The border of a region, one ring after the other: islands, and holes where another region lies inside. */
 export function pictureOutline(code: string): [number, number][][] {
   const top = BORDERS.tops.find((one) => one.code === code);
   if (!top) return [];

@@ -10,11 +10,14 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { IndicatorSource } from "../../src/lib/indicators/types";
+import { INTERIM_DIR_REL, IS_EMD_PROFILE } from "../../src/lib/profiles/paths";
+import { createEmdResolver } from "./lib/emd-resolver";
 import { readSchoolSheet } from "./lib/kess-xlsx";
 import { KESS_FILE_IDS } from "./sources";
 
-const RAW_DIR = path.resolve(import.meta.dirname, "../../data/raw");
-const INTERIM_DIR = path.resolve(import.meta.dirname, "../../data/interim");
+const ROOT = path.resolve(import.meta.dirname, "../..");
+const RAW_DIR = path.join(ROOT, "data/raw");
+const INTERIM_DIR = path.join(ROOT, INTERIM_DIR_REL);
 
 /**
  * `year` here is a per-year override applied at the write site below (fix
@@ -44,6 +47,7 @@ async function main(): Promise<void> {
     .sort((a, b) => b - a);
 
   const parsedYears: number[] = [];
+  const emdResolver = IS_EMD_PROFILE ? createEmdResolver(ROOT) : undefined;
 
   for (const year of years) {
     const rawPath = path.join(RAW_DIR, `kess-${year}.xlsx`);
@@ -54,7 +58,7 @@ async function main(): Promise<void> {
 
     console.log(`[parse-kess] reading ${rawPath} ...`);
     const buffer = readFileSync(rawPath);
-    const { referenceDate, rows, grades, dropped } = readSchoolSheet(buffer, year);
+    const { referenceDate, rows, grades, dropped } = readSchoolSheet(buffer, year, emdResolver);
 
     const byLevel = rows.reduce<Record<string, number>>((acc, row) => {
       acc[row.level] = (acc[row.level] ?? 0) + 1;

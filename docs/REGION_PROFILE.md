@@ -1,8 +1,20 @@
 # 지역 profile 추가하기
 
-이 프로젝트는 한 번에 한 시도 데이터를 정적 지도에 빌드합니다. 지역마다 배포본을 따로 만드는 방식이라, 데이터가 섞이지 않고 교육청별 갱신 주기도 독립적으로 관리할 수 있습니다.
+이 프로젝트는 한 저장소 안에서 광역(시·도 → 시·군·구)과 기초(시·군 → 읍·면·동) 지역 profile을 함께 관리할 수 있습니다. 기본 profile(`chungnam`)은 `public/data`와 `public/world`를 사용하고, 추가 시·군 profile(`asan` 등)은 `public/profiles/<지역ID>/` 아래에 독립적으로 빌드되어 기존 배포본과 충돌하지 않습니다.
 
-## 빠른 시작
+## 시·군(읍·면·동) profile 빠르게 추가하기 (아산·천안·당진 등)
+
+1. `src/lib/profiles/asan.ts`를 참고해 `createCityProfile(...)`로 `src/lib/profiles/<지역ID>.ts`를 작성합니다.
+   - `sggCodes`: `admdongkor`의 5자리 시군구 코드 (예: 아산 `["44200"]`, 천안 `["44131", "44133"]`, 당진 `["44270"]`)
+   - `neighborSggCodes`: 배경 실루엣으로 그릴 인접 시군구 코드 목록
+   - `regions`: 해당 시·군의 8자리 행정동 코드(`adm_cd`)와 읍·면·동 이름 목록
+   - `officialValidation`: (선택) KESS 연도별 검증치
+2. `src/lib/profiles/index.ts`의 `PROFILES`에 새 profile을 등록합니다.
+3. `data/manual-asan/`을 복사해 `data/manual-<지역ID>/`를 만들고 `population-designations.json`의 행정동 코드를 채웁니다. (좌표가 없는 시내 동 지역 학교가 있다면 `school-emd-overrides.json`으로 수동 보정할 수 있습니다.)
+4. `npm run data:build -- --profile=<지역ID>`를 실행하면 `public/profiles/<지역ID>/{data,world}`와 `data/interim-<지역ID>`가 생성·검증됩니다.
+5. `NEXT_PUBLIC_EDU_MAP_PROFILE=<지역ID> npm run dev` 또는 `NEXT_PUBLIC_EDU_MAP_PROFILE=<지역ID> npm run build`로 실행·빌드합니다. Vercel에서 같은 저장소에 별도 프로젝트를 연결하고 환경변수 `NEXT_PUBLIC_EDU_MAP_PROFILE=<지역ID>`만 지정하면 자동 배포할 수 있습니다.
+
+## 시·도(시·군·구) profile 추가하기
 
 1. `src/lib/profiles/jeonbuk.ts`를 복사해 `src/lib/profiles/<지역ID>.ts`를 만듭니다. `id`, 시도명, 전체 집계 코드, 시군구 코드와 이름을 채웁니다.
 2. `src/lib/profiles/index.ts`의 `PROFILES`에 새 profile을 등록합니다.

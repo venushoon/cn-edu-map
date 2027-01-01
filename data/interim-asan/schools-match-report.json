@@ -1,0 +1,36 @@
+{
+  "locationSourceLevels": [
+    "elem",
+    "mid",
+    "high"
+  ],
+  "matchRate": 1,
+  "totalKessIncluded": 87,
+  "totalKessAll": 89,
+  "matchedCount": 87,
+  "byStage": {
+    "exact": 87,
+    "suffix": 0,
+    "alias": 0
+  },
+  "unmatchedKess": [],
+  "noLocationSource": [
+    {
+      "name": "동방초등학교",
+      "regionCode": "34040120",
+      "level": "elem",
+      "branch": false,
+      "status": "휴교"
+    },
+    {
+      "name": "아산성심학교",
+      "regionCode": "34040380",
+      "level": "special",
+      "branch": false,
+      "status": "기존"
+    }
+  ],
+  "locationOnly": [],
+  "regionParseFailures": [],
+  "ambiguous": []
+}

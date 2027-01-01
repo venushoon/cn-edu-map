@@ -6,6 +6,7 @@ import type { ClosedSchoolsFile } from "../closedSchools/types";
 import { isRegionCode, PROVINCE_CODE, REGION_CODES } from "../geo/regions";
 import { INDICATORS } from "../indicators/registry";
 import type { IndicatorFile, Manifest, SeriesFile } from "../indicators/types";
+import { DATA_URL_PREFIX } from "../profiles/paths";
 import type { SchoolsFile } from "../schools/types";
 import { valueMap } from "../stats";
 import type { DataBundle, NeighborsFeatureCollection, RegionsFeatureCollection } from "./types";
@@ -32,15 +33,15 @@ async function fetchJson<T>(fetchImpl: FetchImpl, url: string): Promise<T> {
 /** Base geography/school data loads alongside the manifest-gated metrics. */
 export async function loadBundle(fetchImpl: FetchImpl = fetch): Promise<DataBundle> {
   const base = Promise.all([
-    fetchJson<RegionsFeatureCollection>(fetchImpl, "/data/regions.geojson"),
-    fetchJson<NeighborsFeatureCollection>(fetchImpl, "/data/neighbors.geojson"),
-    fetchJson<string>(fetchImpl, "/data/charset.json"),
-    fetchJson<SchoolsFile>(fetchImpl, "/data/schools.json"),
-    fetchJson<ClosedSchoolsFile>(fetchImpl, "/data/closed-schools.json"),
+    fetchJson<RegionsFeatureCollection>(fetchImpl, `${DATA_URL_PREFIX}/regions.geojson`),
+    fetchJson<NeighborsFeatureCollection>(fetchImpl, `${DATA_URL_PREFIX}/neighbors.geojson`),
+    fetchJson<string>(fetchImpl, `${DATA_URL_PREFIX}/charset.json`),
+    fetchJson<SchoolsFile>(fetchImpl, `${DATA_URL_PREFIX}/schools.json`),
+    fetchJson<ClosedSchoolsFile>(fetchImpl, `${DATA_URL_PREFIX}/closed-schools.json`),
   ]);
 
   const metrics = (async () => {
-    const manifest = await fetchJson<Manifest>(fetchImpl, "/data/manifest.json");
+    const manifest = await fetchJson<Manifest>(fetchImpl, `${DATA_URL_PREFIX}/manifest.json`);
     const indicatorIds = INDICATORS.map((d) => d.id);
 
     // The app only ever fetches indicators it knows about (the static
@@ -68,9 +69,9 @@ export async function loadBundle(fetchImpl: FetchImpl = fetch): Promise<DataBund
 
     const [indicatorFiles, seriesFiles] = await Promise.all([
       Promise.all(
-        indicatorIds.map((id) => fetchJson<IndicatorFile>(fetchImpl, `/data/indicators/${id}.json`)),
+        indicatorIds.map((id) => fetchJson<IndicatorFile>(fetchImpl, `${DATA_URL_PREFIX}/indicators/${id}.json`)),
       ),
-      Promise.all(seriesIds.map((id) => fetchJson<SeriesFile>(fetchImpl, `/data/series/${id}.json`))),
+      Promise.all(seriesIds.map((id) => fetchJson<SeriesFile>(fetchImpl, `${DATA_URL_PREFIX}/series/${id}.json`))),
     ]);
 
     const indicators: Record<string, IndicatorFile> = {};

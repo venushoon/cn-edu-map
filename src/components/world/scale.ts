@@ -1,10 +1,15 @@
 // Numbers shared by the scene and by whatever has to line up with it. Nothing here may import three.js.
+import { ACTIVE_PROFILE } from "@/lib/profiles";
+
+/** Zoom offset relative to a provincial-scale map (0 for 시도 tileZoom 10, +2 for 시군 tileZoom 12). */
+export const ZOOM_SHIFT = (ACTIVE_PROFILE.map?.tileZoom ?? 10) - 10;
 
 /** Between these zooms the land gives way to the road map while the lights stay. Any later, its folds would outdo the lights and lie across the streets. */
-export const STREET_FROM = 10.8, STREET_TO = 11.8;
+export const STREET_FROM = ACTIVE_PROFILE.map?.streetFrom ?? 10.8;
+export const STREET_TO = ACTIVE_PROFILE.map?.streetTo ?? 11.8;
 
 /** From here on the land is large enough for its finer picture. Further out, the smaller folds in it would only be noise. */
-export const FINE_FROM = 9.5;
+export const FINE_FROM = ACTIVE_PROFILE.map?.fineFrom ?? 9.5;
 /** Whether the finer picture would show: not from far away, and not once the road map lies over the land. */
 export const wantsFineLand = (zoom: number, roads: boolean) => zoom >= FINE_FROM && !(roads && zoom >= STREET_TO);
 

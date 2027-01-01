@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { preload } from "react-dom";
+import { WORLD_URL_PREFIX } from "@/lib/profiles/paths";
 import type { WorldAssets } from "./assets";
 import { worldChoice } from "./capability";
 import { ARRIVE_MS } from "./scale";
@@ -9,7 +10,7 @@ import { ARRIVE_MS } from "./scale";
 let loading: Promise<WorldAssets> | null = null;
 /** The land, fetched once per page. */
 function loadAssets(): Promise<WorldAssets> {
-  loading ??= fetch("/world/world.json").then((response) => {
+  loading ??= fetch(`${WORLD_URL_PREFIX}/world.json`).then((response) => {
     if (!response.ok) throw new Error(`world.json: HTTP ${response.status}`);
     return response.json() as Promise<WorldAssets>;
   }).catch((error: unknown) => {
@@ -37,7 +38,7 @@ export function useWorld(wanted: boolean, reduceMotion: boolean) {
     if (!on) return;
     let dropped = false;
     // The scene itself asks for these only once its code is here.
-    for (const url of ["/world/relief.webp", "/world/edges.jpg"]) preload(url, { as: "image", crossOrigin: "anonymous" });
+    for (const url of [`${WORLD_URL_PREFIX}/relief.webp`, `${WORLD_URL_PREFIX}/edges.jpg`]) preload(url, { as: "image", crossOrigin: "anonymous" });
     loadAssets().then((next) => { if (!dropped) setAssets(next); }, (error: unknown) => {
       if (dropped) return;
       console.warn("city scene unavailable", error);

@@ -26,18 +26,20 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from "geojson";
 
 import { isRegionCode, REGION_CODES } from "../../src/lib/geo/regions";
+import { ACTIVE_PROFILE } from "../../src/lib/profiles";
+import { DATA_PUBLIC_DIR, IS_EMD_PROFILE } from "../../src/lib/profiles/paths";
 import {
   ensureSourceDownloaded,
-  JB_SIDO,
   MERGE_JEONJU_GU_CMD,
   RAW_PATH,
+  REGION_FILTER_CMD,
   runMapshaper,
   SGG_CD_FROM_SGG_CMD,
 } from "./build-regions";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
-const EMD_OUTPUT_DIR = path.join(ROOT, "public/data/emd");
+const EMD_OUTPUT_DIR = path.join(ROOT, DATA_PUBLIC_DIR, "emd");
 
 const EMD_FILE_MAX_BYTES = 300 * 1024;
 
@@ -86,13 +88,14 @@ export function emdNameOf(admNm: string): string {
  * main()'s file-write loop below is deterministic.
  */
 export async function transformEmd(rawGeojsonText: string): Promise<Map<string, EmdFeatureCollection>> {
+  const simplifyPercent = IS_EMD_PROFILE ? (ACTIVE_PROFILE.map?.simplifyPercent ?? 25) : 10;
   const outputText = await runMapshaper(
     [
       "-i input.geojson",
-      `-filter "sido === '${JB_SIDO}'"`,
+      REGION_FILTER_CMD,
       SGG_CD_FROM_SGG_CMD,
       MERGE_JEONJU_GU_CMD,
-      "-simplify 10% keep-shapes",
+      `-simplify ${simplifyPercent}% keep-shapes`,
       "-clean",
       "-o output.geojson precision=0.00001",
     ],
@@ -165,7 +168,7 @@ async function main() {
     const outPath = path.join(EMD_OUTPUT_DIR, `${code}.geojson`);
     await writeFile(outPath, text);
     console.log(
-      `[build-emd] wrote public/data/emd/${code}.geojson: ${fc.features.length} features, ${bytes} bytes`,
+      `[build-emd] wrote ${path.relative(ROOT, outPath)}: ${fc.features.length} features, ${bytes} bytes`,
     );
   }
 }

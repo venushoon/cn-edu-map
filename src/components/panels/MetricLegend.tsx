@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import type { MapMarks } from "@/lib/legend";
 import type { MapMetricSpec } from "@/lib/mapMetrics";
 import { ACTIVE_PROFILE } from "@/lib/profiles";
+import { UNIT_LABEL_PLAIN } from "@/lib/profiles/paths";
 
 import { CONTEXT_SCHOOL_COLOR, METRIC_RAMP } from "@/lib/mapMetrics";
 
@@ -61,8 +62,8 @@ export default function MetricLegend({
       <p className="mt-1 text-xs text-ink-muted">
         {renderedMode === "density"
           ? "상대 집중도 · 낮음 → 높음"
-          : metric.regionOverlay ? `시군 면: 학생 증감률 · ${dots ? "원" : mark}: 작은학교` : metric.kind === "region"
-            ? "시군 단위"
+          : metric.regionOverlay ? `${UNIT_LABEL_PLAIN} 면: 학생 증감률 · ${dots ? "원" : mark}: 작은학교` : metric.kind === "region"
+            ? `${UNIT_LABEL_PLAIN} 단위`
             : `학교 단위 · ${markText ?? mark} · ${ACTIVE_PROFILE.province.shortName} 전체 기준`}
         <span className="block">{metric.date}</span>
       </p>

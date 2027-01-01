@@ -24,11 +24,13 @@ import {
 } from "./lib/schools";
 import { KESS_STATS_SOURCE, LOCATION_CSV_PREFIX, LOCATION_SOURCE, referenceDateFromFilename } from "./sources";
 import { ACTIVE_PROFILE } from "../../src/lib/profiles";
+import { DATA_PUBLIC_DIR, INTERIM_DIR_REL, IS_EMD_PROFILE } from "../../src/lib/profiles/paths";
+import { loadBuiltRegions, resolvePointToEmd } from "./lib/emd-resolver";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const RAW_DIR = path.join(ROOT, "data/raw");
-const INTERIM_DIR = path.join(ROOT, "data/interim");
-const PUBLIC_DATA_DIR = path.join(ROOT, "public/data");
+const INTERIM_DIR = path.join(ROOT, INTERIM_DIR_REL);
+const PUBLIC_DATA_DIR = path.join(ROOT, DATA_PUBLIC_DIR);
 const ALIASES_PATH = path.join(ROOT, ACTIVE_PROFILE.files.manualDir, "school-aliases.json");
 const KESS_INTERIM_PATH = path.join(INTERIM_DIR, "kess-2026.json");
 
@@ -99,7 +101,11 @@ async function main(): Promise<void> {
   console.log(`[build-schools] reading ${path.relative(ROOT, path.join(RAW_DIR, filename))} (기준일 ${locationReferenceDate}) ...`);
 
   const csvText = readFileSync(path.join(RAW_DIR, filename), "utf8");
-  const { rows: locationRows, regionParseFailures } = parseLocationCsv(csvText);
+  const emdRegions = IS_EMD_PROFILE ? loadBuiltRegions(ROOT) : null;
+  const { rows: locationRows, regionParseFailures } = parseLocationCsv(
+    csvText,
+    emdRegions ? (lng, lat) => resolvePointToEmd(lng, lat, emdRegions) : undefined,
+  );
   console.log(
     `[build-schools] 위치 CSV: ${ACTIVE_PROFILE.province.shortName} ${locationRows.length + regionParseFailures.length}행 ` +
       `(시군 배정 성공 ${locationRows.length}, 실패 ${regionParseFailures.length})`,

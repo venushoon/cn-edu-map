@@ -13,6 +13,7 @@
 import type { IssueMapModel } from "@/lib/issues/types";
 import type { DataBundle } from "@/lib/data/types";
 import { regionName, type RegionCode } from "@/lib/geo/regions";
+import { UNIT_LABEL_PLAIN } from "@/lib/profiles/paths";
 import { indicatorById } from "@/lib/indicators/registry";
 import { regionColorScale } from "@/lib/colors";
 import { regionRankList } from "@/lib/selection";
@@ -70,7 +71,7 @@ export default function MapFallback({ indicatorId, bundle, selectedCode, onSelec
     <p data-testid="map-fallback-reason" className="mb-3 text-sm">{REASON_TEXT[reason]}</p>
     {detail}
     <h2 className="font-semibold">{issueModel.title}</h2><p className="my-2 text-xs">{issueModel.date}</p>
-    <table className="w-full text-sm"><thead><tr><th className="text-left">시군</th><th className="text-right">현황</th></tr></thead><tbody>{issueModel.regions.map((row) => <tr key={row.code} className={row.code === selectedCode ? "bg-accent-soft" : ""}><td><button className="min-h-11 underline" onClick={() => onSelect(row.code)}>{regionName(row.code)}</button></td><td className="text-right">{row.text}</td></tr>)}</tbody></table>
+    <table className="w-full text-sm"><thead><tr><th className="text-left">{UNIT_LABEL_PLAIN}</th><th className="text-right">현황</th></tr></thead><tbody>{issueModel.regions.map((row) => <tr key={row.code} className={row.code === selectedCode ? "bg-accent-soft" : ""}><td><button className="min-h-11 underline" onClick={() => onSelect(row.code)}>{regionName(row.code)}</button></td><td className="text-right">{row.text}</td></tr>)}</tbody></table>
     <p className="mt-3 text-xs">{issueModel.note}</p>
   </div>;
   const def = indicatorById(indicatorId);
@@ -92,13 +93,13 @@ export default function MapFallback({ indicatorId, bundle, selectedCode, onSelec
       <p data-testid="map-fallback-reason" className="mb-1 text-sm font-medium text-ink">
         {REASON_TEXT[reason]}
       </p>
-      <p className="mb-3 text-xs text-ink-muted">{label} 기준 · 시군을 클릭하면 선택됩니다</p>
+      <p className="mb-3 text-xs text-ink-muted">{label} 기준 · {UNIT_LABEL_PLAIN}을 클릭하면 선택됩니다</p>
       {detail}
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr className="border-b border-line text-left text-xs text-ink-muted">
             <th scope="col" className="py-1 pr-2 font-normal">
-              시군
+              {UNIT_LABEL_PLAIN}
             </th>
             <th scope="col" className="py-1 pr-2 text-right font-normal">
               값

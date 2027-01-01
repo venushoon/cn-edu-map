@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import type { FeatureCollection } from "geojson";
 
 import { isRegionCode } from "@/lib/geo/regions";
+import { DATA_URL_PREFIX } from "@/lib/profiles/paths";
 
 // Module-scope cache, same idiom as basemapPref.ts's localStorage read (one
 // source of truth outside React state) — keyed by 시군 code, never evicted
@@ -79,7 +80,7 @@ export function useEmdBoundaries(code: string | null, enabled: boolean): Feature
     let cancelled = false;
     void (async () => {
       try {
-        const res = await fetch(`/data/emd/${activeCode}.geojson`);
+        const res = await fetch(`${DATA_URL_PREFIX}/emd/${activeCode}.geojson`);
         if (!res.ok) {
           if (!cancelled) setFc(null);
           return;

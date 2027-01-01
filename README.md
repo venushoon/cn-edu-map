@@ -13,11 +13,22 @@
 
 > KESS 교육통계연보 중심 구성으로, 충남교육청 폐교재산 현황·공약 백서·기관 명단 등 외부 별도 자료가 필요한 지표·교육문제는 제외(planned)했습니다.
 
+## 지원 프로필
+
+- `chungnam` (기본): 충남 15개 시·군 3D 교육통계 지도 (`public/data`, `public/world`)
+- `asan`: 아산시 17개 읍·면·동 3D 교육통계 지도 (`public/profiles/asan/{data,world}`)
+- `cheonan`: 천안시 31개 읍·면·동(동남·서북구 통합) 3D 교육통계 지도 (`public/profiles/cheonan/{data,world}`)
+- `dangjin`: 당진시 14개 읍·면·동 3D 교육통계 지도 (`public/profiles/dangjin/{data,world}`)
+- 다른 시·군도 `createCityProfile`([src/lib/profiles/city.ts](src/lib/profiles/city.ts))로 동일 저장소에 추가할 수 있습니다. 자세한 절차는 [docs/REGION_PROFILE.md](docs/REGION_PROFILE.md)를 참고하세요.
+
 ## 실행 방법
 
 ```bash
 npm ci
 npm run dev
+
+# 아산시 프로필로 실행
+NEXT_PUBLIC_EDU_MAP_PROFILE=asan npm run dev
 ```
 
 브라우저에서 `http://localhost:3000`을 엽니다.
@@ -27,8 +38,11 @@ npm run dev
 ```bash
 npm run data:build -- --profile=chungnam
 npm run data:validate -- --profile=chungnam
+npm run data:build -- --profile=asan
+npm run data:validate -- --profile=asan
 npm run typecheck
 npm run build
+NEXT_PUBLIC_EDU_MAP_PROFILE=asan npm run build
 ```
 
 ## 라이선스

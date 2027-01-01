@@ -19,6 +19,7 @@ import {
   type SchoolStatus,
 } from "../sources";
 import { ACTIVE_PROFILE } from "../../../src/lib/profiles";
+import { IS_EMD_PROFILE } from "../../../src/lib/profiles/paths";
 
 // ---------------------------------------------------------------------------
 // Location CSV parsing
@@ -101,7 +102,10 @@ const LOCATION_CSV_COLUMNS = [
  * `regionParseFailures` (matchSchools never sees them: there's no key to
  * match on without a region).
  */
-export function parseLocationCsv(csvText: string): ParseLocationCsvResult {
+export function parseLocationCsv(
+  csvText: string,
+  resolveEmdRegionCode?: (lng: number, lat: number) => string | null,
+): ParseLocationCsvResult {
   const table = parseCsv(csvText);
   if (table.length === 0) return { rows: [], regionParseFailures: [] };
 
@@ -136,8 +140,21 @@ export function parseLocationCsv(csvText: string): ParseLocationCsvResult {
     const roadAddress = (raw[col["소재지도로명주소"]] ?? "").trim();
     const jibunAddress = (raw[col["소재지지번주소"]] ?? "").trim();
     const address = roadAddress || jibunAddress;
+    const lat = Number(raw[col["위도"]]);
+    const lng = Number(raw[col["경도"]]);
 
-    const regionCode = regionCodeFromAddress(address);
+    let regionCode: string | null;
+    if (IS_EMD_PROFILE) {
+      const targetSgg = ACTIVE_PROFILE.schoolData.sggName ?? ACTIVE_PROFILE.province.name;
+      const prefix = ACTIVE_PROFILE.schoolData.addressPrefixes.find((value) => address.trim().startsWith(value));
+      if (!prefix) continue;
+      const firstToken = address.trim().slice(prefix.length).trim().split(/\s+/, 1)[0];
+      if (firstToken !== targetSgg) continue;
+      regionCode = resolveEmdRegionCode ? resolveEmdRegionCode(lng, lat) : null;
+    } else {
+      regionCode = regionCodeFromAddress(address);
+    }
+
     if (!regionCode) {
       regionParseFailures.push({ id, name, address });
       continue;
@@ -151,8 +168,8 @@ export function parseLocationCsv(csvText: string): ParseLocationCsvResult {
       branch: (raw[col["본교분교구분"]] ?? "") === "분교",
       status: raw[col["운영상태"]] ?? "",
       address,
-      lat: Number(raw[col["위도"]]),
-      lng: Number(raw[col["경도"]]),
+      lat,
+      lng,
       regionCode,
     });
   }
@@ -283,7 +300,10 @@ export function matchSchools(
       continue;
     }
 
-    const aliasId = aliases[`${kess.name}|${kess.regionCode}`];
+    const aliasId =
+      aliases[`${kess.name}|${kess.regionCode}`] ??
+      aliases[`${kess.name}|${ACTIVE_PROFILE.province.aggregateCode}`] ??
+      aliases[`${kess.name}|*`];
     if (aliasId !== undefined) {
       if (!byId.has(aliasId)) {
         throw new Error(

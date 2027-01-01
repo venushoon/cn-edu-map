@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 
 import { DataContext, useData, type DataState } from "../data/DataProvider";
 import type { DataBundle } from "../data/types";
+import { DATA_URL_PREFIX } from "../profiles/paths";
 import { useMapQuery } from "../state/urlState";
 import type { SchoolHistoryFile } from "./types";
 import { bundleForYear } from "./year";
@@ -30,7 +31,7 @@ const LatestContext = createContext<DataState | null>(null);
 const HistoryContext = createContext<SchoolHistoryFile | null>(null);
 
 async function loadHistory(bundle: DataBundle, signal: AbortSignal): Promise<SchoolHistoryFile> {
-  const response = await fetch("/data/school-history.json", { cache: "no-cache", signal }).catch(() => null);
+  const response = await fetch(`${DATA_URL_PREFIX}/school-history.json`, { cache: "no-cache", signal }).catch(() => null);
   if (!response?.ok) throw new Error("연도별 자료를 불러오지 못했습니다.");
   const file = (await response.json().catch(() => null)) as SchoolHistoryFile | null;
   // A deployment can land between the two requests; never mix their schools.

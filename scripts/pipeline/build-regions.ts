@@ -17,6 +17,7 @@ import mapshaper from "mapshaper";
 
 import { isRegionCode, REGION_CODES, regionName } from "../../src/lib/geo/regions";
 import { ACTIVE_PROFILE } from "../../src/lib/profiles";
+import { DATA_PUBLIC_DIR, IS_EMD_PROFILE } from "../../src/lib/profiles/paths";
 import type { Bbox, RegionFeature } from "../../src/lib/geo/geo";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -28,8 +29,8 @@ export const SOURCE_URL =
 // needs the finer 읍면동 granularity this file dissolves away) and must
 // never drift to a second copy of this path.
 export const RAW_PATH = path.join(ROOT, "data/raw/admdongkor-ver20260701.geojson");
-const REGIONS_OUTPUT_PATH = path.join(ROOT, "public/data/regions.geojson");
-const NEIGHBORS_OUTPUT_PATH = path.join(ROOT, "public/data/neighbors.geojson");
+const REGIONS_OUTPUT_PATH = path.join(ROOT, DATA_PUBLIC_DIR, "regions.geojson");
+const NEIGHBORS_OUTPUT_PATH = path.join(ROOT, DATA_PUBLIC_DIR, "neighbors.geojson");
 // Task 6, Section C.2 — 라벨 겹침 완화: manual per-region pixel nudges,
 // hand-tuned by screenshot comparison (see task-6-report.md). Optional —
 // missing entirely, or missing a given code, both just mean "[0, 0]" (see
@@ -50,6 +51,7 @@ export const JB_SIDO = ACTIVE_PROFILE.boundary.sidoCode;
 // pairs (see task-1A-report.md): the 2026-07-01 광주+전남 통합 entity is
 // sido '12' ("전남광주통합특별시"), sitting alongside 충남(44)/경북(47)/경남(48).
 const NEIGHBOR_SIDO_CODES = ACTIVE_PROFILE.boundary.neighborSidoCodes;
+const NEIGHBOR_SGG_CODES = ACTIVE_PROFILE.boundary.neighborSggCodes ?? [];
 
 type RawRegionProps = {
   sgg_cd: string;
@@ -58,8 +60,10 @@ type RawRegionProps = {
 };
 
 type RawNeighborProps = {
-  sido: string;
-  sidonm: string;
+  sido?: string;
+  sidonm?: string;
+  sgg?: string;
+  sggnm?: string;
 };
 
 export type NeighborFeatureCollection = FeatureCollection<
@@ -116,11 +120,10 @@ export type LabelOffsets = Record<string, [number, number]>;
 // neither was the old getPixelOffset (a fixed SCREEN-pixel value doesn't
 // scale with zoom either); this preserves the same approximate visual
 // intent, not a physically exact conversion.
-export const LABEL_OFFSET_METERS_PER_PX = 250;
-// 전북의 대략적 중심 위도. 경도 1도당 거리(≈111,320m × cos(lat))를 구하는 데만
-// 쓰이는 참조값 — 4개 지역 전부에 공통 적용한다(각 지역의 실제 위도 차이는 이만한
-// 작은 넛지 크기에서는 무시 가능한 오차).
-const LABEL_OFFSET_REFERENCE_LATITUDE_DEG = ACTIVE_PROFILE.id === "chungnam" ? 36.5 : 35.7;
+export const LABEL_OFFSET_METERS_PER_PX = ACTIVE_PROFILE.map?.labelMetersPerPx ?? 250;
+// 지역의 대략적 중심 위도. 경도 1도당 거리(≈111,320m × cos(lat))를 구하는 데만
+// 쓰이는 참조값.
+const LABEL_OFFSET_REFERENCE_LATITUDE_DEG = ACTIVE_PROFILE.map?.referenceLat ?? (ACTIVE_PROFILE.id === "chungnam" ? 36.5 : 35.7);
 const METERS_PER_DEGREE_LATITUDE = 111_320;
 
 /**
@@ -150,29 +153,35 @@ export function labelOffsetToLngLat([dxPx, dyPx]: readonly [number, number]): [n
 // needs the identical per-feature `sgg_cd` seed (as a JS-side grouping key,
 // not a mapshaper -dissolve target) so both pipelines agree on what "sgg_cd"
 // means without a second, possibly-drifting copy of this mapshaper -each string.
-export const SGG_CD_FROM_SGG_CMD = '-each "sgg_cd = sgg"';
+export const REGION_FILTER_CMD =
+  IS_EMD_PROFILE && ACTIVE_PROFILE.boundary.sggCodes?.length
+    ? `-filter "[${ACTIVE_PROFILE.boundary.sggCodes.map((c) => `'${c}'`).join(",")}].includes(sgg)"`
+    : `-filter "sido === '${JB_SIDO}'"`;
+
+export const SGG_CD_FROM_SGG_CMD = IS_EMD_PROFILE ? '-each "sgg_cd = adm_cd"' : '-each "sgg_cd = sgg"';
 // 전주시 완산구(52111)/덕진구(52113) → 52110 (single 전주시 region). Exported
 // for the same reuse reason as SGG_CD_FROM_SGG_CMD above — build-emd.ts's
 // 읍면동-level output groups by this SAME merged code (see its own
 // transformEmd), so a 읍면동 feature from either gu lands in the one
 // `public/data/emd/52110.geojson`.
-const sggOverrideExpression = [
-  ...Object.entries(ACTIVE_PROFILE.boundary.sggCodeOverrides ?? {}).map(([from, to]) => `sgg_cd === '${from}' ? '${to}' : `),
-  ...Object.entries(ACTIVE_PROFILE.boundary.sggPrefixOverrides ?? {}).map(([prefix, to]) => `sgg_cd.slice(0, ${prefix.length}) === '${prefix}' ? '${to}' : `),
-].join("");
+const sggOverrideExpression = IS_EMD_PROFILE
+  ? ""
+  : [
+      ...Object.entries(ACTIVE_PROFILE.boundary.sggCodeOverrides ?? {}).map(([from, to]) => `sgg_cd === '${from}' ? '${to}' : `),
+      ...Object.entries(ACTIVE_PROFILE.boundary.sggPrefixOverrides ?? {}).map(([prefix, to]) => `sgg_cd.slice(0, ${prefix.length}) === '${prefix}' ? '${to}' : `),
+    ].join("");
 export const MERGE_JEONJU_GU_CMD = `-each "sgg_cd = ${sggOverrideExpression}sgg_cd"`;
 
 /**
- * sido === '52' (전북) 필터 → sgg_cd(=sgg, 5211*는 52110으로 통합) 로 dissolve
- * → simplify → 미세 섬 제거 → bbox/labelPoint 계산. 14개 시군 코드표에 없는
- * 결과가 나오면(파이프라인 버그 또는 원본 데이터 변경) 즉시 실패한다.
+ * 대상 시도(또는 emd 프로필의 대상 시군구) 필터 → 구역 코드로 dissolve
+ * → simplify → 미세 섬 제거 → bbox/labelPoint 계산.
  */
 export async function transformRegions(
   inputGeojsonText: string,
   opts: { simplifyPercent?: number; minIslandAreaKm2?: number; labelOffsets?: LabelOffsets } = {},
 ): Promise<FeatureCollection<Polygon | MultiPolygon, RegionFeature["properties"]>> {
-  const simplifyPercent = opts.simplifyPercent ?? 5;
-  const minIslandAreaKm2 = opts.minIslandAreaKm2 ?? 1;
+  const simplifyPercent = opts.simplifyPercent ?? ACTIVE_PROFILE.map?.simplifyPercent ?? 5;
+  const minIslandAreaKm2 = opts.minIslandAreaKm2 ?? ACTIVE_PROFILE.map?.minIslandAreaKm2 ?? 1;
   // Task 6, Section C.2 — 라벨 겹침 완화: IO (reading the manual JSON file)
   // stays in main() below, matching this module's existing pure/IO split —
   // this function only ever reads the ALREADY-PARSED map handed to it, so
@@ -182,7 +191,7 @@ export async function transformRegions(
   const outputText = await runMapshaper(
     [
       "-i input.geojson",
-      `-filter "sido === '${JB_SIDO}'"`,
+      REGION_FILTER_CMD,
       SGG_CD_FROM_SGG_CMD,
       MERGE_JEONJU_GU_CMD,
       "-dissolve sgg_cd",
@@ -253,6 +262,30 @@ export async function transformNeighbors(
   inputGeojsonText: string,
   opts: { simplifyPercent?: number } = {},
 ): Promise<NeighborFeatureCollection> {
+  if (NEIGHBOR_SGG_CODES.length > 0) {
+    const simplifyPercent = opts.simplifyPercent ?? 8;
+    const filterList = NEIGHBOR_SGG_CODES.map((c) => `'${c}'`).join(",");
+    const outputText = await runMapshaper(
+      [
+        "-i input.geojson",
+        `-filter "[${filterList}].includes(sgg)"`,
+        "-dissolve sgg copy-fields=sggnm",
+        `-simplify ${simplifyPercent}% keep-shapes`,
+        "-o output.geojson precision=0.00001",
+      ],
+      inputGeojsonText,
+    );
+    const dissolved = JSON.parse(outputText) as FeatureCollection<Polygon | MultiPolygon, RawNeighborProps>;
+    return {
+      type: "FeatureCollection",
+      features: dissolved.features.map((f) => ({
+        type: "Feature",
+        geometry: f.geometry,
+        properties: { code: String(f.properties.sgg), name: String(f.properties.sggnm) },
+      })),
+    };
+  }
+
   const simplifyPercent = opts.simplifyPercent ?? 2;
   const filterList = NEIGHBOR_SIDO_CODES.map((c) => `'${c}'`).join(",");
   const outputText = await runMapshaper(
@@ -328,14 +361,16 @@ async function main() {
       .join(", ")}`,
   );
 
-  let regions = await transformRegions(inputText, { simplifyPercent: 5, labelOffsets });
+  const defaultSimplify = ACTIVE_PROFILE.map?.simplifyPercent ?? 5;
+  let regions = await transformRegions(inputText, { simplifyPercent: defaultSimplify, labelOffsets });
   let regionsText = JSON.stringify(regions);
   if (Buffer.byteLength(regionsText) > REGIONS_MAX_BYTES) {
+    const retrySimplify = Math.max(3, Math.floor(defaultSimplify / 2));
     console.log(
-      `[build-regions] regions.geojson at 5% simplify is ${Buffer.byteLength(regionsText)} bytes ` +
-        `(> ${REGIONS_MAX_BYTES}), retrying at 3%`,
+      `[build-regions] regions.geojson at ${defaultSimplify}% simplify is ${Buffer.byteLength(regionsText)} bytes ` +
+        `(> ${REGIONS_MAX_BYTES}), retrying at ${retrySimplify}%`,
     );
-    regions = await transformRegions(inputText, { simplifyPercent: 3, labelOffsets });
+    regions = await transformRegions(inputText, { simplifyPercent: retrySimplify, labelOffsets });
     regionsText = JSON.stringify(regions);
   }
   if (regions.features.length !== REGION_CODES.length) {
@@ -362,7 +397,7 @@ async function main() {
     );
   }
 
-  const neighbors = await transformNeighbors(inputText, { simplifyPercent: 2 });
+  const neighbors = await transformNeighbors(inputText, NEIGHBOR_SGG_CODES.length > 0 ? { simplifyPercent: 8 } : { simplifyPercent: 2 });
   const neighborsText = JSON.stringify(neighbors);
   const neighborsBytes = Buffer.byteLength(neighborsText);
   if (neighborsBytes > NEIGHBORS_MAX_BYTES) {

@@ -10,15 +10,20 @@ import path from "node:path";
 
 import type { SchoolsFile } from "../../src/lib/schools/types";
 import { ACTIVE_PROFILE } from "../../src/lib/profiles";
+import { DATA_PUBLIC_DIR, INTERIM_DIR_REL, IS_EMD_PROFILE } from "../../src/lib/profiles/paths";
+import { adaptLineageForEmdProfile } from "./lib/emd-resolver";
 import { buildGrades, buildHistory, type Survey } from "./lib/history";
 import * as jeonbukLineage from "./school-lineage";
 import * as chungnamLineage from "./school-lineage-chungnam";
 
-const lineage = ACTIVE_PROFILE.id === "chungnam" ? chungnamLineage : jeonbukLineage;
+const baseLineage =
+  (ACTIVE_PROFILE.lineageSource ?? (ACTIVE_PROFILE.id === "chungnam" ? "chungnam" : "jeonbuk")) === "chungnam"
+    ? chungnamLineage
+    : jeonbukLineage;
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
-const INTERIM_DIR = path.join(ROOT, "data/interim");
-const PUBLIC_DATA_DIR = path.join(ROOT, "public/data");
+const INTERIM_DIR = path.join(ROOT, INTERIM_DIR_REL);
+const PUBLIC_DATA_DIR = path.join(ROOT, DATA_PUBLIC_DIR);
 
 /** The file's own fields on the first line, then one line per entry of `lists`, so a data refresh reads as a diff. */
 function linePerEntry(head: object, lists: Record<string, Record<string, unknown> | readonly unknown[]>): string {
@@ -36,6 +41,7 @@ async function main(): Promise<void> {
     .filter((file) => /^kess-\d{4}\.json$/.test(file))
     .map((file) => read<Survey>(path.join(INTERIM_DIR, file)));
   const { schools } = read<SchoolsFile>(path.join(PUBLIC_DATA_DIR, "schools.json"));
+  const lineage = IS_EMD_PROFILE ? adaptLineageForEmdProfile(baseLineage, schools, ROOT) : baseLineage;
 
   const { schools: histories, closed, ...head } = buildHistory(surveys, schools, lineage);
   await writeFile(path.join(PUBLIC_DATA_DIR, "school-history.json"), linePerEntry(head, { schools: histories, closed }));

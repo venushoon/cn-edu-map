@@ -116,7 +116,16 @@ function buildColumnResolver(headerRow: unknown[]): (label: string) => number {
   return (label: string) => normalized.indexOf(norm(label));
 }
 
-export function readSchoolSheet(buffer: Buffer, year: number): ReadSchoolSheetResult {
+export type RegionCodeResolver = (input: {
+  rawRegionName: string;
+  name: string;
+  level: SchoolLevel;
+  branch: boolean;
+  address: string;
+  year: number;
+}) => string;
+
+export function readSchoolSheet(buffer: Buffer, year: number, resolveRegionCode?: RegionCodeResolver): ReadSchoolSheetResult {
   const labels = HEADER_MAP[year];
   if (!labels) {
     throw new Error(`No HEADER_MAP entry for year ${year}. Add one in scripts/pipeline/sources.ts.`);
@@ -203,6 +212,13 @@ export function readSchoolSheet(buffer: Buffer, year: number): ReadSchoolSheetRe
       continue;
     }
 
+    const rawRegionName = String(row[col.regionName] ?? "");
+    const allowedRegions = ACTIVE_PROFILE.schoolData.kessRegionNames;
+    if (allowedRegions?.length && !allowedRegions.some((r) => norm(r) === norm(rawRegionName))) {
+      bump("region:other-sgg");
+      continue;
+    }
+
     const levelRaw = String(row[col.level] ?? "");
     const level = LEVEL_MAP[levelRaw];
     if (!level) {
@@ -210,14 +226,18 @@ export function readSchoolSheet(buffer: Buffer, year: number): ReadSchoolSheetRe
       continue;
     }
 
-    const regionCode = regionCodeForName(String(row[col.regionName] ?? ""));
-
     const branchRaw = String(row[col.branch] ?? "");
     if (branchRaw !== "본교" && branchRaw !== "분교장") {
       throw new Error(`Unmapped 본분교 value: ${JSON.stringify(branchRaw)} (school: ${row[col.name]})`);
     }
     const isMain: 0 | 1 = branchRaw === "본교" ? 1 : 0;
     const branch = branchRaw === "분교장";
+
+    const schoolName = String(row[col.name] ?? "");
+    const address = String(row[col.address] ?? "");
+    const regionCode = resolveRegionCode
+      ? resolveRegionCode({ rawRegionName, name: schoolName, level, branch, address, year })
+      : regionCodeForName(rawRegionName);
 
     const status = normalizeStatus(String(row[col.status] ?? ""));
     const areaType = normalizeAreaType(String(row[col.areaType] ?? ""));

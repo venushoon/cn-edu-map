@@ -1,0 +1,140 @@
+{
+  "id": "classrooms_per_school",
+  "year": 2026,
+  "referenceDate": "2026-04-01",
+  "source": {
+    "name": "한국교육개발원 교육통계서비스(KESS) 교육기본통계 학교별 데이터셋",
+    "url": "https://kess.kedi.re.kr/contents/dataset",
+    "year": 2026
+  },
+  "rows": [
+    {
+      "regionCode": "34011110",
+      "value": 21.714285714285715
+    },
+    {
+      "regionCode": "34011310",
+      "value": 12.5
+    },
+    {
+      "regionCode": "34011320",
+      "value": 10
+    },
+    {
+      "regionCode": "34011330",
+      "value": 10.5
+    },
+    {
+      "regionCode": "34011340",
+      "value": 10
+    },
+    {
+      "regionCode": "34011350",
+      "value": 9
+    },
+    {
+      "regionCode": "34011360",
+      "value": 21.5
+    },
+    {
+      "regionCode": "34011370",
+      "value": 11
+    },
+    {
+      "regionCode": "34011510",
+      "value": 0
+    },
+    {
+      "regionCode": "34011520",
+      "value": 53.2
+    },
+    {
+      "regionCode": "34011530",
+      "value": 44.25
+    },
+    {
+      "regionCode": "34011540",
+      "value": 34
+    },
+    {
+      "regionCode": "34011550",
+      "value": 37.666666666666664
+    },
+    {
+      "regionCode": "34011560",
+      "value": 42.666666666666664
+    },
+    {
+      "regionCode": "34011570",
+      "value": 43.142857142857146
+    },
+    {
+      "regionCode": "34011580",
+      "value": 43.3
+    },
+    {
+      "regionCode": "34011590",
+      "value": 46.166666666666664
+    },
+    {
+      "regionCode": "34012110",
+      "value": 18.333333333333332
+    },
+    {
+      "regionCode": "34012120",
+      "value": 39.75
+    },
+    {
+      "regionCode": "34012130",
+      "value": 25.333333333333332
+    },
+    {
+      "regionCode": "34012310",
+      "value": 17.333333333333332
+    },
+    {
+      "regionCode": "34012510",
+      "value": 28
+    },
+    {
+      "regionCode": "34012520",
+      "value": 47
+    },
+    {
+      "regionCode": "34012530",
+      "value": 33.5
+    },
+    {
+      "regionCode": "34012540",
+      "value": 40
+    },
+    {
+      "regionCode": "34012550",
+      "value": 51
+    },
+    {
+      "regionCode": "34012580",
+      "value": 51.2
+    },
+    {
+      "regionCode": "34012600",
+      "value": 35.77777777777778
+    },
+    {
+      "regionCode": "34012610",
+      "value": 55.7
+    },
+    {
+      "regionCode": "34012620",
+      "value": 49
+    },
+    {
+      "regionCode": "34012630",
+      "value": 68.5
+    },
+    {
+      "regionCode": "44130",
+      "value": 36.6985294117647
+    }
+  ]
+}

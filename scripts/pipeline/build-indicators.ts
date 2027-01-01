@@ -29,6 +29,7 @@ import {
 } from "./lib/closed-schools";
 import { buildClosedSchoolsInterim } from "./build-closed-schools";
 import type { SchoolRow } from "./lib/kess-xlsx";
+import { DATA_PUBLIC_DIR, INTERIM_DIR_REL } from "../../src/lib/profiles/paths";
 import {
   BOUNDARY_REFERENCE_DATE,
   BOUNDARY_SOURCE,
@@ -38,8 +39,9 @@ import {
   REGION_TABLE,
 } from "./sources";
 
-const INTERIM_DIR = path.resolve(import.meta.dirname, "../../data/interim");
-const PUBLIC_DATA_DIR = path.resolve(import.meta.dirname, "../../public/data");
+const ROOT = path.resolve(import.meta.dirname, "../..");
+const INTERIM_DIR = path.join(ROOT, INTERIM_DIR_REL);
+const PUBLIC_DATA_DIR = path.join(ROOT, DATA_PUBLIC_DIR);
 const INDICATORS_DIR = path.join(PUBLIC_DATA_DIR, "indicators");
 const SERIES_DIR = path.join(PUBLIC_DATA_DIR, "series");
 

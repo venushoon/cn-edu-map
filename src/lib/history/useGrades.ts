@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { DATA_URL_PREFIX } from "../profiles/paths";
 import type { GradesFile } from "./types";
 
 /** How many students each grade has had, loaded where it is shown. */
@@ -11,7 +12,7 @@ export function useGrades(): { grades: GradesFile | null; failed: boolean; retry
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/data/grades.json", { cache: "no-cache", signal: controller.signal })
+    fetch(`${DATA_URL_PREFIX}/grades.json`, { cache: "no-cache", signal: controller.signal })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`))))
       .then((file: GradesFile) => file.version === 1 ? file : Promise.reject(new Error(`unknown version ${file.version}`)))
       .then((file) => { if (!controller.signal.aborted) setGrades(file); })

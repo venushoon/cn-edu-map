@@ -25,6 +25,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import type { ClosedSchoolsFile } from "../../src/lib/closedSchools/types";
 import { ACTIVE_PROFILE } from "../../src/lib/profiles";
+import { DATA_PUBLIC_DIR, INTERIM_DIR_REL } from "../../src/lib/profiles/paths";
 import { parseClosedSchoolsCsv } from "./lib/closed-schools";
 import {
   CLOSED_SCHOOLS_CSV_PREFIX,
@@ -38,8 +39,8 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
 const RAW_DIR = path.join(ROOT, "data/raw");
-const INTERIM_DIR = path.join(ROOT, "data/interim");
-const PUBLIC_DATA_DIR = path.join(ROOT, "public/data");
+const INTERIM_DIR = path.join(ROOT, INTERIM_DIR_REL);
+const PUBLIC_DATA_DIR = path.join(ROOT, DATA_PUBLIC_DIR);
 
 const INTERIM_FILENAME_RE = /^closed-schools-(\d{8})\.json$/;
 

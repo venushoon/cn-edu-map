@@ -1,0 +1,23 @@
+{
+  "source": {
+    "name": "한국교육개발원 교육통계서비스(KESS) 교육기본통계",
+    "url": "https://kess.kedi.re.kr/contents/dataset",
+    "referenceDate": "2026-04-01"
+  },
+  "designations": {
+    "34080110": null,
+    "34080120": null,
+    "34080310": null,
+    "34080320": null,
+    "34080330": null,
+    "34080340": null,
+    "34080350": null,
+    "34080360": null,
+    "34080370": null,
+    "34080380": null,
+    "34080390": null,
+    "34080510": null,
+    "34080520": null,
+    "34080530": null
+  }
+}

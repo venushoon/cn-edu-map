@@ -8,8 +8,9 @@ import type { DataBundle } from "@/lib/data/types";
 import { findItems, type FindItem, type FindKind } from "@/lib/find/items";
 import { search } from "@/lib/find/search";
 import type { SchoolHistoryFile } from "@/lib/history/types";
+import { UNIT_LABEL_PLAIN } from "@/lib/profiles/paths";
 
-const HEADINGS: Record<FindKind, string> = { action: "바로 하기", region: "시군", school: "학교", indicator: "지도 지표", issue: "교육문제", year: "조사 연도" };
+const HEADINGS: Record<FindKind, string> = { action: "바로 하기", region: UNIT_LABEL_PLAIN, school: "학교", indicator: "지도 지표", issue: "교육문제", year: "조사 연도" };
 
 export interface FinderListProps {
   /** The newest survey, whatever year is on screen. */
@@ -39,7 +40,7 @@ export default function FinderList({ latest, history, actions, yearly, onChoose,
     <Command label="찾기" shouldFilter={false} loop vimBindings={false}>
       <div className="cyber-finder-box">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zM10.4 10.4 14 14" /></svg>
-        <Command.Input value={query} onValueChange={setQuery} autoFocus placeholder="학교·시군·지표 이름, 초성도 됩니다" />
+        <Command.Input value={query} onValueChange={setQuery} autoFocus placeholder={`학교·${UNIT_LABEL_PLAIN}·지표 이름, 초성도 됩니다`} />
         <button type="button" onClick={onClose} aria-label="찾기 닫기"><kbd>Esc</kbd><span aria-hidden="true">닫기</span></button>
       </div>
       <p role="status" className="sr-only">{typed ? `${count}건` : ""}</p>
@@ -57,7 +58,7 @@ export default function FinderList({ latest, history, actions, yearly, onChoose,
           </Command.Group>
         ))}
         {!groups.length && (
-          <p className="cyber-finder-none"><strong>‘{query.trim()}’{/[가-힣]$/.test(query.trim()) ? josa.pick(query.trim(), "을/를") : "을(를)"} 찾지 못했습니다.</strong> 학교, 시군, 지표 이름의 일부나 초성으로 찾아보세요.</p>
+          <p className="cyber-finder-none"><strong>‘{query.trim()}’{/[가-힣]$/.test(query.trim()) ? josa.pick(query.trim(), "을/를") : "을(를)"} 찾지 못했습니다.</strong> 학교, {UNIT_LABEL_PLAIN}, 지표 이름의 일부나 초성으로 찾아보세요.</p>
         )}
         {onAsk && typed && (
           <Command.Group heading="지도에게 묻기">

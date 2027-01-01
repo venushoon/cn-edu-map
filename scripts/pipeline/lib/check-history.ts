@@ -61,12 +61,14 @@ export function checkHistory({ schools: { schools }, history, grades, issues, ma
         if (total !== row.value) problems.push(`${year} ${id} ${row.regionCode}: schools add up to ${total}, series says ${row.value}`);
       }
 
-    for (const [level, official] of Object.entries(OFFICIAL_EARLIER_YEARS[year] ?? {}) as [SchoolLevel, { schools: number; classes: number; students: number }][])
-      for (const [name, id] of [["schools", "schools_total"], ["classes", "classes_total"], ["students", "students_total"]] as const) {
-        const total = sum(id, (s) => s.level === level);
-        if (total !== official[name]) problems.push(`${year} ${level} ${name}: ${total}, official ${official[name]}`);
-      }
-    if (!OFFICIAL_EARLIER_YEARS[year] && year !== manifest.latestYear) problems.push(`${year}: no official totals to compare with in sources.ts`);
+    if (OFFICIAL_EARLIER_YEARS) {
+      for (const [level, official] of Object.entries(OFFICIAL_EARLIER_YEARS[year] ?? {}) as [SchoolLevel, { schools: number; classes: number; students: number }][])
+        for (const [name, id] of [["schools", "schools_total"], ["classes", "classes_total"], ["students", "students_total"]] as const) {
+          const total = sum(id, (s) => s.level === level);
+          if (total !== official[name]) problems.push(`${year} ${level} ${name}: ${total}, official ${official[name]}`);
+        }
+      if (!OFFICIAL_EARLIER_YEARS[year] && year !== manifest.latestYear) problems.push(`${year}: no official totals to compare with in sources.ts`);
+    }
 
     for (const row of series.students_total.rows.filter((r) => r.year === year)) {
       const { elem, mid, high } = grades.regions[row.regionCode];
