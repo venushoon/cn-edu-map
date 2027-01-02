@@ -16,10 +16,22 @@
 ## 지원 프로필
 
 - `chungnam` (기본): 충남 15개 시·군 3D 교육통계 지도 (`public/data`, `public/world`) — [cn-edu-map.vercel.app](https://cn-edu-map.vercel.app)
-- `asan`: 아산시 17개 읍·면·동 3D 교육통계 지도 (`public/profiles/asan/{data,world}`) — [asan-edu-map.vercel.app](https://asan-edu-map.vercel.app)
 - `cheonan`: 천안시 31개 읍·면·동(동남·서북구 통합) 3D 교육통계 지도 (`public/profiles/cheonan/{data,world}`) — [cheonan-edu-map.vercel.app](https://cheonan-edu-map.vercel.app)
+- `gongju`: 공주시 16개 읍·면·동 3D 교육통계 지도 (`public/profiles/gongju/{data,world}`) — [gongju-edu-map.vercel.app](https://gongju-edu-map.vercel.app)
+- `boryeong`: 보령시 16개 읍·면·동 3D 교육통계 지도 (`public/profiles/boryeong/{data,world}`) — [boryeong-edu-map.vercel.app](https://boryeong-edu-map.vercel.app)
+- `asan`: 아산시 17개 읍·면·동 3D 교육통계 지도 (`public/profiles/asan/{data,world}`) — [asan-edu-map.vercel.app](https://asan-edu-map.vercel.app)
+- `seosan`: 서산시 15개 읍·면·동 3D 교육통계 지도 (`public/profiles/seosan/{data,world}`) — [seosan-edu-map.vercel.app](https://seosan-edu-map.vercel.app)
+- `nonsan`: 논산시 15개 읍·면·동 3D 교육통계 지도 (`public/profiles/nonsan/{data,world}`) — [nonsan-edu-map.vercel.app](https://nonsan-edu-map.vercel.app)
+- `gyeryong`: 계룡시 4개 읍·면·동 3D 교육통계 지도 (`public/profiles/gyeryong/{data,world}`) — [gyeryong-edu-map.vercel.app](https://gyeryong-edu-map.vercel.app)
 - `dangjin`: 당진시 14개 읍·면·동 3D 교육통계 지도 (`public/profiles/dangjin/{data,world}`) — [dangjin-edu-map.vercel.app](https://dangjin-edu-map.vercel.app)
-- 다른 시·군도 `createCityProfile`([src/lib/profiles/city.ts](src/lib/profiles/city.ts))로 동일 저장소에 추가할 수 있습니다. 자세한 절차는 [docs/REGION_PROFILE.md](docs/REGION_PROFILE.md)를 참고하세요.
+- `geumsan`: 금산군 10개 읍·면·동 3D 교육통계 지도 (`public/profiles/geumsan/{data,world}`) — [geumsan-edu-map.vercel.app](https://geumsan-edu-map.vercel.app)
+- `buyeo`: 부여군 16개 읍·면·동 3D 교육통계 지도 (`public/profiles/buyeo/{data,world}`) — [buyeo-edu-map.vercel.app](https://buyeo-edu-map.vercel.app)
+- `seocheon`: 서천군 13개 읍·면·동 3D 교육통계 지도 (`public/profiles/seocheon/{data,world}`) — [seocheon-edu-map.vercel.app](https://seocheon-edu-map.vercel.app)
+- `cheongyang`: 청양군 10개 읍·면·동 3D 교육통계 지도 (`public/profiles/cheongyang/{data,world}`) — [cheongyang-edu-map.vercel.app](https://cheongyang-edu-map.vercel.app)
+- `hongseong`: 홍성군 11개 읍·면·동 3D 교육통계 지도 (`public/profiles/hongseong/{data,world}`) — [hongseong-edu-map.vercel.app](https://hongseong-edu-map.vercel.app)
+- `yesan`: 예산군 12개 읍·면·동 3D 교육통계 지도 (`public/profiles/yesan/{data,world}`) — [yesan-edu-map.vercel.app](https://yesan-edu-map.vercel.app)
+- `taean`: 태안군 8개 읍·면·동 3D 교육통계 지도 (`public/profiles/taean/{data,world}`) — [taean-edu-map.vercel.app](https://taean-edu-map.vercel.app)
+- 추가 지역 프로필 구성 방법은 [docs/REGION_PROFILE.md](docs/REGION_PROFILE.md)와 `createCityProfile`([src/lib/profiles/city.ts](src/lib/profiles/city.ts))를 참고하세요.
 
 ## 실행 방법
 

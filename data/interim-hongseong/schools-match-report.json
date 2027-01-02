@@ -1,0 +1,31 @@
+{
+  "locationSourceLevels": [
+    "elem",
+    "mid",
+    "high"
+  ],
+  "matchRate": 1,
+  "totalKessIncluded": 40,
+  "totalKessAll": 40,
+  "matchedCount": 40,
+  "byStage": {
+    "exact": 40,
+    "suffix": 0,
+    "alias": 0
+  },
+  "unmatchedKess": [],
+  "noLocationSource": [],
+  "locationOnly": [
+    {
+      "id": "B000024553",
+      "name": "홍성고부설방송통신고등학교",
+      "levelRaw": "고등학교",
+      "regionCode": "34560130",
+      "branch": false,
+      "status": "운영",
+      "kessStatus": null
+    }
+  ],
+  "regionParseFailures": [],
+  "ambiguous": []
+}

@@ -1,0 +1,132 @@
+{
+  "id": "students_total",
+  "year": 2026,
+  "referenceDate": "2026-04-01",
+  "source": {
+    "name": "한국교육개발원 교육통계서비스(KESS) 교육기본통계 학교별 데이터셋",
+    "url": "https://kess.kedi.re.kr/contents/dataset",
+    "year": 2026
+  },
+  "rows": [
+    {
+      "regionCode": "34070310",
+      "value": 820
+    },
+    {
+      "regionCode": "34070330",
+      "value": 1066
+    },
+    {
+      "regionCode": "34070340",
+      "value": 2237
+    },
+    {
+      "regionCode": "34070510",
+      "value": 1525
+    },
+    {
+      "regionCode": "44250",
+      "value": 5648
+    },
+    {
+      "regionCode": "34070310",
+      "value": 820,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34070330",
+      "value": 580,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34070340",
+      "value": 856,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34070510",
+      "value": 315,
+      "level": "elem"
+    },
+    {
+      "regionCode": "44250",
+      "value": 2571,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34070310",
+      "value": 0,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34070330",
+      "value": 486,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34070340",
+      "value": 597,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34070510",
+      "value": 661,
+      "level": "mid"
+    },
+    {
+      "regionCode": "44250",
+      "value": 1744,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34070310",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "34070330",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "34070340",
+      "value": 784,
+      "level": "high"
+    },
+    {
+      "regionCode": "34070510",
+      "value": 549,
+      "level": "high"
+    },
+    {
+      "regionCode": "44250",
+      "value": 1333,
+      "level": "high"
+    },
+    {
+      "regionCode": "34070310",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34070330",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34070340",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34070510",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "44250",
+      "value": 0,
+      "level": "special"
+    }
+  ]
+}

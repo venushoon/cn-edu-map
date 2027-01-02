@@ -17,7 +17,7 @@ export interface RegionMapMenuProps {
  * Renders the original static brand span when no sibling regional maps are
  * published for the active province (e.g. upstream `jeonbuk`), and turns the
  * brand into a compact dropdown menu when provincial + city maps coexist
- * (e.g. 충남 ↔ 천안 · 아산 · 당진).
+ * (e.g. 충남 ↔ 15개 시·군 상세 지도).
  */
 export default function RegionMapMenu({
   links = relatedMapLinks(),
@@ -42,16 +42,21 @@ export default function RegionMapMenu({
       if (event.key === "Escape") {
         event.preventDefault();
         setOpen(false);
+        button?.focus();
+        return;
+      }
+      if (event.key === "Tab") {
+        setOpen(false);
         return;
       }
       if (!menu?.contains(event.target as Node)) return;
       const items = Array.from(menu.querySelectorAll<HTMLAnchorElement>('a[role="menuitem"]'));
       if (!items.length) return;
       const index = items.indexOf(document.activeElement as HTMLAnchorElement);
-      if (event.key === "ArrowDown") {
+      if (event.key === "ArrowDown" || event.key === "ArrowRight") {
         event.preventDefault();
         items[(index + 1) % items.length]?.focus();
-      } else if (event.key === "ArrowUp") {
+      } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
         event.preventDefault();
         items[(index - 1 + items.length) % items.length]?.focus();
       } else if (event.key === "Home") {
@@ -69,12 +74,20 @@ export default function RegionMapMenu({
       setOpen(false);
     }
 
+    function onFocusOut(event: FocusEvent) {
+      const next = event.relatedTarget as Node | null;
+      if (!next) return;
+      if (menu?.contains(next) || button?.contains(next)) return;
+      setOpen(false);
+    }
+
     document.addEventListener("keydown", onKeyDown, { capture: true });
     document.addEventListener("mousedown", onPointerDown, { capture: true });
+    menu?.addEventListener("focusout", onFocusOut);
     return () => {
       document.removeEventListener("keydown", onKeyDown, { capture: true });
       document.removeEventListener("mousedown", onPointerDown, { capture: true });
-      button?.focus();
+      menu?.removeEventListener("focusout", onFocusOut);
     };
   }, [open]);
 
@@ -91,20 +104,23 @@ export default function RegionMapMenu({
 
   const provinceLinks = links.filter((item) => item.granularity === "sgg");
   const cityLinks = links.filter((item) => item.granularity === "emd");
+  const useCityGrid = cityLinks.length > 4;
 
   const renderItem = (item: RelatedMapLink) => (
     <a
       key={item.id}
       role="menuitem"
+      tabIndex={-1}
       href={item.url}
       aria-current={item.current ? "page" : undefined}
       onClick={(event) => {
         if (item.current) {
           event.preventDefault();
           setOpen(false);
+          buttonRef.current?.focus();
         }
       }}
-      className={`flex min-h-11 items-center justify-between gap-3 rounded border-l-2 px-2.5 py-1.5 text-left transition-colors lg:min-h-9 ${
+      className={`flex min-h-11 items-center justify-between gap-2 rounded border-l-2 px-2.5 py-1.5 text-left transition-colors lg:min-h-9 ${
         item.current
           ? "border-accent bg-accent-soft text-ink"
           : "border-transparent text-ink hover:border-accent/60 hover:bg-surface"
@@ -164,7 +180,9 @@ export default function RegionMapMenu({
           id="region-map-menu"
           role="menu"
           aria-label="지역 교육지도 선택"
-          className="cyber-frame absolute left-0 top-full z-50 mt-1.5 w-64 max-w-[calc(100vw-24px)] !bg-paper p-2 shadow-2xl"
+          className={`cyber-frame absolute left-0 top-full z-50 mt-1.5 max-h-[calc(100dvh-72px)] overflow-y-auto !bg-paper p-2 shadow-2xl ${
+            useCityGrid ? "w-[min(32rem,calc(100vw-24px))]" : "w-64 max-w-[calc(100vw-24px)]"
+          }`}
         >
           {provinceLinks.length > 0 && (
             <div className="space-y-0.5">
@@ -178,11 +196,13 @@ export default function RegionMapMenu({
             <div role="separator" className="my-1.5 border-t border-line/70" />
           )}
           {cityLinks.length > 0 && (
-            <div className="space-y-0.5">
+            <div>
               <div className="px-2 pb-1 pt-0.5 text-[10px] font-semibold tracking-wider text-accent-text">
-                시·군 상세 지도 (읍·면·동)
+                시·군 상세 지도 (읍·면·동 · {cityLinks.length}개)
               </div>
-              {cityLinks.map(renderItem)}
+              <div className={useCityGrid ? "grid grid-cols-2 gap-1 sm:grid-cols-3" : "space-y-0.5"}>
+                {cityLinks.map(renderItem)}
+              </div>
             </div>
           )}
         </div>

@@ -1,0 +1,29 @@
+{
+  "locationSourceLevels": [
+    "elem",
+    "mid",
+    "high"
+  ],
+  "matchRate": 1,
+  "totalKessIncluded": 58,
+  "totalKessAll": 59,
+  "matchedCount": 58,
+  "byStage": {
+    "exact": 58,
+    "suffix": 0,
+    "alias": 0
+  },
+  "unmatchedKess": [],
+  "noLocationSource": [
+    {
+      "name": "성광온누리학교",
+      "regionCode": "34060310",
+      "level": "special",
+      "branch": false,
+      "status": "기존"
+    }
+  ],
+  "locationOnly": [],
+  "regionParseFailures": [],
+  "ambiguous": []
+}

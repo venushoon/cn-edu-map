@@ -1,0 +1,80 @@
+{
+  "id": "students_per_class",
+  "year": 2026,
+  "referenceDate": "2026-04-01",
+  "source": {
+    "name": "한국교육개발원 교육통계서비스(KESS) 교육기본통계 학교별 데이터셋",
+    "url": "https://kess.kedi.re.kr/contents/dataset",
+    "year": 2026
+  },
+  "rows": [
+    {
+      "regionCode": "34530110",
+      "value": 16.25438596491228
+    },
+    {
+      "regionCode": "34530310",
+      "value": 15.055555555555555
+    },
+    {
+      "regionCode": "34530320",
+      "value": 7.181818181818182
+    },
+    {
+      "regionCode": "34530330",
+      "value": 5.222222222222222
+    },
+    {
+      "regionCode": "34530340",
+      "value": 3.6666666666666665
+    },
+    {
+      "regionCode": "34530350",
+      "value": 4.888888888888889
+    },
+    {
+      "regionCode": "34530360",
+      "value": 13
+    },
+    {
+      "regionCode": "34530370",
+      "value": 2.142857142857143
+    },
+    {
+      "regionCode": "34530380",
+      "value": null
+    },
+    {
+      "regionCode": "34530390",
+      "value": null
+    },
+    {
+      "regionCode": "34530400",
+      "value": 1.8
+    },
+    {
+      "regionCode": "34530410",
+      "value": 8.588235294117647
+    },
+    {
+      "regionCode": "34530420",
+      "value": 4.428571428571429
+    },
+    {
+      "regionCode": "34530430",
+      "value": 5.888888888888889
+    },
+    {
+      "regionCode": "34530440",
+      "value": 6.666666666666667
+    },
+    {
+      "regionCode": "34530450",
+      "value": 3.5
+    },
+    {
+      "regionCode": "44760",
+      "value": 12.083333333333334
+    }
+  ]
+}

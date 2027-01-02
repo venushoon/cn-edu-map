@@ -1,0 +1,17 @@
+{"version":1,"years":[2022,2023,2024,2025,2026],"referenceDates":["2022-04-01","2023-04-01","2024-04-01","2025-04-01","2026-04-01"],"source":{"name":"한국교육개발원 교육통계서비스(KESS) 교육기본통계 학교별 데이터셋","url":"https://kess.kedi.re.kr/contents/dataset"},
+"schools":{
+"B000022922":{"students":[554,583,597,578,549],"classes":[22,22,22,22,22],"teachers":[50,53,48,53,52],"entrants":[207,212,193,184,175],"specialClasses":[1,1,1,1,1],"specialStudents":[8,10,8,8,6]},
+"B000022923":{"students":[459,476,531,331,299],"classes":[24,24,26,19,18],"teachers":[34,34,37,31,29],"entrants":[65,66,89,41,43],"specialClasses":[2,2,2,2,2],"specialStudents":[7,10,8,8,11]},
+"B000022924":{"students":[588,593,671,659,661],"classes":[21,23,28,28,28],"teachers":[44,51,57,57,60],"entrants":[211,194,237,232,207],"specialClasses":[1,1,2,2,2],"specialStudents":[4,5,9,8,7]},
+"B000022925":{"students":[816,851,853,817,784],"classes":[31,31,31,31,31],"teachers":[75,73,73,75,77],"entrants":[315,305,266,271,261],"specialClasses":[1,1,1,1,1],"specialStudents":[3,5,5,6,4]},
+"B000022926":{"students":[961,909,976,896,856],"classes":[42,41,41,40,38],"teachers":[64,61,61,60,58],"entrants":[132,123,131,98,105],"specialClasses":[2,2,1,1,1],"specialStudents":[6,9,5,4,4]},
+"B000022928":{"students":[683,649,619,605,597],"classes":[24,23,23,23,22],"teachers":[51,51,51,55,50],"entrants":[214,209,193,197,200],"specialClasses":[1,1,1,1,1],"specialStudents":[7,4,5,3,2]},
+"B000022931":{"students":[580,552,532,511,486],"classes":[22,20,22,20,19],"teachers":[54,48,49,49,46],"entrants":[173,190,163,163,155],"specialClasses":[1,1,2,1,1],"specialStudents":[4,5,7,6,5]},
+"B000022932":{"students":[414,402,384,320,290],"classes":[21,22,20,18,18],"teachers":[31,32,30,27,30],"entrants":[76,55,50,35,28],"specialClasses":[3,4,3,3,3],"specialStudents":[19,22,17,13,14]},
+"B000022933":{"students":[432,383,357,301,290],"classes":[20,20,19,17,16],"teachers":[30,29,29,25,26],"entrants":[62,56,49,38,35],"specialClasses":[1,1,1,1,1],"specialStudents":[3,2,0,4,3]},
+"B000022935":{"students":[527,634,612,381,315],"classes":[24,30,26,19,17],"teachers":[35,42,39,31,26],"entrants":[74,89,83,43,25],"specialClasses":[1,1,1,1,1],"specialStudents":[6,7,6,6,5]},
+"B000026753":{"students":[null,null,null,441,521],"classes":[null,null,null,22,26],"teachers":[null,null,null,32,38],"entrants":[null,null,null,87,98],"specialClasses":[null,null,null,1,2],"specialStudents":[null,null,null,4,9]}
+},
+"closed":[
+
+]}

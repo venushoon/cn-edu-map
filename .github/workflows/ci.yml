@@ -20,17 +20,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Validate Chungnam data
-        run: npm run data:validate -- --profile=chungnam
-
-      - name: Validate Asan data
-        run: npm run data:validate -- --profile=asan
-
-      - name: Validate Cheonan data
-        run: npm run data:validate -- --profile=cheonan
-
-      - name: Validate Dangjin data
-        run: npm run data:validate -- --profile=dangjin
+      - name: Validate Chungnam & 15 city/county datasets
+        run: |
+          for profile in chungnam cheonan gongju boryeong asan seosan nonsan gyeryong dangjin geumsan buyeo seocheon cheongyang hongseong yesan taean; do
+            npm run data:validate -- --profile="$profile"
+          done
 
       - name: Check documentation links
         run: npm run docs:check

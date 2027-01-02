@@ -1,0 +1,21 @@
+{
+  "locationSourceLevels": [
+    "elem",
+    "mid",
+    "high"
+  ],
+  "matchRate": 1,
+  "totalKessIncluded": 17,
+  "totalKessAll": 17,
+  "matchedCount": 17,
+  "byStage": {
+    "exact": 17,
+    "suffix": 0,
+    "alias": 0
+  },
+  "unmatchedKess": [],
+  "noLocationSource": [],
+  "locationOnly": [],
+  "regionParseFailures": [],
+  "ambiguous": []
+}

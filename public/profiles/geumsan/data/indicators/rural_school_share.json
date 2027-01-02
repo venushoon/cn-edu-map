@@ -1,0 +1,56 @@
+{
+  "id": "rural_school_share",
+  "year": 2026,
+  "referenceDate": "2026-04-01",
+  "source": {
+    "name": "한국교육개발원 교육통계서비스(KESS) 교육기본통계 학교별 데이터셋",
+    "url": "https://kess.kedi.re.kr/contents/dataset",
+    "year": 2026
+  },
+  "rows": [
+    {
+      "regionCode": "34510110",
+      "value": 0
+    },
+    {
+      "regionCode": "34510310",
+      "value": 100
+    },
+    {
+      "regionCode": "34510320",
+      "value": 100
+    },
+    {
+      "regionCode": "34510330",
+      "value": 100
+    },
+    {
+      "regionCode": "34510340",
+      "value": 66.66666666666666
+    },
+    {
+      "regionCode": "34510350",
+      "value": 100
+    },
+    {
+      "regionCode": "34510360",
+      "value": 100
+    },
+    {
+      "regionCode": "34510370",
+      "value": 100
+    },
+    {
+      "regionCode": "34510380",
+      "value": 100
+    },
+    {
+      "regionCode": "34510390",
+      "value": 100
+    },
+    {
+      "regionCode": "44710",
+      "value": 64.28571428571429
+    }
+  ]
+}

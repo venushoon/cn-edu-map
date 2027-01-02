@@ -1,0 +1,163 @@
+{
+  "latestYear": 2026,
+  "indicators": {
+    "students_total": {
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "schoolMax": 618
+    },
+    "schools_total": {
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    "classes_total": {
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "schoolMax": 28
+    },
+    "students_per_class": {
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "schoolMax": 24.6
+    },
+    "teachers_total": {
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "schoolMax": 46
+    },
+    "students_per_teacher": {
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "schoolMax": 13.976190476190476
+    },
+    "site_area_per_student": {
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "schoolMax": 2244.230769230769
+    },
+    "classrooms_per_school": {
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "schoolMax": 49
+    },
+    "small_schools": {
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    "small_school_share": {
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    "zero_entrant_schools": {
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    "rural_school_share": {
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    "special_classes": {
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "schoolMax": 2
+    },
+    "special_students": {
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "schoolMax": 13
+    },
+    "students_change_5y": {
+      "years": [
+        2026
+      ]
+    }
+  },
+  "builtAt": "2027-01-02T00:57:00.371Z",
+  "sources": [
+    {
+      "name": "한국교육개발원 교육통계서비스(KESS) 교육기본통계 학교별 데이터셋",
+      "url": "https://kess.kedi.re.kr/contents/dataset",
+      "referenceDate": "2026-04-01"
+    },
+    {
+      "name": "한국교육시설안전원 초중등학교위치 표준데이터",
+      "url": "https://www.data.go.kr/data/15159184/fileData.do",
+      "referenceDate": "2026-09-20"
+    },
+    {
+      "name": "통계청 SGIS 기반 행정동 경계(vuski/admdongkor)",
+      "url": "https://raw.githubusercontent.com/vuski/admdongkor/master/ver20260701/HangJeongDong_ver20260701.geojson",
+      "referenceDate": "2026-07-01"
+    }
+  ]
+}

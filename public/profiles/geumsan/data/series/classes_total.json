@@ -1,0 +1,280 @@
+{
+  "id": "classes_total",
+  "rows": [
+    {
+      "regionCode": "34510110",
+      "year": 2022,
+      "value": 138
+    },
+    {
+      "regionCode": "34510310",
+      "year": 2022,
+      "value": 9
+    },
+    {
+      "regionCode": "34510320",
+      "year": 2022,
+      "value": 12
+    },
+    {
+      "regionCode": "34510330",
+      "year": 2022,
+      "value": 10
+    },
+    {
+      "regionCode": "34510340",
+      "year": 2022,
+      "value": 21
+    },
+    {
+      "regionCode": "34510350",
+      "year": 2022,
+      "value": 6
+    },
+    {
+      "regionCode": "34510360",
+      "year": 2022,
+      "value": 6
+    },
+    {
+      "regionCode": "34510370",
+      "year": 2022,
+      "value": 21
+    },
+    {
+      "regionCode": "34510380",
+      "year": 2022,
+      "value": 16
+    },
+    {
+      "regionCode": "34510390",
+      "year": 2022,
+      "value": 27
+    },
+    {
+      "regionCode": "44710",
+      "year": 2022,
+      "value": 266
+    },
+    {
+      "regionCode": "34510110",
+      "year": 2023,
+      "value": 134
+    },
+    {
+      "regionCode": "34510310",
+      "year": 2023,
+      "value": 8
+    },
+    {
+      "regionCode": "34510320",
+      "year": 2023,
+      "value": 12
+    },
+    {
+      "regionCode": "34510330",
+      "year": 2023,
+      "value": 10
+    },
+    {
+      "regionCode": "34510340",
+      "year": 2023,
+      "value": 21
+    },
+    {
+      "regionCode": "34510350",
+      "year": 2023,
+      "value": 6
+    },
+    {
+      "regionCode": "34510360",
+      "year": 2023,
+      "value": 6
+    },
+    {
+      "regionCode": "34510370",
+      "year": 2023,
+      "value": 21
+    },
+    {
+      "regionCode": "34510380",
+      "year": 2023,
+      "value": 16
+    },
+    {
+      "regionCode": "34510390",
+      "year": 2023,
+      "value": 24
+    },
+    {
+      "regionCode": "44710",
+      "year": 2023,
+      "value": 258
+    },
+    {
+      "regionCode": "34510110",
+      "year": 2024,
+      "value": 135
+    },
+    {
+      "regionCode": "34510310",
+      "year": 2024,
+      "value": 9
+    },
+    {
+      "regionCode": "34510320",
+      "year": 2024,
+      "value": 12
+    },
+    {
+      "regionCode": "34510330",
+      "year": 2024,
+      "value": 11
+    },
+    {
+      "regionCode": "34510340",
+      "year": 2024,
+      "value": 20
+    },
+    {
+      "regionCode": "34510350",
+      "year": 2024,
+      "value": 6
+    },
+    {
+      "regionCode": "34510360",
+      "year": 2024,
+      "value": 6
+    },
+    {
+      "regionCode": "34510370",
+      "year": 2024,
+      "value": 21
+    },
+    {
+      "regionCode": "34510380",
+      "year": 2024,
+      "value": 16
+    },
+    {
+      "regionCode": "34510390",
+      "year": 2024,
+      "value": 24
+    },
+    {
+      "regionCode": "44710",
+      "year": 2024,
+      "value": 260
+    },
+    {
+      "regionCode": "34510110",
+      "year": 2025,
+      "value": 130
+    },
+    {
+      "regionCode": "34510310",
+      "year": 2025,
+      "value": 8
+    },
+    {
+      "regionCode": "34510320",
+      "year": 2025,
+      "value": 11
+    },
+    {
+      "regionCode": "34510330",
+      "year": 2025,
+      "value": 11
+    },
+    {
+      "regionCode": "34510340",
+      "year": 2025,
+      "value": 20
+    },
+    {
+      "regionCode": "34510350",
+      "year": 2025,
+      "value": 6
+    },
+    {
+      "regionCode": "34510360",
+      "year": 2025,
+      "value": 6
+    },
+    {
+      "regionCode": "34510370",
+      "year": 2025,
+      "value": 21
+    },
+    {
+      "regionCode": "34510380",
+      "year": 2025,
+      "value": 16
+    },
+    {
+      "regionCode": "34510390",
+      "year": 2025,
+      "value": 24
+    },
+    {
+      "regionCode": "44710",
+      "year": 2025,
+      "value": 253
+    },
+    {
+      "regionCode": "34510110",
+      "year": 2026,
+      "value": 126
+    },
+    {
+      "regionCode": "34510310",
+      "year": 2026,
+      "value": 7
+    },
+    {
+      "regionCode": "34510320",
+      "year": 2026,
+      "value": 11
+    },
+    {
+      "regionCode": "34510330",
+      "year": 2026,
+      "value": 10
+    },
+    {
+      "regionCode": "34510340",
+      "year": 2026,
+      "value": 20
+    },
+    {
+      "regionCode": "34510350",
+      "year": 2026,
+      "value": 7
+    },
+    {
+      "regionCode": "34510360",
+      "year": 2026,
+      "value": 5
+    },
+    {
+      "regionCode": "34510370",
+      "year": 2026,
+      "value": 21
+    },
+    {
+      "regionCode": "34510380",
+      "year": 2026,
+      "value": 15
+    },
+    {
+      "regionCode": "34510390",
+      "year": 2026,
+      "value": 23
+    },
+    {
+      "regionCode": "44710",
+      "year": 2026,
+      "value": 245
+    }
+  ]
+}

@@ -1,0 +1,1250 @@
+{
+  "version": 1,
+  "specialTrends": [
+    {
+      "regionCode": "44150",
+      "year": 2022,
+      "regularStudents": 141,
+      "regularClasses": 32,
+      "specialStudents": 74,
+      "specialClasses": 20
+    },
+    {
+      "regionCode": "34020110",
+      "year": 2022,
+      "regularStudents": 10,
+      "regularClasses": 3,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020310",
+      "year": 2022,
+      "regularStudents": 0,
+      "regularClasses": 0,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020320",
+      "year": 2022,
+      "regularStudents": 7,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020330",
+      "year": 2022,
+      "regularStudents": 0,
+      "regularClasses": 0,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020340",
+      "year": 2022,
+      "regularStudents": 5,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020360",
+      "year": 2022,
+      "regularStudents": 9,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020370",
+      "year": 2022,
+      "regularStudents": 0,
+      "regularClasses": 0,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020380",
+      "year": 2022,
+      "regularStudents": 3,
+      "regularClasses": 1,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020390",
+      "year": 2022,
+      "regularStudents": 0,
+      "regularClasses": 0,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020400",
+      "year": 2022,
+      "regularStudents": 0,
+      "regularClasses": 0,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020510",
+      "year": 2022,
+      "regularStudents": 36,
+      "regularClasses": 7,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020550",
+      "year": 2022,
+      "regularStudents": 6,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020560",
+      "year": 2022,
+      "regularStudents": 0,
+      "regularClasses": 0,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020570",
+      "year": 2022,
+      "regularStudents": 41,
+      "regularClasses": 7,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020580",
+      "year": 2022,
+      "regularStudents": 18,
+      "regularClasses": 4,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020590",
+      "year": 2022,
+      "regularStudents": 6,
+      "regularClasses": 2,
+      "specialStudents": 74,
+      "specialClasses": 20
+    },
+    {
+      "regionCode": "44150",
+      "year": 2023,
+      "regularStudents": 149,
+      "regularClasses": 36,
+      "specialStudents": 78,
+      "specialClasses": 20
+    },
+    {
+      "regionCode": "34020110",
+      "year": 2023,
+      "regularStudents": 6,
+      "regularClasses": 3,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020310",
+      "year": 2023,
+      "regularStudents": 3,
+      "regularClasses": 1,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020320",
+      "year": 2023,
+      "regularStudents": 6,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020330",
+      "year": 2023,
+      "regularStudents": 0,
+      "regularClasses": 0,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020340",
+      "year": 2023,
+      "regularStudents": 4,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020360",
+      "year": 2023,
+      "regularStudents": 8,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020370",
+      "year": 2023,
+      "regularStudents": 0,
+      "regularClasses": 0,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020380",
+      "year": 2023,
+      "regularStudents": 2,
+      "regularClasses": 1,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020390",
+      "year": 2023,
+      "regularStudents": 3,
+      "regularClasses": 1,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020400",
+      "year": 2023,
+      "regularStudents": 2,
+      "regularClasses": 1,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020510",
+      "year": 2023,
+      "regularStudents": 38,
+      "regularClasses": 7,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020550",
+      "year": 2023,
+      "regularStudents": 10,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020560",
+      "year": 2023,
+      "regularStudents": 2,
+      "regularClasses": 1,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020570",
+      "year": 2023,
+      "regularStudents": 40,
+      "regularClasses": 7,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020580",
+      "year": 2023,
+      "regularStudents": 19,
+      "regularClasses": 4,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020590",
+      "year": 2023,
+      "regularStudents": 6,
+      "regularClasses": 2,
+      "specialStudents": 78,
+      "specialClasses": 20
+    },
+    {
+      "regionCode": "44150",
+      "year": 2024,
+      "regularStudents": 154,
+      "regularClasses": 40,
+      "specialStudents": 91,
+      "specialClasses": 21
+    },
+    {
+      "regionCode": "34020110",
+      "year": 2024,
+      "regularStudents": 7,
+      "regularClasses": 3,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020310",
+      "year": 2024,
+      "regularStudents": 3,
+      "regularClasses": 1,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020320",
+      "year": 2024,
+      "regularStudents": 5,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020330",
+      "year": 2024,
+      "regularStudents": 0,
+      "regularClasses": 0,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020340",
+      "year": 2024,
+      "regularStudents": 11,
+      "regularClasses": 3,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020360",
+      "year": 2024,
+      "regularStudents": 7,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020370",
+      "year": 2024,
+      "regularStudents": 0,
+      "regularClasses": 0,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020380",
+      "year": 2024,
+      "regularStudents": 8,
+      "regularClasses": 3,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020390",
+      "year": 2024,
+      "regularStudents": 2,
+      "regularClasses": 1,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020400",
+      "year": 2024,
+      "regularStudents": 2,
+      "regularClasses": 1,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020510",
+      "year": 2024,
+      "regularStudents": 35,
+      "regularClasses": 7,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020550",
+      "year": 2024,
+      "regularStudents": 10,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020560",
+      "year": 2024,
+      "regularStudents": 1,
+      "regularClasses": 1,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020570",
+      "year": 2024,
+      "regularStudents": 36,
+      "regularClasses": 8,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020580",
+      "year": 2024,
+      "regularStudents": 17,
+      "regularClasses": 4,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020590",
+      "year": 2024,
+      "regularStudents": 10,
+      "regularClasses": 2,
+      "specialStudents": 91,
+      "specialClasses": 21
+    },
+    {
+      "regionCode": "44150",
+      "year": 2025,
+      "regularStudents": 165,
+      "regularClasses": 43,
+      "specialStudents": 176,
+      "specialClasses": 37
+    },
+    {
+      "regionCode": "34020110",
+      "year": 2025,
+      "regularStudents": 9,
+      "regularClasses": 4,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020310",
+      "year": 2025,
+      "regularStudents": 2,
+      "regularClasses": 1,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020320",
+      "year": 2025,
+      "regularStudents": 6,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020330",
+      "year": 2025,
+      "regularStudents": 0,
+      "regularClasses": 0,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020340",
+      "year": 2025,
+      "regularStudents": 12,
+      "regularClasses": 3,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020360",
+      "year": 2025,
+      "regularStudents": 8,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020370",
+      "year": 2025,
+      "regularStudents": 0,
+      "regularClasses": 0,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020380",
+      "year": 2025,
+      "regularStudents": 11,
+      "regularClasses": 4,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020390",
+      "year": 2025,
+      "regularStudents": 6,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020400",
+      "year": 2025,
+      "regularStudents": 2,
+      "regularClasses": 1,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020510",
+      "year": 2025,
+      "regularStudents": 30,
+      "regularClasses": 7,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020550",
+      "year": 2025,
+      "regularStudents": 11,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020560",
+      "year": 2025,
+      "regularStudents": 1,
+      "regularClasses": 1,
+      "specialStudents": 70,
+      "specialClasses": 12
+    },
+    {
+      "regionCode": "34020570",
+      "year": 2025,
+      "regularStudents": 36,
+      "regularClasses": 7,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020580",
+      "year": 2025,
+      "regularStudents": 21,
+      "regularClasses": 5,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020590",
+      "year": 2025,
+      "regularStudents": 10,
+      "regularClasses": 2,
+      "specialStudents": 106,
+      "specialClasses": 25
+    },
+    {
+      "regionCode": "44150",
+      "year": 2026,
+      "regularStudents": 166,
+      "regularClasses": 42,
+      "specialStudents": 221,
+      "specialClasses": 42
+    },
+    {
+      "regionCode": "34020110",
+      "year": 2026,
+      "regularStudents": 12,
+      "regularClasses": 4,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020310",
+      "year": 2026,
+      "regularStudents": 1,
+      "regularClasses": 1,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020320",
+      "year": 2026,
+      "regularStudents": 6,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020330",
+      "year": 2026,
+      "regularStudents": 0,
+      "regularClasses": 0,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020340",
+      "year": 2026,
+      "regularStudents": 10,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020360",
+      "year": 2026,
+      "regularStudents": 7,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020370",
+      "year": 2026,
+      "regularStudents": 0,
+      "regularClasses": 0,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020380",
+      "year": 2026,
+      "regularStudents": 12,
+      "regularClasses": 4,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020390",
+      "year": 2026,
+      "regularStudents": 5,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020400",
+      "year": 2026,
+      "regularStudents": 1,
+      "regularClasses": 1,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020510",
+      "year": 2026,
+      "regularStudents": 26,
+      "regularClasses": 7,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020550",
+      "year": 2026,
+      "regularStudents": 9,
+      "regularClasses": 2,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020560",
+      "year": 2026,
+      "regularStudents": 3,
+      "regularClasses": 1,
+      "specialStudents": 104,
+      "specialClasses": 16
+    },
+    {
+      "regionCode": "34020570",
+      "year": 2026,
+      "regularStudents": 41,
+      "regularClasses": 7,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020580",
+      "year": 2026,
+      "regularStudents": 21,
+      "regularClasses": 5,
+      "specialStudents": 0,
+      "specialClasses": 0
+    },
+    {
+      "regionCode": "34020590",
+      "year": 2026,
+      "regularStudents": 12,
+      "regularClasses": 2,
+      "specialStudents": 117,
+      "specialClasses": 26
+    }
+  ],
+  "statsReferenceDate": "2026-04-01",
+  "sources": [
+    {
+      "name": "한국교육개발원 교육통계서비스(KESS) 교육기본통계",
+      "url": "https://kess.kedi.re.kr/contents/dataset",
+      "referenceDate": "2026-04-01"
+    },
+    {
+      "name": "한국교육개발원 교육통계서비스(KESS) 교육기본통계 학교별 데이터셋",
+      "url": "https://kess.kedi.re.kr/contents/dataset",
+      "referenceDate": "2026-04-01"
+    }
+  ],
+  "designations": {
+    "34020110": null,
+    "34020310": null,
+    "34020320": null,
+    "34020330": null,
+    "34020340": null,
+    "34020360": null,
+    "34020370": null,
+    "34020380": null,
+    "34020390": null,
+    "34020400": null,
+    "34020510": null,
+    "34020550": null,
+    "34020560": null,
+    "34020570": null,
+    "34020580": null,
+    "34020590": null
+  },
+  "schools": {
+    "B000005580": {
+      "kediCode": "441521020",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 64,
+      "specialClasses": 1,
+      "specialStudents": 6,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005581": {
+      "kediCode": "441521163",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 7,
+      "specialClasses": 2,
+      "specialStudents": 8,
+      "librarianTeachers": 0,
+      "counselorTeachers": 1
+    },
+    "B000005582": {
+      "kediCode": "441521154",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 9,
+      "specialClasses": 1,
+      "specialStudents": 3,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005583": {
+      "kediCode": "441521002",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 5,
+      "specialClasses": 1,
+      "specialStudents": 5,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005584": {
+      "kediCode": "441521136",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 17,
+      "specialClasses": 1,
+      "specialStudents": 4,
+      "librarianTeachers": 0,
+      "counselorTeachers": 1
+    },
+    "B000005586": {
+      "kediCode": "441521559",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 6,
+      "specialClasses": 1,
+      "specialStudents": 3,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005587": {
+      "kediCode": "441521565",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 123,
+      "specialClasses": 2,
+      "specialStudents": 12,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005588": {
+      "kediCode": "441521352",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 49,
+      "specialClasses": 3,
+      "specialStudents": 15,
+      "librarianTeachers": 1,
+      "counselorTeachers": 0
+    },
+    "B000005589": {
+      "kediCode": "441521172",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 5,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005590": {
+      "kediCode": "441521424",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 11,
+      "specialClasses": 1,
+      "specialStudents": 3,
+      "librarianTeachers": 0,
+      "counselorTeachers": 1
+    },
+    "B000005592": {
+      "kediCode": "441521433",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 5,
+      "specialClasses": 1,
+      "specialStudents": 3,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005593": {
+      "kediCode": "441521343",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 4,
+      "specialClasses": 1,
+      "specialStudents": 4,
+      "librarianTeachers": 0,
+      "counselorTeachers": 1
+    },
+    "B000005594": {
+      "kediCode": "441521478",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 4,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005595": {
+      "kediCode": "441521325",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 7,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005596": {
+      "kediCode": "441521118",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 4,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005597": {
+      "kediCode": "441521127",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 3,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005598": {
+      "kediCode": "441521451",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 0,
+      "specialClasses": 1,
+      "specialStudents": 1,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005600": {
+      "kediCode": "441521514",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 2,
+      "specialClasses": 1,
+      "specialStudents": 4,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005601": {
+      "kediCode": "441521181",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 3,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005602": {
+      "kediCode": "441521298",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 5,
+      "specialClasses": 1,
+      "specialStudents": 2,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005603": {
+      "kediCode": "441521397",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 5,
+      "specialClasses": 1,
+      "specialStudents": 4,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005604": {
+      "kediCode": "441521541",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 2,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005605": {
+      "kediCode": "441521253",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 2,
+      "specialClasses": 1,
+      "specialStudents": 1,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005606": {
+      "kediCode": "441521361",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 6,
+      "specialClasses": 1,
+      "specialStudents": 1,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005608": {
+      "kediCode": "441521262",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 2,
+      "specialClasses": 1,
+      "specialStudents": 5,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005609": {
+      "kediCode": "441521532",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 3,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000005611": {
+      "kediCode": "441521226",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 1,
+      "specialClasses": 1,
+      "specialStudents": 2,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000010046": {
+      "kediCode": "441531030",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 53,
+      "specialClasses": 1,
+      "specialStudents": 5,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000010047": {
+      "kediCode": "441531160",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 106,
+      "specialClasses": 3,
+      "specialStudents": 14,
+      "librarianTeachers": 1,
+      "counselorTeachers": 1
+    },
+    "B000010048": {
+      "kediCode": "441531220",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 102,
+      "specialClasses": 1,
+      "specialStudents": 6,
+      "librarianTeachers": 0,
+      "counselorTeachers": 1
+    },
+    "B000010049": {
+      "kediCode": "441531130",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 154,
+      "specialClasses": 1,
+      "specialStudents": 3,
+      "librarianTeachers": 1,
+      "counselorTeachers": 1
+    },
+    "B000010050": {
+      "kediCode": "441531720",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 41,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000010051": {
+      "kediCode": "441531660",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 74,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000010052": {
+      "kediCode": "441531310",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 39,
+      "specialClasses": 1,
+      "specialStudents": 4,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000010053": {
+      "kediCode": "441531400",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 12,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000010054": {
+      "kediCode": "441531340",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 4,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000010055": {
+      "kediCode": "441531430",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 4,
+      "specialClasses": 1,
+      "specialStudents": 2,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000010056": {
+      "kediCode": "441531280",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 28,
+      "specialClasses": 2,
+      "specialStudents": 6,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000010057": {
+      "kediCode": "441531250",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 7,
+      "specialClasses": 1,
+      "specialStudents": 4,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000010059": {
+      "kediCode": "441531190",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 11,
+      "specialClasses": 1,
+      "specialStudents": 5,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000010060": {
+      "kediCode": "441531630",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 3,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000011601": {
+      "kediCode": "440051130",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 98,
+      "specialClasses": 3,
+      "specialStudents": 20,
+      "librarianTeachers": 0,
+      "counselorTeachers": 1
+    },
+    "B000011602": {
+      "kediCode": "440053645",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 72,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000011881": {
+      "kediCode": "440052305",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 66,
+      "specialClasses": 1,
+      "specialStudents": 3,
+      "librarianTeachers": 0,
+      "counselorTeachers": 1
+    },
+    "B000011882": {
+      "kediCode": "440043436",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 66,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 1
+    },
+    "B000012906": {
+      "kediCode": "440041030",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 153,
+      "specialClasses": 1,
+      "specialStudents": 2,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000012907": {
+      "kediCode": "440041140",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 167,
+      "specialClasses": 1,
+      "specialStudents": 3,
+      "librarianTeachers": 1,
+      "counselorTeachers": 1
+    },
+    "B000012908": {
+      "kediCode": "440041148",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 131,
+      "specialClasses": 1,
+      "specialStudents": 3,
+      "librarianTeachers": 1,
+      "counselorTeachers": 1
+    },
+    "B000012909": {
+      "kediCode": "440041440",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 137,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "B000012910": {
+      "kediCode": "440041089",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 120,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 1
+    },
+    "B000012911": {
+      "kediCode": "440041950",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 127,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "librarianTeachers": 0,
+      "counselorTeachers": 1
+    },
+    "kedi:440063150": {
+      "kediCode": "440063150",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 27,
+      "specialClasses": 26,
+      "specialStudents": 117,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    },
+    "kedi:440063337": {
+      "kediCode": "440063337",
+      "isMain": true,
+      "status": "기존",
+      "entrants": 35,
+      "specialClasses": 16,
+      "specialStudents": 104,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0
+    }
+  },
+  "resourceSources": {},
+  "resources": []
+}

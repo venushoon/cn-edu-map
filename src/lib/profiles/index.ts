@@ -1,15 +1,39 @@
 import { asanProfile } from "./asan";
+import { boryeongProfile } from "./boryeong";
+import { buyeoProfile } from "./buyeo";
 import { cheonanProfile } from "./cheonan";
+import { cheongyangProfile } from "./cheongyang";
 import { chungnamProfile } from "./chungnam";
 import { dangjinProfile } from "./dangjin";
+import { geumsanProfile } from "./geumsan";
+import { gongjuProfile } from "./gongju";
+import { gyeryongProfile } from "./gyeryong";
+import { hongseongProfile } from "./hongseong";
 import { jeonbukProfile } from "./jeonbuk";
+import { nonsanProfile } from "./nonsan";
+import { seocheonProfile } from "./seocheon";
+import { seosanProfile } from "./seosan";
+import { taeanProfile } from "./taean";
+import { yesanProfile } from "./yesan";
 import type { RegionProfile } from "./types";
 
 export const PROFILES: Readonly<Record<string, RegionProfile>> = {
   chungnam: chungnamProfile,
-  asan: asanProfile,
   cheonan: cheonanProfile,
+  gongju: gongjuProfile,
+  boryeong: boryeongProfile,
+  asan: asanProfile,
+  seosan: seosanProfile,
+  nonsan: nonsanProfile,
+  gyeryong: gyeryongProfile,
   dangjin: dangjinProfile,
+  geumsan: geumsanProfile,
+  buyeo: buyeoProfile,
+  seocheon: seocheonProfile,
+  cheongyang: cheongyangProfile,
+  hongseong: hongseongProfile,
+  yesan: yesanProfile,
+  taean: taeanProfile,
   jeonbuk: jeonbukProfile,
 };
 

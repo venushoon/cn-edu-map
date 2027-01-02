@@ -1,0 +1,29 @@
+{
+  "locationSourceLevels": [
+    "elem",
+    "mid",
+    "high"
+  ],
+  "matchRate": 1,
+  "totalKessIncluded": 42,
+  "totalKessAll": 43,
+  "matchedCount": 42,
+  "byStage": {
+    "exact": 42,
+    "suffix": 0,
+    "alias": 0
+  },
+  "unmatchedKess": [],
+  "noLocationSource": [
+    {
+      "name": "예산꿈빛학교",
+      "regionCode": "34570370",
+      "level": "special",
+      "branch": false,
+      "status": "기존"
+    }
+  ],
+  "locationOnly": [],
+  "regionParseFailures": [],
+  "ambiguous": []
+}

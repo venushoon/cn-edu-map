@@ -1,0 +1,631 @@
+{
+  "year": 2023,
+  "referenceDate": "2023-04-01",
+  "source": {
+    "name": "한국교육개발원 교육통계서비스(KESS) 교육기본통계 학교별 데이터셋",
+    "url": "https://kess.kedi.re.kr/contents/dataset",
+    "year": 2023
+  },
+  "rows": [
+    {
+      "regionCode": "34550110",
+      "level": "high",
+      "name": "청양고등학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "읍",
+      "address": "충청남도 청양군 청양읍 문화예술로 149(청양읍)",
+      "students": 403,
+      "classes": 22,
+      "teachers": 53,
+      "librarianTeachers": 1,
+      "counselorTeachers": 1,
+      "staff": 19,
+      "entrants": 133,
+      "graduates": 145,
+      "specialClasses": 1,
+      "specialStudents": 7,
+      "classrooms": 34,
+      "siteArea": 47245
+    },
+    {
+      "regionCode": "34550330",
+      "level": "high",
+      "name": "정산고등학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "면",
+      "address": "충청남도 청양군 정산면 칠갑산로 1897(정산면.정산고등학교)",
+      "students": 159,
+      "classes": 10,
+      "teachers": 29,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0,
+      "staff": 16,
+      "entrants": 55,
+      "graduates": 57,
+      "specialClasses": 1,
+      "specialStudents": 1,
+      "classrooms": 21,
+      "siteArea": 25921
+    },
+    {
+      "regionCode": "34550390",
+      "level": "elem",
+      "name": "가남초등학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "면",
+      "address": "충청남도 청양군 비봉면 충절로 1962-7. 가남초등학교 (비봉면. 가남초등학교)",
+      "students": 56,
+      "classes": 7,
+      "teachers": 12,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0,
+      "staff": 11,
+      "entrants": 10,
+      "graduates": 0,
+      "specialClasses": 1,
+      "specialStudents": 4,
+      "classrooms": 13,
+      "siteArea": 18833
+    },
+    {
+      "regionCode": "34550370",
+      "level": "elem",
+      "name": "남양초등학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "면",
+      "address": "충청남도 청양군 남양면 구용길 324(남양면. 남양초등학교)",
+      "students": 41,
+      "classes": 7,
+      "teachers": 11,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0,
+      "staff": 9,
+      "entrants": 10,
+      "graduates": 0,
+      "specialClasses": 1,
+      "specialStudents": 3,
+      "classrooms": 17,
+      "siteArea": 12070
+    },
+    {
+      "regionCode": "34550340",
+      "level": "elem",
+      "name": "목면초등학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "면",
+      "address": "충청남도 청양군 목면 철마장길 27(목면. 목면초등학교)",
+      "students": 22,
+      "classes": 6,
+      "teachers": 9,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0,
+      "staff": 8,
+      "entrants": 2,
+      "graduates": 0,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "classrooms": 11,
+      "siteArea": 10017
+    },
+    {
+      "regionCode": "34550360",
+      "level": "elem",
+      "name": "미당초등학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "면",
+      "address": "충청남도 청양군 장평면 낙지미당로 543-53(장평면.미당초등학교)",
+      "students": 7,
+      "classes": 5,
+      "teachers": 7,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0,
+      "staff": 6,
+      "entrants": 2,
+      "graduates": 0,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "classrooms": 9,
+      "siteArea": 11072
+    },
+    {
+      "regionCode": "34550320",
+      "level": "elem",
+      "name": "수정초등학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "면",
+      "address": "충청남도 청양군 대치면 칠갑산로 514(대치면)",
+      "students": 75,
+      "classes": 6,
+      "teachers": 11,
+      "librarianTeachers": 0,
+      "counselorTeachers": 1,
+      "staff": 10,
+      "entrants": 11,
+      "graduates": 0,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "classrooms": 12,
+      "siteArea": 9303
+    },
+    {
+      "regionCode": "34550310",
+      "level": "elem",
+      "name": "운곡초등학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "면",
+      "address": "충청남도 청양군 운곡면 청신로 882(운곡면)",
+      "students": 30,
+      "classes": 6,
+      "teachers": 11,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0,
+      "staff": 8,
+      "entrants": 2,
+      "graduates": 0,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "classrooms": 11,
+      "siteArea": 14176
+    },
+    {
+      "regionCode": "34550360",
+      "level": "elem",
+      "name": "장평초등학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "면",
+      "address": "충청남도 청양군 장평면 충의로 453(장평면)",
+      "students": 29,
+      "classes": 6,
+      "teachers": 10,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0,
+      "staff": 8,
+      "entrants": 4,
+      "graduates": 0,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "classrooms": 13,
+      "siteArea": 17593
+    },
+    {
+      "regionCode": "34550330",
+      "level": "elem",
+      "name": "정산초등학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "면",
+      "address": "충청남도 청양군 정산면 칠갑산로 1863(정산면. 정산초등학교)",
+      "students": 111,
+      "classes": 8,
+      "teachers": 16,
+      "librarianTeachers": 1,
+      "counselorTeachers": 1,
+      "staff": 8,
+      "entrants": 16,
+      "graduates": 0,
+      "specialClasses": 1,
+      "specialStudents": 5,
+      "classrooms": 14,
+      "siteArea": 25393
+    },
+    {
+      "regionCode": "34550350",
+      "level": "elem",
+      "name": "청남초등학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "면",
+      "address": "충청남도 청양군 청남면 명덕로 207-4(청남면)",
+      "students": 18,
+      "classes": 5,
+      "teachers": 9,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0,
+      "staff": 7,
+      "entrants": 0,
+      "graduates": 0,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "classrooms": 9,
+      "siteArea": 9797
+    },
+    {
+      "regionCode": "34550110",
+      "level": "elem",
+      "name": "청송초등학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "읍",
+      "address": "충청남도 청양군 청양읍 칠갑산로 97. 청송초등학교 (청양읍)",
+      "students": 51,
+      "classes": 7,
+      "teachers": 12,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0,
+      "staff": 8,
+      "entrants": 5,
+      "graduates": 0,
+      "specialClasses": 1,
+      "specialStudents": 6,
+      "classrooms": 9,
+      "siteArea": 10794
+    },
+    {
+      "regionCode": "34550110",
+      "level": "elem",
+      "name": "청양초등학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "읍",
+      "address": "충청남도 청양군 청양읍 칠갑산로9길 29(청양읍)",
+      "students": 332,
+      "classes": 17,
+      "teachers": 30,
+      "librarianTeachers": 1,
+      "counselorTeachers": 1,
+      "staff": 17,
+      "entrants": 47,
+      "graduates": 0,
+      "specialClasses": 2,
+      "specialStudents": 6,
+      "classrooms": 26,
+      "siteArea": 15133
+    },
+    {
+      "regionCode": "34550380",
+      "level": "elem",
+      "name": "합천초등학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "면",
+      "address": "충청남도 청양군 화성면 무한로 88(화성면)",
+      "students": 42,
+      "classes": 6,
+      "teachers": 12,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0,
+      "staff": 9,
+      "entrants": 4,
+      "graduates": 0,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "classrooms": 10,
+      "siteArea": 11511
+    },
+    {
+      "regionCode": "34550330",
+      "level": "mid",
+      "name": "정산중학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "면",
+      "address": "충청남도 청양군 정산면 역말길 42. (정산면. 정산중학교) (정산면)",
+      "students": 134,
+      "classes": 7,
+      "teachers": 22,
+      "librarianTeachers": 1,
+      "counselorTeachers": 0,
+      "staff": 20,
+      "entrants": 46,
+      "graduates": 45,
+      "specialClasses": 1,
+      "specialStudents": 3,
+      "classrooms": 15,
+      "siteArea": 35698
+    },
+    {
+      "regionCode": "34550110",
+      "level": "mid",
+      "name": "청양중학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "읍",
+      "address": "충청남도 청양군 청양읍 칠갑산로 179(청양읍)",
+      "students": 283,
+      "classes": 14,
+      "teachers": 32,
+      "librarianTeachers": 1,
+      "counselorTeachers": 1,
+      "staff": 14,
+      "entrants": 96,
+      "graduates": 74,
+      "specialClasses": 2,
+      "specialStudents": 11,
+      "classrooms": 19,
+      "siteArea": 20659
+    },
+    {
+      "regionCode": "34550380",
+      "level": "mid",
+      "name": "화성중학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "면",
+      "address": "충청남도 청양군 화성면 무한로 226-15(화성면)",
+      "students": 25,
+      "classes": 4,
+      "teachers": 12,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0,
+      "staff": 5,
+      "entrants": 8,
+      "graduates": 10,
+      "specialClasses": 1,
+      "specialStudents": 1,
+      "classrooms": 10,
+      "siteArea": 24470
+    },
+    {
+      "regionCode": "34550370",
+      "level": "mid",
+      "name": "동영중학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "면",
+      "address": "충청남도 청양군 남양면 금천길 70-36(남양면. 동영중학교)",
+      "students": 11,
+      "classes": 3,
+      "teachers": 9,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0,
+      "staff": 3,
+      "entrants": 1,
+      "graduates": 4,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "classrooms": 10,
+      "siteArea": 17357
+    },
+    {
+      "regionCode": "34550110",
+      "level": "mid",
+      "name": "청신여자중학교",
+      "branch": false,
+      "isMain": 1,
+      "status": "기존",
+      "areaType": "읍",
+      "address": "충청남도 청양군 청양읍 학사길 5-101(청양읍. 청신여자중학교)",
+      "students": 47,
+      "classes": 3,
+      "teachers": 10,
+      "librarianTeachers": 0,
+      "counselorTeachers": 0,
+      "staff": 7,
+      "entrants": 15,
+      "graduates": 15,
+      "specialClasses": 0,
+      "specialStudents": 0,
+      "classrooms": 10,
+      "siteArea": 15330
+    }
+  ],
+  "grades": {
+    "34550110": {
+      "elem": [
+        51,
+        54,
+        54,
+        63,
+        84,
+        77
+      ],
+      "mid": [
+        110,
+        99,
+        121
+      ],
+      "high": [
+        133,
+        136,
+        134
+      ]
+    },
+    "34550310": {
+      "elem": [
+        2,
+        3,
+        4,
+        9,
+        4,
+        8
+      ],
+      "mid": [
+        0,
+        0,
+        0
+      ],
+      "high": [
+        0,
+        0,
+        0
+      ]
+    },
+    "34550320": {
+      "elem": [
+        11,
+        9,
+        15,
+        13,
+        13,
+        14
+      ],
+      "mid": [
+        0,
+        0,
+        0
+      ],
+      "high": [
+        0,
+        0,
+        0
+      ]
+    },
+    "34550330": {
+      "elem": [
+        16,
+        15,
+        18,
+        20,
+        13,
+        29
+      ],
+      "mid": [
+        46,
+        53,
+        35
+      ],
+      "high": [
+        55,
+        53,
+        51
+      ]
+    },
+    "34550340": {
+      "elem": [
+        2,
+        5,
+        4,
+        3,
+        4,
+        4
+      ],
+      "mid": [
+        0,
+        0,
+        0
+      ],
+      "high": [
+        0,
+        0,
+        0
+      ]
+    },
+    "34550350": {
+      "elem": [
+        0,
+        3,
+        5,
+        4,
+        2,
+        4
+      ],
+      "mid": [
+        0,
+        0,
+        0
+      ],
+      "high": [
+        0,
+        0,
+        0
+      ]
+    },
+    "34550360": {
+      "elem": [
+        5,
+        5,
+        7,
+        4,
+        7,
+        8
+      ],
+      "mid": [
+        0,
+        0,
+        0
+      ],
+      "high": [
+        0,
+        0,
+        0
+      ]
+    },
+    "34550370": {
+      "elem": [
+        10,
+        8,
+        5,
+        9,
+        4,
+        5
+      ],
+      "mid": [
+        1,
+        6,
+        4
+      ],
+      "high": [
+        0,
+        0,
+        0
+      ]
+    },
+    "34550380": {
+      "elem": [
+        3,
+        2,
+        8,
+        9,
+        13,
+        7
+      ],
+      "mid": [
+        7,
+        4,
+        14
+      ],
+      "high": [
+        0,
+        0,
+        0
+      ]
+    },
+    "34550390": {
+      "elem": [
+        10,
+        14,
+        7,
+        12,
+        7,
+        6
+      ],
+      "mid": [
+        0,
+        0,
+        0
+      ],
+      "high": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

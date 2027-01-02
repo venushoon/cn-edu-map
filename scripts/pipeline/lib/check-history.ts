@@ -13,6 +13,7 @@ import type { Manifest, SchoolLevel, SeriesFile } from "../../../src/lib/indicat
 import type { EducationIssuesFile } from "../../../src/lib/issues/types";
 import { chartMaximum, schoolChartMetric } from "../../../src/lib/schools/chart";
 import type { School, SchoolsFile } from "../../../src/lib/schools/types";
+import { IS_EMD_PROFILE } from "../../../src/lib/profiles/paths";
 import { OFFICIAL_EARLIER_YEARS, PROVINCE_CODE } from "../sources";
 import { pointInPolygon } from "./point-in-polygon";
 
@@ -91,13 +92,23 @@ export function checkHistory({ schools: { schools }, history, grades, issues, ma
       if (past?.[field].at(-1) !== latest[field]) problems.push(`${school.id} ${school.name}: ${field} is ${past?.[field].at(-1)} in school-history.json and ${latest[field]} in the latest files`);
   }
 
+  const allDistrictFeatures = Object.values(districts).flatMap((fc) => fc.features);
   const places = [
-    ...history.closed,
-    ...schools.flatMap((s) => (history.schools[s.id]?.formerSites ?? []).map((site) => ({ ...site, id: s.id, regionCode: s.regionCode }))),
+    ...history.closed.map((school) => ({ ...school, allowCrossDistrict: false })),
+    ...schools.flatMap((s) =>
+      (history.schools[s.id]?.formerSites ?? []).map((site) => ({
+        ...site,
+        id: s.id,
+        regionCode: s.regionCode,
+        // In city/EMD profiles, a school can relocate across 읍·면·동 within the same 시·군 (e.g. 홍주초 홍성읍 -> 홍북읍).
+        allowCrossDistrict: IS_EMD_PROFILE,
+      })),
+    ),
   ];
-  for (const { id, regionCode, lat, lng, near } of places) {
-    const district = districts[regionCode].features.find((feature) => pointInPolygon([lng, lat], feature.geometry))?.properties.name;
-    if (!district) problems.push(`${id}: (${lng}, ${lat}) is not inside ${regionCode}`);
+  for (const { id, regionCode, lat, lng, near, allowCrossDistrict } of places) {
+    const searchFeatures = allowCrossDistrict ? allDistrictFeatures : districts[regionCode].features;
+    const district = searchFeatures.find((feature) => pointInPolygon([lng, lat], feature.geometry))?.properties.name;
+    if (!district) problems.push(`${id}: (${lng}, ${lat}) is not inside ${allowCrossDistrict ? PROVINCE_CODE : regionCode}`);
     else if (near && near.split(" ")[0] !== district) problems.push(`${id}: said to be near ${near}, but (${lng}, ${lat}) is in ${district}`);
   }
   return problems;

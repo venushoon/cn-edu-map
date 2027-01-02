@@ -1,0 +1,228 @@
+{
+  "id": "students_total",
+  "year": 2026,
+  "referenceDate": "2026-04-01",
+  "source": {
+    "name": "한국교육개발원 교육통계서비스(KESS) 교육기본통계 학교별 데이터셋",
+    "url": "https://kess.kedi.re.kr/contents/dataset",
+    "year": 2026
+  },
+  "rows": [
+    {
+      "regionCode": "34580110",
+      "value": 2535
+    },
+    {
+      "regionCode": "34580120",
+      "value": 392
+    },
+    {
+      "regionCode": "34580310",
+      "value": 28
+    },
+    {
+      "regionCode": "34580320",
+      "value": 86
+    },
+    {
+      "regionCode": "34580330",
+      "value": 47
+    },
+    {
+      "regionCode": "34580340",
+      "value": 166
+    },
+    {
+      "regionCode": "34580350",
+      "value": 231
+    },
+    {
+      "regionCode": "34580360",
+      "value": 34
+    },
+    {
+      "regionCode": "44825",
+      "value": 3519
+    },
+    {
+      "regionCode": "34580110",
+      "value": 1063,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34580120",
+      "value": 160,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34580310",
+      "value": 28,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34580320",
+      "value": 47,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34580330",
+      "value": 21,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34580340",
+      "value": 78,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34580350",
+      "value": 85,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34580360",
+      "value": 34,
+      "level": "elem"
+    },
+    {
+      "regionCode": "44825",
+      "value": 1516,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34580110",
+      "value": 722,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34580120",
+      "value": 118,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34580310",
+      "value": 0,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34580320",
+      "value": 39,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34580330",
+      "value": 26,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34580340",
+      "value": 21,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34580350",
+      "value": 146,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34580360",
+      "value": 0,
+      "level": "mid"
+    },
+    {
+      "regionCode": "44825",
+      "value": 1072,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34580110",
+      "value": 750,
+      "level": "high"
+    },
+    {
+      "regionCode": "34580120",
+      "value": 114,
+      "level": "high"
+    },
+    {
+      "regionCode": "34580310",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "34580320",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "34580330",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "34580340",
+      "value": 67,
+      "level": "high"
+    },
+    {
+      "regionCode": "34580350",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "34580360",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "44825",
+      "value": 931,
+      "level": "high"
+    },
+    {
+      "regionCode": "34580110",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34580120",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34580310",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34580320",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34580330",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34580340",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34580350",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34580360",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "44825",
+      "value": 0,
+      "level": "special"
+    }
+  ]
+}

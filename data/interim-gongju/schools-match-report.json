@@ -1,0 +1,36 @@
+{
+  "locationSourceLevels": [
+    "elem",
+    "mid",
+    "high"
+  ],
+  "matchRate": 1,
+  "totalKessIncluded": 51,
+  "totalKessAll": 53,
+  "matchedCount": 51,
+  "byStage": {
+    "exact": 51,
+    "suffix": 0,
+    "alias": 0
+  },
+  "unmatchedKess": [],
+  "noLocationSource": [
+    {
+      "name": "국립공주대학교사범대학부설특수학교",
+      "regionCode": "34020560",
+      "level": "special",
+      "branch": false,
+      "status": "기존"
+    },
+    {
+      "name": "공주정명학교",
+      "regionCode": "34020590",
+      "level": "special",
+      "branch": false,
+      "status": "기존"
+    }
+  ],
+  "locationOnly": [],
+  "regionParseFailures": [],
+  "ambiguous": []
+}

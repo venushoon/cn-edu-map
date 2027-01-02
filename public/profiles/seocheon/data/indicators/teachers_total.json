@@ -1,0 +1,348 @@
+{
+  "id": "teachers_total",
+  "year": 2026,
+  "referenceDate": "2026-04-01",
+  "source": {
+    "name": "한국교육개발원 교육통계서비스(KESS) 교육기본통계 학교별 데이터셋",
+    "url": "https://kess.kedi.re.kr/contents/dataset",
+    "year": 2026
+  },
+  "rows": [
+    {
+      "regionCode": "34540110",
+      "value": 130
+    },
+    {
+      "regionCode": "34540120",
+      "value": 209
+    },
+    {
+      "regionCode": "34540310",
+      "value": 21
+    },
+    {
+      "regionCode": "34540320",
+      "value": 10
+    },
+    {
+      "regionCode": "34540330",
+      "value": 24
+    },
+    {
+      "regionCode": "34540340",
+      "value": 52
+    },
+    {
+      "regionCode": "34540350",
+      "value": 12
+    },
+    {
+      "regionCode": "34540360",
+      "value": 14
+    },
+    {
+      "regionCode": "34540370",
+      "value": 0
+    },
+    {
+      "regionCode": "34540380",
+      "value": 23
+    },
+    {
+      "regionCode": "34540390",
+      "value": 15
+    },
+    {
+      "regionCode": "34540400",
+      "value": 22
+    },
+    {
+      "regionCode": "34540410",
+      "value": 36
+    },
+    {
+      "regionCode": "44770",
+      "value": 568
+    },
+    {
+      "regionCode": "34540110",
+      "value": 50,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34540120",
+      "value": 35,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34540310",
+      "value": 21,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34540320",
+      "value": 10,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34540330",
+      "value": 12,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34540340",
+      "value": 11,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34540350",
+      "value": 12,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34540360",
+      "value": 14,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34540370",
+      "value": 0,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34540380",
+      "value": 10,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34540390",
+      "value": 15,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34540400",
+      "value": 12,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34540410",
+      "value": 25,
+      "level": "elem"
+    },
+    {
+      "regionCode": "44770",
+      "value": 227,
+      "level": "elem"
+    },
+    {
+      "regionCode": "34540110",
+      "value": 28,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34540120",
+      "value": 56,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34540310",
+      "value": 0,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34540320",
+      "value": 0,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34540330",
+      "value": 12,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34540340",
+      "value": 11,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34540350",
+      "value": 0,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34540360",
+      "value": 0,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34540370",
+      "value": 0,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34540380",
+      "value": 13,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34540390",
+      "value": 0,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34540400",
+      "value": 10,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34540410",
+      "value": 11,
+      "level": "mid"
+    },
+    {
+      "regionCode": "44770",
+      "value": 141,
+      "level": "mid"
+    },
+    {
+      "regionCode": "34540110",
+      "value": 52,
+      "level": "high"
+    },
+    {
+      "regionCode": "34540120",
+      "value": 118,
+      "level": "high"
+    },
+    {
+      "regionCode": "34540310",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "34540320",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "34540330",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "34540340",
+      "value": 30,
+      "level": "high"
+    },
+    {
+      "regionCode": "34540350",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "34540360",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "34540370",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "34540380",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "34540390",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "34540400",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "34540410",
+      "value": 0,
+      "level": "high"
+    },
+    {
+      "regionCode": "44770",
+      "value": 200,
+      "level": "high"
+    },
+    {
+      "regionCode": "34540110",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34540120",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34540310",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34540320",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34540330",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34540340",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34540350",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34540360",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34540370",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34540380",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34540390",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34540400",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "34540410",
+      "value": 0,
+      "level": "special"
+    },
+    {
+      "regionCode": "44770",
+      "value": 0,
+      "level": "special"
+    }
+  ]
+}
